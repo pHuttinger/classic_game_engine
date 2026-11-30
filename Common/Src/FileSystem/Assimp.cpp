@@ -58,7 +58,7 @@ TMeshModel CAssimp::ExtractMeshModel(const aiScene* pScene, aiMesh* pMesh) const
 
   ExtractBones(pMesh, ctx);
   ProcessNodeTree(pScene, ctx);
-  //ExtractAnimations(pScene, pMesh, model, ctx);
+  ExtractAnimations(pScene, pMesh, model, ctx);
   SetDefaultPoseBoneTransforms(model, ctx);
 
   return model;
@@ -176,7 +176,7 @@ void CAssimp::ExtractAnimations(const aiScene* pScene, const aiMesh* pMesh, TMes
           boneModel.m_localTransform = 
             glm::translate(glm::mat4(1.0f), ToGlm(positionKey.mValue)) *
             glm::mat4_cast(ToGlm(rotationKey.mValue)) *
-            glm::scale(glm::mat4(1.0f), ToGlm(scaleKey.mValue));
+            glm::scale(glm::mat4(1.0f), ToGlm(scaleKey.mValue)) ;
         }
     }
   }

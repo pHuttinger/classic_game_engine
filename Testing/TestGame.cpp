@@ -15,7 +15,7 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
   cge::TMeshModel boxMeshModel;
   boxMeshModel.m_vertices     = box.GetVertices();
   boxMeshModel.m_indices      = box.GetIndices();
-  boxMeshModel.m_textureNames = { "image.png" };
+  boxMeshModel.m_textureNames = { "box.jpg" };
 
   cge::TActorModel boxModel;
   boxModel.m_meshModels.push_back(boxMeshModel);
