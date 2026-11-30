@@ -74,6 +74,8 @@ public:
   CSceneManager& GetSceneManager() { return m_sceneManager; }
   CAssetManager& GetAssetManager() { return m_assetManager; }
 
+  static TResult CreateInfoFromIniFile(const std::filesystem::path& filename, TInstanceCreateInfo& createInfo);
+
 private:
 
   TResult CreateRenderProxy(const TInstanceCreateInfo& createInfo);

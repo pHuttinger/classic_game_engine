@@ -6,26 +6,16 @@
 
 int main()
 {
-  cge::TWindowCreateInfo windowCreateInfo
+  cge::TInstanceCreateInfo createInfo;
+  if (cge::TResult result = cge::CInstance::CreateInfoFromIniFile("./cge.ini", createInfo); result.IsError())
   {
-    .m_title      = "Testing",
-#ifndef _DEBUG
-    .m_width      = 1920,
-    .m_height     = 1080,
-    .m_fullscreen = true,
-#endif
-  };
+    return -1;
+  }
 
-  cge::TInstanceCreateInfo createInfo
-  {
-    .m_windowCreateInfo = windowCreateInfo,
-    .m_backend          = cge::EBackend::DX11,
-    .m_pGame            = std::make_unique<CTestGame>(),
-  };
+  createInfo.m_pGame = std::make_unique<CTestGame>();
 
   cge::CInstance instance;
-  cge::TResult result = instance.Create(createInfo);
-  if (result.IsError())
+  if (cge::TResult result = instance.Create(createInfo); result.IsError())
   {
     return -1;
   }

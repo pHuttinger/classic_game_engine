@@ -3,6 +3,7 @@
 /////////////////////////////////////////////////////
 
 #include "../Inc/Instance.h"
+#include <Common/Inc/FileSystem/IniFile.h>
 
 namespace cge
 {
@@ -66,6 +67,50 @@ void CInstance::OnTick()
   m_sceneManager.EvaluateCurrentScene();
   m_renderProxy.RenderFrame(m_timer.GetEngineTime());
   m_pGame->OnTick(m_timer.GetDeltaTime());
+}
+
+//static
+TResult CInstance::CreateInfoFromIniFile(const std::filesystem::path& filename, TInstanceCreateInfo& createInfo)
+{
+  constexpr const char* WINDOW_SECTION        = "WINDOW";
+  constexpr const char* WINDOW_TITLE_KEY      = "title";
+  constexpr const char* WINDOW_HEIGHT_KEY     = "height";
+  constexpr const char* WINDOW_WIDTH_KEY      = "width";
+  constexpr const char* WINDOW_FULLSCREEN_KEY = "fullscreen";
+
+  constexpr const char* ENGINE_SECTION        = "ENGINE";
+  constexpr const char* ENGINE_BACKEND_KEY    = "backend";
+  constexpr const char* ENGINE_BACKEND_OPENGL = "OpenGL";
+
+  cge::filesystem::CIniFile iniFile;
+  CGE_TRY(iniFile.Read(filename));
+
+  cge::TWindowCreateInfo windowCreateInfo
+  {
+    .m_title      = iniFile.GetStringValue(WINDOW_TITLE_KEY, WINDOW_SECTION),
+    .m_width      = static_cast<uint16_t>(iniFile.GetIntValue(WINDOW_WIDTH_KEY , WINDOW_SECTION)),
+    .m_height     = static_cast<uint16_t>(iniFile.GetIntValue(WINDOW_HEIGHT_KEY, WINDOW_SECTION)),
+    .m_fullscreen = iniFile.GetBoolValue(WINDOW_FULLSCREEN_KEY, WINDOW_SECTION),
+  };
+
+  cge::EBackend backend = cge::EBackend::DX11;
+  const std::string backendStr = iniFile.GetStringValue(ENGINE_BACKEND_KEY, ENGINE_SECTION);
+  if (backendStr == ENGINE_BACKEND_OPENGL)
+  {
+    backend = cge::EBackend::OpenGL;
+  }
+  else
+  {
+    backend = cge::EBackend::DX11;
+  }
+
+  createInfo =
+  {
+    .m_windowCreateInfo = windowCreateInfo,
+    .m_backend          = backend,
+  };
+
+  return TResult::Okay();
 }
 
 //---------------------------------------------------

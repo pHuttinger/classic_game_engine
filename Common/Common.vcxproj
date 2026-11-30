@@ -149,8 +149,10 @@
     <ClInclude Include="Inc\Timer.h" />
     <ClInclude Include="Inc\Window.h" />
     <ClInclude Include="Inc\Keyboard.h" />
+    <ClInclude Include="Inc\FileSystem\IniFile.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Src\FileSystem\IniFile.cpp" />
     <ClCompile Include="Src\FileSystem\Assimp.cpp" />
     <ClCompile Include="Src\ImportModel.cpp" />
     <ClCompile Include="Src\Keyboard.cpp" />
