@@ -68,11 +68,19 @@ struct TActorModel final
   std::vector<TMeshModel> m_meshModels;
 };
 
+//----------------------------------------------------
+// TBoneModel
+//----------------------------------------------------
 struct TBoneModel final
 {
-  glm::mat4 m_offsetMatrix    = glm::mat4(1.0f);
-  glm::mat4 m_parentTransform = glm::mat4(1.0f);
-  glm::mat4 m_localTransform  = glm::mat4(1.0f);
+  size_t                  m_boneIndex       = 0U;
+  glm::mat4               m_offsetMatrix    = glm::mat4(1.0f);
+  glm::mat4               m_parentTransform = glm::mat4(1.0f);
+  glm::mat4               m_localTransform  = glm::mat4(1.0f);
+  std::vector<TBoneModel*> m_children;
+  //TEST TODO: This is a temporary solution
+  glm::mat4               m_globalKeyframeTest = glm::mat4(1.0f);
+  glm::mat4               m_localKeyframeTest = glm::mat4(1.0f);
 };
 
 //----------------------------------------------------
@@ -83,5 +91,6 @@ struct TAnimationImportContext final
   glm::mat4 m_globalInverseTransform = glm::mat4(1.0f);
   std::unordered_map<std::string, TBoneModel> m_boneMap;
   TMeshModel* m_pMeshModel = nullptr;
+  TBoneModel* m_pRootBone = nullptr;
 };
 }

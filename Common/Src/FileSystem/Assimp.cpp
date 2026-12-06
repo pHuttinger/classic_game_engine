@@ -61,6 +61,11 @@ TMeshModel CAssimp::ExtractMeshModel(const aiScene* pScene, aiMesh* pMesh) const
   ExtractAnimations(pScene, pMesh, model, ctx);
   SetDefaultPoseBoneTransforms(model, ctx);
 
+  if (ctx.m_pRootBone != nullptr)
+  {
+    ProcessKeyFrameTest(model, *ctx.m_pRootBone, ctx.m_pRootBone->m_parentTransform, ctx);
+  }
+
   return model;
 }
 
@@ -93,6 +98,7 @@ void CAssimp::ExtractBones(aiMesh* pMesh, TAnimationImportContext& ctx) const
 
     TBoneModel boneModel
     {
+      .m_boneIndex    = i,
       .m_offsetMatrix = ToGlm(offsetMatrix),
     };
 
@@ -163,48 +169,63 @@ void CAssimp::ExtractAnimations(const aiScene* pScene, const aiMesh* pMesh, TMes
     for (size_t j = 0; j < animation->mNumChannels; j++)
     {
       const aiNodeAnim* nodeAnim = animation->mChannels[j];
-    /*  for (size_t k = 0; k < nodeAnim->mNumPositionKeys; k++)
-      {*/
-        const aiVectorKey& positionKey = nodeAnim->mPositionKeys[8];
-        const aiVectorKey& scaleKey = nodeAnim->mScalingKeys[8];
-        const aiQuatKey& rotationKey = nodeAnim->mRotationKeys[8];
-     /* }*/
 
-        if (ctx.m_boneMap.find(nodeAnim->mNodeName.C_Str()) != ctx.m_boneMap.end())
-        {
-          TBoneModel& boneModel = ctx.m_boneMap[nodeAnim->mNodeName.C_Str()];
-          boneModel.m_localTransform = 
-            glm::translate(glm::mat4(1.0f), ToGlm(positionKey.mValue)) *
-            glm::mat4_cast(ToGlm(rotationKey.mValue)) *
-            glm::scale(glm::mat4(1.0f), ToGlm(scaleKey.mValue)) ;
-        }
+      const aiVectorKey& positionKey = nodeAnim->mPositionKeys[7];
+      const aiVectorKey& scaleKey    = nodeAnim->mScalingKeys [7];
+      const aiQuatKey& rotationKey   = nodeAnim->mRotationKeys[7];
+
+      if (ctx.m_boneMap.find(nodeAnim->mNodeName.C_Str()) != ctx.m_boneMap.end())
+      {
+        glm::mat4 localTransform =
+          glm::translate(glm::mat4(1.0f), ToGlm(positionKey.mValue)) *
+          glm::mat4_cast(ToGlm(rotationKey.mValue)) *
+          glm::scale(glm::mat4(1.0f), ToGlm(scaleKey.mValue));
+
+        TBoneModel& boneModel = ctx.m_boneMap[nodeAnim->mNodeName.C_Str()];
+        boneModel.m_localKeyframeTest = localTransform;
+      }
     }
   }
 }
 
-void CAssimp::ProcessNode(const aiScene* pScene, const aiNode* node, const glm::mat4& parentTransform, TAnimationImportContext& ctx) const
+void CAssimp::ProcessNode(const aiScene* pScene, const aiNode* node, TBoneModel*& pBoneNode, const glm::mat4& parentTransform, TAnimationImportContext& ctx) const
 {
   const glm::mat4 localTransform  = ToGlm(node->mTransformation);
   const glm::mat4 globalTransform = parentTransform * localTransform;
 
   std::string nodeName = node->mName.C_Str();
-  if (ctx.m_boneMap.find(nodeName) != ctx.m_boneMap.end())
+  if (ctx.m_boneMap.find(nodeName) == ctx.m_boneMap.end())
   {
-    TBoneModel& boneModel = ctx.m_boneMap[nodeName];
-    boneModel.m_parentTransform = parentTransform;
-    boneModel.m_localTransform  = localTransform;
+    for (unsigned int i = 0; i < node->mNumChildren; ++i)
+    {
+      ProcessNode(pScene, node->mChildren[i], pBoneNode, globalTransform, ctx);
+    }
+    return;
   }
+
+  TBoneModel& boneModel = ctx.m_boneMap[nodeName];
+  boneModel.m_parentTransform = parentTransform;
+  boneModel.m_localTransform  = localTransform;
+
+  pBoneNode = &boneModel;
 
   for (unsigned int i = 0; i < node->mNumChildren; ++i)
   {
-    ProcessNode(pScene, node->mChildren[i], globalTransform, ctx);
+    std::string childName = node->mChildren[i]->mName.C_Str();
+    if (ctx.m_boneMap.find(childName) == ctx.m_boneMap.end())
+    {
+      ProcessNode(pScene, node->mChildren[i], pBoneNode, globalTransform, ctx);
+      continue;
+    }
+    boneModel.m_children.push_back(&ctx.m_boneMap[childName]);
+    ProcessNode(pScene, node->mChildren[i], boneModel.m_children.back(), globalTransform, ctx);
   }
 }
 
 void CAssimp::ProcessNodeTree(const aiScene* pScene, TAnimationImportContext& ctx) const
 {
   //walk through NodeTree recursive
-  ProcessNode(pScene, pScene->mRootNode, glm::mat4(1.0f), ctx);
+  ProcessNode(pScene, pScene->mRootNode, ctx.m_pRootBone, glm::mat4(1.0f), ctx);
 }
 
 void CAssimp::SetDefaultPoseBoneTransforms(TMeshModel& model, TAnimationImportContext& ctx) const
@@ -218,6 +239,24 @@ void CAssimp::SetDefaultPoseBoneTransforms(TMeshModel& model, TAnimationImportCo
       kv.second.m_offsetMatrix     ;
 
     model.m_staticBoneTransforms.push_back(defaultPoseMatrix);
+  }
+}
+
+void CAssimp::ProcessKeyFrameTest(TMeshModel& model, TBoneModel& boneNode, const glm::mat4& parentTransform, TAnimationImportContext& ctx) const
+{
+  glm::mat4 globalTransform = parentTransform * boneNode.m_localKeyframeTest;
+
+  glm::mat4 transform =
+    ctx.m_globalInverseTransform *
+    parentTransform              *
+    boneNode.m_localKeyframeTest *
+    boneNode.m_offsetMatrix      ;
+
+  model.m_staticBoneTransforms[boneNode.m_boneIndex] = transform;
+
+  for (auto& child : boneNode.m_children)
+  {
+    ProcessKeyFrameTest(model, *child, globalTransform, ctx);
   }
 }
 
