@@ -45,14 +45,20 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
   cge::CCamera& camera = pScene->GetCurrentCamera();
   camera.GetTransform().GetPosition() = glm::vec3(0.0f, 2.0f, -5.0f);
 
+  auto* pManMesh = m_pMan->GetSkinnedMeshes().front().m_pSkinnedMesh;
+  pManMesh->GetAnimator().SetCurrentAnimation("ArmatureAction");
+
   return cge::TResult::Okay();
 }
 
-void CTestGame::OnTick(const float engineTime, const float deltaTime)
+void CTestGame::OnTick(const float deltaTime)
 {
   static float rotationAngle = 0.0f;
   const  float rotationSpeed = 50.0f * deltaTime;
 
   m_pMan->GetTransform().GetRotation() = glm::rotate(glm::mat4(1.0f), glm::radians(rotationAngle += rotationSpeed), glm::vec3(0.0f, 1.0f, 0.0f));
   m_pBox->GetTransform().GetRotation() = glm::rotate(glm::mat4(1.0f), glm::radians(rotationAngle * 2.0f), glm::vec3(1.0f, 1.0f, 1.0f));
+
+  auto* pManMesh = m_pMan->GetSkinnedMeshes().front().m_pSkinnedMesh;
+  pManMesh->GetAnimator().PlayAnimation(deltaTime);
 }

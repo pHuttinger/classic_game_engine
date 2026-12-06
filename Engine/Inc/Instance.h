@@ -24,7 +24,7 @@ public:
   virtual ~IGame() = default;
 
   virtual TResult OnCreate(cge::CInstance& instance) = 0;
-  virtual void OnTick(const float engineTime, const float deltaTime) = 0;
+  virtual void OnTick(const float deltaTime) = 0;
 };
 
 //---------------------------------------------------

@@ -66,7 +66,7 @@ void CInstance::OnTick()
   m_timer.Update();
   m_sceneManager.EvaluateCurrentScene();
   m_renderProxy.RenderFrame(m_timer.GetEngineTime());
-  m_pGame->OnTick(m_timer.GetEngineTime(), m_timer.GetDeltaTime());
+  m_pGame->OnTick(m_timer.GetDeltaTime());
 }
 
 //static

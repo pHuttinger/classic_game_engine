@@ -6,6 +6,11 @@
 
 namespace cge
 {
+CSkinnedMesh::CSkinnedMesh()
+  : m_animator(*this)
+{
+}
+
 TResult CSkinnedMesh::Initialize(render::CRenderer& renderer, const render::TDrawItemCreateInfo& createInfo)
 {
   CGE_TRY(renderer.GetDrawItemFactory().CreateDrawItem(createInfo, m_pDrawItem));
@@ -62,52 +67,6 @@ void CSkinnedMesh::SetDefaultPose()
   SetBoneTransforms(transforms);
 }
 
-void CSkinnedMesh::KeyframeTest(size_t index)
-{
-  auto& anim = m_pAnimationContext->m_animations[0];
-
-  for (auto& channel : anim.m_channels)
-  {
-    glm::vec3 pos   = channel.m_positionKeys[index].m_value;
-    glm::vec3 scale = channel.m_scaleKeys   [index].m_value;
-    glm::quat rot   = channel.m_rotationKeys[index].m_value;
-
-    if (m_pAnimationContext->m_boneMap.find(channel.m_nodeName) != m_pAnimationContext->m_boneMap.end())
-    {
-      CTransform transform; transform.Set(pos, rot, scale);
-      TBoneModel& boneModel = m_pAnimationContext->m_boneMap[channel.m_nodeName];
-      boneModel.m_localKeyframeTransform = transform.GetModelMatrix();
-    }
-  }
-
-  //-----------------------------------------------
-
-  ApplyKeyframeTransforms(*m_pAnimationContext->m_pRootBone, glm::mat4(1.0f));
-}
-
-void CSkinnedMesh::ApplyKeyframeTransforms(TBoneModel& boneNode, const glm::mat4& parentTransform)
-{
-  const glm::mat4 globalInverse =
-    m_pAnimationContext->m_globalInverseTransform;
-
-  const glm::mat4 globalTransform     =
-    parentTransform                   *
-    boneNode.m_localKeyframeTransform ;    
-
-  const glm::mat4 finalTransform      =
-    globalInverse                     *
-    parentTransform                   *
-    boneNode.m_localKeyframeTransform *
-    boneNode.m_offsetMatrix           ;
-
-  m_vertexShaderData.m_bones[boneNode.m_boneIndex] = finalTransform;
-
-  for (auto* child : boneNode.m_children)
-  {
-    ApplyKeyframeTransforms(*child, globalTransform);
-  }
-}
-
 //static
 std::vector<TVertexAttribute> CSkinnedMesh::GetVertexAttributes()
 {
@@ -141,5 +100,11 @@ void CSkinnedMesh::UpdateVertexShaderData(render::CShaderData* pShaderData, cons
 TResult CSkinnedMesh::SetRasterizerState(const ERasterizerState state)
 {
   return m_pDrawItem->SetRasterizerState(state);
+}
+
+void CSkinnedMesh::SetAnimationContext(std::shared_ptr<TAnimationContext> pContext)
+{
+  m_pAnimationContext = pContext;
+  m_animator.SetContext(pContext);
 }
 }

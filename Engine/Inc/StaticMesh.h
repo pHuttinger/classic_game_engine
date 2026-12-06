@@ -11,6 +11,9 @@
 
 namespace cge
 {
+constexpr const char* STATIC_MESH_VERTEX_SHADER_NAME = "VS_StaticMesh";
+constexpr const char* STATIC_MESH_PIXEL_SHADER_NAME = "PS_StaticMesh";
+
 //----------------------------------------------------
 // TStaticMeshCreateInfo
 //----------------------------------------------------
@@ -41,8 +44,8 @@ private:
   TResult GetVertexShaderData(render::CRenderer& renderer, std::shared_ptr<render::CShaderData>& pShaderData);
 
   static std::vector<TVertexAttribute> GetVertexAttributes();
-  static std::string GetVertexShaderName() { return "VS_StaticMesh"; };
-  static std::string GetPixelShaderName() { return "PS_StaticMesh"; };
+  static std::string GetVertexShaderName() { return STATIC_MESH_VERTEX_SHADER_NAME; };
+  static std::string GetPixelShaderName () { return STATIC_MESH_PIXEL_SHADER_NAME;  };
 
   render::CDrawItem* GetDrawItem() const { return m_pDrawItem.get(); };
 
