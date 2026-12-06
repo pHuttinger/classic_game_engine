@@ -67,7 +67,6 @@ struct TAnimation final
 //----------------------------------------------------
 struct TBoneModel final
 {
-  size_t                   m_boneIndex              = 0U;
   glm::mat4                m_offsetMatrix           = glm::mat4(1.0f);
   glm::mat4                m_parentTransform        = glm::mat4(1.0f);
   glm::mat4                m_localTransform         = glm::mat4(1.0f);
