@@ -26,14 +26,13 @@ private:
 
   TMeshModel ExtractMeshModel(const aiScene* pScene, aiMesh* pMesh) const;
   void ExtractGeometry(aiMesh* pMesh, TMeshModel& model) const;
-  void ExtractBones(aiMesh* pMesh, TAnimationContext& ctx) const;
+  void ExtractBones(aiMesh* pMesh, TMeshModel& model) const;
   TVertexModel ExtractVertex(aiMesh* pMesh, const size_t vertexIndex) const;
   void ExtractWeights(aiMesh* pMesh, TMeshModel& model) const;
-  void ExtractAnimations(const aiScene* pScene, const aiMesh* pMesh, TMeshModel& model, TAnimationContext& ctx) const;
-  void ProcessNode(const aiScene* pScene, const aiNode* node, TBoneModel*& pBoneNode, const glm::mat4& parentTransform, TAnimationContext& ctx) const;
-  void ProcessNodeTree(const aiScene* pScene, TAnimationContext& ctx) const;
-  void SetDefaultPoseBoneTransforms(TMeshModel& model, TAnimationContext& ctx) const;
-  void ProcessKeyFrameTest(TMeshModel& model, TBoneModel& boneNode, const glm::mat4& parentTransform, TAnimationContext& ctx) const;
+  void ExtractAnimations(const aiScene* pScene, const aiMesh* pMesh, TMeshModel& model) const;
+  void ProcessNode(const aiScene* pScene, const aiNode* node, TBoneModel*& pBoneNode, const glm::mat4& parentTransform, TMeshModel& model) const;
+  void ProcessNodeTree(const aiScene* pScene, TMeshModel& model) const;
+  void SetDefaultPoseBoneTransforms(TMeshModel& model) const;
 
   glm::mat4 ToGlm(const aiMatrix4x4& m) const;
   glm::quat ToGlm(const aiQuaternion& q) const;

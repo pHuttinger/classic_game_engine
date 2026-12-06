@@ -80,12 +80,13 @@ struct TAnimationContext final
 //----------------------------------------------------
 struct TMeshModel final
 {
-  EMeshType                 m_meshType = EMeshType::Static;
-  std::vector<TVertexModel> m_vertices;
-  std::vector<uint32_t>     m_indices;
-  std::vector<std::string>  m_textureNames;
-  std::vector<glm::mat4>    m_staticBoneTransforms;
-  std::vector<TAnimation>   m_animations;
+  EMeshType                          m_meshType = EMeshType::Static;
+  std::vector<TVertexModel>          m_vertices;
+  std::vector<uint32_t>              m_indices;
+  std::vector<std::string>           m_textureNames;
+  std::vector<glm::mat4>             m_staticBoneTransforms;
+  std::vector<TAnimation>            m_animations;
+  std::shared_ptr<TAnimationContext> m_pAnimationContext;
 };
 
 //----------------------------------------------------
