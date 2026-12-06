@@ -63,7 +63,6 @@ TMeshModel CAssimp::ExtractMeshModel(const aiScene* pScene, aiMesh* pMesh) const
   ExtractBones(pMesh, model);
   ProcessNodeTree(pScene, model);
   ExtractAnimations(pScene, pMesh, model);
-  SetDefaultPoseBoneTransforms(model);
 
   return model;
 }
@@ -225,22 +224,6 @@ void CAssimp::ProcessNodeTree(const aiScene* pScene, TMeshModel& model) const
 {
   //walk through NodeTree recursive
   ProcessNode(pScene, pScene->mRootNode, model.m_pAnimationContext->m_pRootBone, glm::mat4(1.0f), model);
-}
-
-void CAssimp::SetDefaultPoseBoneTransforms(TMeshModel& model) const
-{
-  for (auto& kv : model.m_pAnimationContext->m_boneMap)
-  {
-    auto& pCtx = model.m_pAnimationContext;
-
-    glm::mat4 defaultPoseMatrix      =
-      pCtx->m_globalInverseTransform *
-      kv.second.m_parentTransform    *
-      kv.second.m_localTransform     *
-      kv.second.m_offsetMatrix       ;
-
-    model.m_staticBoneTransforms.push_back(defaultPoseMatrix);
-  }
 }
 
 glm::mat4 CAssimp::ToGlm(const aiMatrix4x4& m) const

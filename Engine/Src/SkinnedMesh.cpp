@@ -43,6 +43,23 @@ void CSkinnedMesh::SetBoneTransforms(const std::vector<glm::mat4>& transforms)
   }
 }
 
+void CSkinnedMesh::SetDefaultPose()
+{
+  auto& ctx = m_pAnimationContext;
+  std::vector<glm::mat4> transforms;
+  for (auto& kv : ctx->m_boneMap)
+  {
+    glm::mat4 defaultPoseMatrix     =
+      ctx->m_globalInverseTransform *
+      kv.second.m_parentTransform   *
+      kv.second.m_localTransform    *
+      kv.second.m_offsetMatrix      ;
+
+    transforms.push_back(glm::transpose(defaultPoseMatrix));
+  }
+  SetBoneTransforms(transforms);
+}
+
 //static
 std::vector<TVertexAttribute> CSkinnedMesh::GetVertexAttributes()
 {

@@ -17,11 +17,11 @@ namespace cge
 //----------------------------------------------------
 struct TSkinnedMeshCreateInfo final
 {
-  std::vector<TVertexSkinnedMesh> m_vertices;
-  std::vector<uint32_t>           m_indices;
-  std::vector<std::string>        m_textureNames;
-  std::vector<glm::mat4>          m_staticBoneTransforms;
-  std::vector<TAnimation>         m_animations;
+  std::vector<TVertexSkinnedMesh>    m_vertices;
+  std::vector<uint32_t>              m_indices;
+  std::vector<std::string>           m_textureNames;
+  std::vector<TAnimation>            m_animations;
+  std::shared_ptr<TAnimationContext> m_pAnimationContext;
 };
 
 //----------------------------------------------------
@@ -37,6 +37,7 @@ public:
 
   TResult Initialize(render::CRenderer& renderer, const render::TDrawItemCreateInfo& createInfo);
   TResult SetRasterizerState(const ERasterizerState state);
+  void SetDefaultPose();
 
 private:
 
@@ -53,5 +54,6 @@ private:
   std::unique_ptr<render::CDrawItem> m_pDrawItem;
   TSkinnedMeshVertexShaderData       m_vertexShaderData;
   std::vector<TAnimation>            m_animations;
+  std::shared_ptr<TAnimationContext> m_pAnimationContext;
 };
 }

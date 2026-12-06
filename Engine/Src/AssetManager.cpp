@@ -141,8 +141,9 @@ TResult CAssetManager::CreateSkinnedMesh(TSkinnedMeshCreateInfo& createInfo, CSk
   auto skinnedMesh = std::make_unique<CSkinnedMesh>();
   CGE_TRY(skinnedMesh->Initialize(m_instance.GetRenderProxy().GetRenderer(), drawItem));
 
-  skinnedMesh->SetBoneTransforms(createInfo.m_staticBoneTransforms);
-  skinnedMesh->m_animations = createInfo.m_animations;
+  skinnedMesh->m_animations        = createInfo.m_animations;
+  skinnedMesh->m_pAnimationContext = createInfo.m_pAnimationContext;
+  skinnedMesh->SetDefaultPose();
 
   pSkinnedMesh = skinnedMesh.get();
   m_assetStore.m_skinnedMeshes.push_back(std::move(skinnedMesh));
@@ -231,10 +232,10 @@ TSkinnedMeshCreateInfo CAssetManager::SkinnedMeshCreateInfoFromMeshModel(TMeshMo
 {
   TSkinnedMeshCreateInfo createInfo
   {
-    .m_indices              = meshModel.m_indices,
-    .m_textureNames         = meshModel.m_textureNames,
-    .m_staticBoneTransforms = meshModel.m_staticBoneTransforms,
-    .m_animations           = meshModel.m_animations,
+    .m_indices           = meshModel.m_indices,
+    .m_textureNames      = meshModel.m_textureNames,
+    .m_animations        = meshModel.m_animations,
+    .m_pAnimationContext = meshModel.m_pAnimationContext,
   };
 
   for (auto& vertexModel : meshModel.m_vertices)
