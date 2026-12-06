@@ -186,19 +186,22 @@ void CAssimp::ExtractAnimations(const aiScene* pScene, const aiMesh* pMesh, TMes
       for (size_t p = 0; p < nodeAnim->mNumPositionKeys; p++)
       {
         const aiVectorKey& positionKey = nodeAnim->mPositionKeys[p];
-        channel.m_positionKeys.push_back(ToGlm(positionKey.mValue));
+        const TVec3Key posKey{ .m_time = positionKey.mTime, .m_value = ToGlm(positionKey.mValue) };
+        channel.m_positionKeys.push_back(posKey);
       }
 
       for (size_t r = 0; r < nodeAnim->mNumRotationKeys; r++)
       {
         const aiQuatKey& rotationKey = nodeAnim->mRotationKeys[r];
-        channel.m_rotationKeys.push_back(ToGlm(rotationKey.mValue));
+        const TQuatKey rotKey{ .m_time = rotationKey.mTime, .m_value = ToGlm(rotationKey.mValue) };
+        channel.m_rotationKeys.push_back(rotKey);
       }
 
       for (size_t s = 0; s < nodeAnim->mNumScalingKeys; s++)
       {
         const aiVectorKey& scaleKey = nodeAnim->mScalingKeys[s];
-        channel.m_scaleKeys.push_back(ToGlm(scaleKey.mValue));
+        const TVec3Key scalKey{ .m_time = scaleKey.mTime, .m_value = ToGlm(scaleKey.mValue) };
+        channel.m_scaleKeys.push_back(scalKey);
       }
 
       ctx->m_animations.back().m_channels.push_back(channel);

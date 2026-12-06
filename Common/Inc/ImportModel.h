@@ -41,14 +41,32 @@ struct TWeight final
 };
 
 //----------------------------------------------------
+// TVec3Key
+//----------------------------------------------------
+struct TVec3Key final
+{
+  double m_time     = 0.0f;
+  glm::vec3 m_value = glm::vec3(0.0f);
+};
+
+//----------------------------------------------------
+// TQuatKey
+//----------------------------------------------------
+struct TQuatKey final
+{
+  double m_time     = 0.0f;
+  glm::quat m_value = glm::quat(1.0f, 0.0f, 0.0f, 0.0f);
+};
+
+//----------------------------------------------------
 // TChannel
 //----------------------------------------------------
 struct TChannel final
 {
-  std::string            m_nodeName;
-  std::vector<glm::vec3> m_positionKeys;
-  std::vector<glm::vec3> m_scaleKeys;
-  std::vector<glm::quat> m_rotationKeys;
+  std::string           m_nodeName;
+  std::vector<TVec3Key> m_positionKeys;
+  std::vector<TVec3Key> m_scaleKeys;
+  std::vector<TQuatKey> m_rotationKeys;
 };
 
 //----------------------------------------------------

@@ -68,9 +68,9 @@ void CSkinnedMesh::KeyframeTest()
 
   for (auto& channel : anim.m_channels)
   {
-    glm::vec3 pos   = channel.m_positionKeys[7];
-    glm::vec3 scale = channel.m_scaleKeys   [7];
-    glm::quat rot   = channel.m_rotationKeys[7];
+    glm::vec3 pos   = channel.m_positionKeys[7].m_value;
+    glm::vec3 scale = channel.m_scaleKeys   [7].m_value;
+    glm::quat rot   = channel.m_rotationKeys[7].m_value;
 
     if (m_pAnimationContext->m_boneMap.find(channel.m_nodeName) != m_pAnimationContext->m_boneMap.end())
     {
