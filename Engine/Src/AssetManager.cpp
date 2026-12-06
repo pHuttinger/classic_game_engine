@@ -141,7 +141,6 @@ TResult CAssetManager::CreateSkinnedMesh(TSkinnedMeshCreateInfo& createInfo, CSk
   auto skinnedMesh = std::make_unique<CSkinnedMesh>();
   CGE_TRY(skinnedMesh->Initialize(m_instance.GetRenderProxy().GetRenderer(), drawItem));
 
-  skinnedMesh->m_animations        = createInfo.m_animations;
   skinnedMesh->m_pAnimationContext = createInfo.m_pAnimationContext;
   skinnedMesh->SetDefaultPose();
 
@@ -234,7 +233,6 @@ TSkinnedMeshCreateInfo CAssetManager::SkinnedMeshCreateInfoFromMeshModel(TMeshMo
   {
     .m_indices           = meshModel.m_indices,
     .m_textureNames      = meshModel.m_textureNames,
-    .m_animations        = meshModel.m_animations,
     .m_pAnimationContext = meshModel.m_pAnimationContext,
   };
 

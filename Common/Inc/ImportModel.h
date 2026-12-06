@@ -70,9 +70,10 @@ using TBoneMap = std::unordered_map<std::string, TBoneModel>;
 //----------------------------------------------------
 struct TAnimationContext final
 {
-  glm::mat4   m_globalInverseTransform = glm::mat4(1.0f);
-  TBoneMap    m_boneMap;
-  TBoneModel* m_pRootBone = nullptr;
+  glm::mat4               m_globalInverseTransform = glm::mat4(1.0f);
+  TBoneMap                m_boneMap;
+  TBoneModel*             m_pRootBone              = nullptr;
+  std::vector<TAnimation> m_animations;
 };
 
 //----------------------------------------------------
@@ -84,7 +85,6 @@ struct TMeshModel final
   std::vector<TVertexModel>          m_vertices;
   std::vector<uint32_t>              m_indices;
   std::vector<std::string>           m_textureNames;
-  std::vector<TAnimation>            m_animations;
   std::shared_ptr<TAnimationContext> m_pAnimationContext;
 };
 

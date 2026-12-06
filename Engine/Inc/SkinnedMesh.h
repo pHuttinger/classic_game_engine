@@ -20,7 +20,6 @@ struct TSkinnedMeshCreateInfo final
   std::vector<TVertexSkinnedMesh>    m_vertices;
   std::vector<uint32_t>              m_indices;
   std::vector<std::string>           m_textureNames;
-  std::vector<TAnimation>            m_animations;
   std::shared_ptr<TAnimationContext> m_pAnimationContext;
 };
 
