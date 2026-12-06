@@ -9,7 +9,7 @@ class CTestGame : public cge::IGame
 public:
 
   cge::TResult OnCreate(cge::CInstance& instance) override;
-  void OnTick(const float deltaTime) override;
+  void OnTick(const float engineTime, const float deltaTime) override;
 
 private:
 

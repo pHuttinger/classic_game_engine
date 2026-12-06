@@ -48,7 +48,7 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
   return cge::TResult::Okay();
 }
 
-void CTestGame::OnTick(const float deltaTime)
+void CTestGame::OnTick(const float engineTime, const float deltaTime)
 {
   static float rotationAngle = 0.0f;
   const  float rotationSpeed = 50.0f * deltaTime;
