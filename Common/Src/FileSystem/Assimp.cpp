@@ -201,7 +201,7 @@ void CAssimp::ExtractAnimations(const aiScene* pScene, const aiMesh* pMesh, TMes
       {
         const aiVectorKey& scaleKey = nodeAnim->mScalingKeys[s];
         const TVec3Key scalKey{ .m_time = scaleKey.mTime, .m_value = ToGlm(scaleKey.mValue) };
-        channel.m_scaleKeys.push_back(scalKey);
+        channel.m_scalingKeys.push_back(scalKey);
       }
 
       ctx->m_animations.back().m_channels.push_back(channel);

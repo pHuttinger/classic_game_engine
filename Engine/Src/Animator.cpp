@@ -26,9 +26,11 @@ void CAnimator::SetCurrentAnimation(const std::string& name)
     {
       m_pCurrentAnimation = &animation;
       m_time = 0.0f;
-      break;
+      return;
     }
   }
+  m_mesh.SetDefaultPose();
+  m_pCurrentAnimation = nullptr;
 }
 
 void CAnimator::PlayAnimation(float deltaTime)
@@ -41,46 +43,9 @@ void CAnimator::PlayAnimation(float deltaTime)
   for (auto& channel : m_pCurrentAnimation->m_channels)
   {
     CTransform transform;
-
-    for (size_t i = 0; i < channel.m_positionKeys.size() - 1; i++)
-    {
-      const auto& keyframe1 = channel.m_positionKeys[i];
-      const auto& keyframe2 = channel.m_positionKeys[i + 1];
-
-      if (m_time >= keyframe1.m_time && m_time <= keyframe2.m_time)
-      {
-        float factor = (m_time - keyframe1.m_time) / (keyframe2.m_time - keyframe1.m_time);
-        glm::vec3 interpolatedPosition = glm::mix(keyframe1.m_value, keyframe2.m_value, factor);
-        transform.SetPosition(interpolatedPosition);
-        break;
-      }
-    }
-
-    for (size_t i = 0; i < channel.m_rotationKeys.size() - 1; i++)
-    {
-      const auto& keyframe1 = channel.m_rotationKeys[i];
-      const auto& keyframe2 = channel.m_rotationKeys[i + 1];
-      if (m_time >= keyframe1.m_time && m_time <= keyframe2.m_time)
-      {
-        float factor = (m_time - keyframe1.m_time) / (keyframe2.m_time - keyframe1.m_time);
-        glm::quat interpolatedRotation = glm::slerp(keyframe1.m_value, keyframe2.m_value, factor);
-        transform.SetRotation(interpolatedRotation);
-        break;
-      }
-    }
-
-    for (size_t i = 0; i < channel.m_scaleKeys.size() - 1; i++)
-    {
-      const auto& keyframe1 = channel.m_scaleKeys[i];
-      const auto& keyframe2 = channel.m_scaleKeys[i + 1];
-      if (m_time >= keyframe1.m_time && m_time <= keyframe2.m_time)
-      {
-        float factor = (m_time - keyframe1.m_time) / (keyframe2.m_time - keyframe1.m_time);
-        glm::vec3 interpolatedScale = glm::mix(keyframe1.m_value, keyframe2.m_value, factor);
-        transform.SetScale(interpolatedScale);
-        break;
-      }
-    }
+    transform.SetPosition(GetCurrentPosition(channel));
+    transform.SetRotation(GetCurrentRotation(channel));
+    transform.SetScale   (GetCurrentScaling (channel));
 
     if (m_pContext->m_boneMap.find(channel.m_nodeName) != m_pContext->m_boneMap.end())
     {
@@ -93,6 +58,48 @@ void CAnimator::PlayAnimation(float deltaTime)
 
   m_time += deltaTime * m_pCurrentAnimation->m_ticksPerSecond;
   m_time = std::fmod(m_time, m_pCurrentAnimation->m_duration);
+}
+
+glm::vec3 CAnimator::GetCurrentPosition(const TChannel& channel) const
+{
+  for (size_t i = 0; i < channel.m_positionKeys.size() - 1; i++)
+  {
+    const auto& keyframe1 = channel.m_positionKeys[i];
+    const auto& keyframe2 = channel.m_positionKeys[i + 1];
+    if (m_time >= keyframe1.m_time && m_time <= keyframe2.m_time)
+    {
+      float factor = (m_time - keyframe1.m_time) / (keyframe2.m_time - keyframe1.m_time);
+      return glm::mix(keyframe1.m_value, keyframe2.m_value, factor);
+    }
+  }
+}
+
+glm::quat CAnimator::GetCurrentRotation(const TChannel& channel) const
+{
+  for (size_t i = 0; i < channel.m_rotationKeys.size() - 1; i++)
+  {
+    const auto& keyframe1 = channel.m_rotationKeys[i];
+    const auto& keyframe2 = channel.m_rotationKeys[i + 1];
+    if (m_time >= keyframe1.m_time && m_time <= keyframe2.m_time)
+    {
+      float factor = (m_time - keyframe1.m_time) / (keyframe2.m_time - keyframe1.m_time);
+      return glm::slerp(keyframe1.m_value, keyframe2.m_value, factor);
+    }
+  }
+}
+
+glm::vec3 CAnimator::GetCurrentScaling(const TChannel& channel) const
+{
+  for (size_t i = 0; i < channel.m_scalingKeys.size() - 1; i++)
+  {
+    const auto& keyframe1 = channel.m_scalingKeys[i];
+    const auto& keyframe2 = channel.m_scalingKeys[i + 1];
+    if (m_time >= keyframe1.m_time && m_time <= keyframe2.m_time)
+    {
+      float factor = (m_time - keyframe1.m_time) / (keyframe2.m_time - keyframe1.m_time);
+      return glm::mix(keyframe1.m_value, keyframe2.m_value, factor);
+    }
+  }
 }
 
 void CAnimator::ApplyKeyframeTransforms(TBoneModel& boneNode, const glm::mat4& parentTransform)

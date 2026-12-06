@@ -45,9 +45,6 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
   cge::CCamera& camera = pScene->GetCurrentCamera();
   camera.GetTransform().GetPosition() = glm::vec3(0.0f, 2.0f, -5.0f);
 
-  auto* pManMesh = m_pMan->GetSkinnedMeshes().front().m_pSkinnedMesh;
-  pManMesh->GetAnimator().SetCurrentAnimation("ArmatureAction");
-
   return cge::TResult::Okay();
 }
 
@@ -60,5 +57,15 @@ void CTestGame::OnTick(const float deltaTime)
   m_pBox->GetTransform().GetRotation() = glm::rotate(glm::mat4(1.0f), glm::radians(rotationAngle * 2.0f), glm::vec3(1.0f, 1.0f, 1.0f));
 
   auto* pManMesh = m_pMan->GetSkinnedMeshes().front().m_pSkinnedMesh;
+
+  if (cge::CKeyboard::IsKeyPressed(VK_SPACE))
+  {
+    pManMesh->GetAnimator().SetCurrentAnimation("ArmatureAction");
+  }
+  else if (cge::CKeyboard::IsKeyPressed(VK_RETURN))
+  {
+    pManMesh->GetAnimator().SetCurrentAnimation();
+  }
+
   pManMesh->GetAnimator().PlayAnimation(deltaTime);
 }

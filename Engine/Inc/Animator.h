@@ -17,10 +17,14 @@ public:
   CAnimator(CSkinnedMesh& skinnedMesh);
 
   void SetContext(std::shared_ptr<TAnimationContext> pContext);
-  void SetCurrentAnimation(const std::string& name);
+  void SetCurrentAnimation(const std::string& name = "");
   void PlayAnimation(const float deltaTime);
 
 private:
+
+  glm::vec3 GetCurrentPosition(const TChannel& channel) const;
+  glm::quat GetCurrentRotation(const TChannel& channel) const;
+  glm::vec3 GetCurrentScaling(const TChannel& channel) const;
 
   void ApplyKeyframeTransforms(TBoneModel& boneNode, const glm::mat4& parentTransform);
 

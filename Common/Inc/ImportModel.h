@@ -65,7 +65,7 @@ struct TChannel final
 {
   std::string           m_nodeName;
   std::vector<TVec3Key> m_positionKeys;
-  std::vector<TVec3Key> m_scaleKeys;
+  std::vector<TVec3Key> m_scalingKeys;
   std::vector<TQuatKey> m_rotationKeys;
 };
 
