@@ -96,6 +96,7 @@ void CAssimp::ExtractBones(aiMesh* pMesh, TMeshModel& model) const
 
     TBoneModel boneModel
     {
+      .m_boneIndex    = i,
       .m_offsetMatrix = ToGlm(offsetMatrix),
     };
 

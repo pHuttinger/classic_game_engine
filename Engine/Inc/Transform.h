@@ -26,6 +26,7 @@ public:
   void SetRotation(const glm::quat& rotation) { m_rotation = rotation; };
   void SetScale   (const glm::vec3& scale)    { m_scale    = scale;    };
 
+  void Set(const glm::vec3& position, const glm::quat& rotation, const glm::vec3& scale);
   glm::mat4 GetModelMatrix();
 
 private:

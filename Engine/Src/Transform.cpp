@@ -13,6 +13,13 @@ CTransform::CTransform()
 {
 }
 
+void CTransform::Set(const glm::vec3& position, const glm::quat& rotation, const glm::vec3& scale)
+{
+  m_position = position;
+  m_rotation = rotation;
+  m_scale    = scale;
+}
+
 glm::mat4 CTransform::GetModelMatrix()
 {
   glm::mat4 rotationMatrix    = glm::mat4_cast(GetRotation());
