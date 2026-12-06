@@ -61,7 +61,7 @@ TMeshModel CAssimp::ExtractMeshModel(const aiScene* pScene, aiMesh* pMesh) const
   };
 
   ExtractBones(pMesh, model);
-  ProcessNodeTree(pScene, model);
+  ProcessNode(pScene, pScene->mRootNode, model.m_pAnimationContext->m_pRootBone, glm::mat4(1.0f), model);
   ExtractAnimations(pScene, pMesh, model);
 
   return model;
@@ -238,12 +238,6 @@ void CAssimp::ProcessNode(const aiScene* pScene, const aiNode* node, TBoneModel*
     boneModel.m_children.push_back(&model.m_pAnimationContext->m_boneMap[childName]);
     ProcessNode(pScene, node->mChildren[i], boneModel.m_children.back(), globalTransform, model);
   }
-}
-
-void CAssimp::ProcessNodeTree(const aiScene* pScene, TMeshModel& model) const
-{
-  //walk through NodeTree recursive
-  ProcessNode(pScene, pScene->mRootNode, model.m_pAnimationContext->m_pRootBone, glm::mat4(1.0f), model);
 }
 
 glm::mat4 CAssimp::ToGlm(const aiMatrix4x4& m) const

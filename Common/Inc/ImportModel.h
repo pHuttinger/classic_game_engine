@@ -72,6 +72,7 @@ struct TBoneModel final
   glm::mat4                m_parentTransform        = glm::mat4(1.0f);
   glm::mat4                m_localTransform         = glm::mat4(1.0f);
   glm::mat4                m_localKeyframeTransform = glm::mat4(1.0f);
+  glm::mat4                m_finalKeyframeTransform = glm::mat4(1.0f);
   std::vector<TBoneModel*> m_children;
 };
 

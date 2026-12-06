@@ -31,7 +31,6 @@ private:
   void ExtractWeights(aiMesh* pMesh, TMeshModel& model) const;
   void ExtractAnimations(const aiScene* pScene, const aiMesh* pMesh, TMeshModel& model) const;
   void ProcessNode(const aiScene* pScene, const aiNode* node, TBoneModel*& pBoneNode, const glm::mat4& parentTransform, TMeshModel& model) const;
-  void ProcessNodeTree(const aiScene* pScene, TMeshModel& model) const;
 
   glm::mat4 ToGlm(const aiMatrix4x4& m) const;
   glm::quat ToGlm(const aiQuaternion& q) const;

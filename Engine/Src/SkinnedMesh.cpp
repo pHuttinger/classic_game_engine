@@ -62,6 +62,65 @@ void CSkinnedMesh::SetDefaultPose()
   SetBoneTransforms(transforms);
 }
 
+void CSkinnedMesh::KeyframeTest()
+{
+  auto& anim = m_pAnimationContext->m_animations[0];
+
+  for (auto& channel : anim.m_channels)
+  {
+    glm::vec3 pos   = channel.m_positionKeys[7];
+    glm::vec3 scale = channel.m_scaleKeys   [7];
+    glm::quat rot   = channel.m_rotationKeys[7];
+
+    if (m_pAnimationContext->m_boneMap.find(channel.m_nodeName) != m_pAnimationContext->m_boneMap.end())
+    {
+      CTransform transform;
+      transform.SetPosition(pos);
+      transform.SetRotation(rot);
+      transform.SetScale(scale);
+
+      TBoneModel& boneModel = m_pAnimationContext->m_boneMap[channel.m_nodeName];
+      boneModel.m_localKeyframeTransform = transform.GetModelMatrix();
+    }
+  }
+
+  //-----------------------------------------------
+
+  ApplyKeyframeTransforms(*m_pAnimationContext->m_pRootBone, glm::mat4(1.0f));
+
+  //-----------------------------------------------
+
+  std::vector<glm::mat4> transforms;
+  for (auto& kv : m_pAnimationContext->m_boneMap)
+  {
+    transforms.push_back(kv.second.m_finalKeyframeTransform);
+  }
+  SetBoneTransforms(transforms);
+}
+
+void CSkinnedMesh::ApplyKeyframeTransforms(TBoneModel& boneNode, const glm::mat4& parentTransform)
+{
+  const glm::mat4 globalInverse =
+    m_pAnimationContext->m_globalInverseTransform;
+
+  const glm::mat4 globalTransform     =
+    parentTransform                   *
+    boneNode.m_localKeyframeTransform ;    
+
+  const glm::mat4 finalTransform      =
+    globalInverse                     *
+    parentTransform                   *
+    boneNode.m_localKeyframeTransform *
+    boneNode.m_offsetMatrix           ;
+
+  boneNode.m_finalKeyframeTransform = finalTransform;
+
+  for (auto* child : boneNode.m_children)
+  {
+    ApplyKeyframeTransforms(*child, globalTransform);
+  }
+}
+
 //static
 std::vector<TVertexAttribute> CSkinnedMesh::GetVertexAttributes()
 {

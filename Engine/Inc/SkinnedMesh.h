@@ -37,12 +37,14 @@ public:
   TResult Initialize(render::CRenderer& renderer, const render::TDrawItemCreateInfo& createInfo);
   TResult SetRasterizerState(const ERasterizerState state);
   void SetDefaultPose();
+  void KeyframeTest();
 
 private:
 
   void UpdateVertexShaderData(render::CShaderData* pShaderData, const CCamera& camera, const glm::mat4& modelMatrix);
   TResult GetVertexShaderData(render::CRenderer& renderer, std::shared_ptr<render::CShaderData>& pShaderData);
   void SetBoneTransforms(const std::vector<glm::mat4>& transforms);
+  void ApplyKeyframeTransforms(TBoneModel& boneNode, const glm::mat4& parentTransform);
 
   static std::vector<TVertexAttribute> GetVertexAttributes();
   static std::string GetVertexShaderName() { return "VS_SkinnedMesh"; };

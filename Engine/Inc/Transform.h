@@ -8,12 +8,11 @@
 
 namespace cge
 {
-class CTransform
+class CTransform final
 {
 public:
 
   CTransform();
-  virtual ~CTransform() = default;
 
   glm::vec3& GetPosition() { return m_position; };
   glm::quat& GetRotation() { return m_rotation; };
@@ -22,6 +21,10 @@ public:
   const glm::vec3& GetPositionConst() const { return m_position; };
   const glm::quat& GetRotationConst() const { return m_rotation; };
   const glm::vec3& GetScaleConst()    const { return m_scale;    };
+
+  void SetPosition(const glm::vec3& position) { m_position = position; };
+  void SetRotation(const glm::quat& rotation) { m_rotation = rotation; };
+  void SetScale   (const glm::vec3& scale)    { m_scale    = scale;    };
 
   glm::mat4 GetModelMatrix();
 
