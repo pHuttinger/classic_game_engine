@@ -41,10 +41,25 @@ struct TWeight final
 };
 
 //----------------------------------------------------
+// TChannel
+//----------------------------------------------------
+struct TChannel final
+{
+  std::string            m_nodeName;
+  std::vector<glm::vec3> m_positionKeys;
+  std::vector<glm::vec3> m_scaleKeys;
+  std::vector<glm::quat> m_rotationKeys;
+};
+
+//----------------------------------------------------
 // TAnimation
 //----------------------------------------------------
 struct TAnimation final
 {
+  std::string            m_name;
+  double                 m_duration = 0.0f;
+  double                 m_ticksPerSecond = 0.0f;
+  std::vector<TChannel>  m_channels;
 };
 
 //----------------------------------------------------

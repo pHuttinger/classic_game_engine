@@ -161,27 +161,47 @@ void CAssimp::ExtractWeights(aiMesh* pMesh, TMeshModel& model) const
 
 void CAssimp::ExtractAnimations(const aiScene* pScene, const aiMesh* pMesh, TMeshModel& model) const
 {
-  for(size_t i = 0; i < pScene->mNumAnimations; i++)
+  auto& ctx = model.m_pAnimationContext;
+
+  for(size_t a = 0; a < pScene->mNumAnimations; a++)
   {
-    const aiAnimation* animation = pScene->mAnimations[i];
-    for (size_t j = 0; j < animation->mNumChannels; j++)
+    const aiAnimation* aiAnimation = pScene->mAnimations[a];
+
+    ctx->m_animations.push_back(
     {
-      const aiNodeAnim* nodeAnim = animation->mChannels[j];
+      .m_name           = aiAnimation->mName.C_Str(),
+      .m_duration       = aiAnimation->mDuration,
+      .m_ticksPerSecond = aiAnimation->mTicksPerSecond,
+    });
 
-      const aiVectorKey& positionKey = nodeAnim->mPositionKeys[7];
-      const aiVectorKey& scaleKey    = nodeAnim->mScalingKeys [7];
-      const aiQuatKey& rotationKey   = nodeAnim->mRotationKeys[7];
+    for (size_t c = 0; c < aiAnimation->mNumChannels; c++)
+    {
+      const aiNodeAnim* nodeAnim = aiAnimation->mChannels[c];
 
-      if (model.m_pAnimationContext->m_boneMap.find(nodeAnim->mNodeName.C_Str()) != model.m_pAnimationContext->m_boneMap.end())
+      TChannel channel
       {
-        glm::mat4 localTransform =
-          glm::translate(glm::mat4(1.0f), ToGlm(positionKey.mValue)) *
-          glm::mat4_cast(ToGlm(rotationKey.mValue)) *
-          glm::scale(glm::mat4(1.0f), ToGlm(scaleKey.mValue));
+        .m_nodeName = nodeAnim->mNodeName.C_Str(),
+      };
 
-        TBoneModel& boneModel = model.m_pAnimationContext->m_boneMap[nodeAnim->mNodeName.C_Str()];
-        boneModel.m_localKeyframeTransform = localTransform;
+      for (size_t p = 0; p < nodeAnim->mNumPositionKeys; p++)
+      {
+        const aiVectorKey& positionKey = nodeAnim->mPositionKeys[p];
+        channel.m_positionKeys.push_back(ToGlm(positionKey.mValue));
       }
+
+      for (size_t r = 0; r < nodeAnim->mNumRotationKeys; r++)
+      {
+        const aiQuatKey& rotationKey = nodeAnim->mRotationKeys[r];
+        channel.m_rotationKeys.push_back(ToGlm(rotationKey.mValue));
+      }
+
+      for (size_t s = 0; s < nodeAnim->mNumScalingKeys; s++)
+      {
+        const aiVectorKey& scaleKey = nodeAnim->mScalingKeys[s];
+        channel.m_scaleKeys.push_back(ToGlm(scaleKey.mValue));
+      }
+
+      ctx->m_animations.back().m_channels.push_back(channel);
     }
   }
 }
