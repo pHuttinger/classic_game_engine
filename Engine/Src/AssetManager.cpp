@@ -142,7 +142,7 @@ TResult CAssetManager::CreateSkinnedMesh(TSkinnedMeshCreateInfo& createInfo, CSk
   CGE_TRY(skinnedMesh->Initialize(m_instance.GetRenderProxy().GetRenderer(), drawItem));
 
   skinnedMesh->m_pAnimationContext = createInfo.m_pAnimationContext;
-  skinnedMesh->KeyframeTest();
+  skinnedMesh->SetDefaultPose();
 
   pSkinnedMesh = skinnedMesh.get();
   m_assetStore.m_skinnedMeshes.push_back(std::move(skinnedMesh));

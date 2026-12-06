@@ -62,15 +62,15 @@ void CSkinnedMesh::SetDefaultPose()
   SetBoneTransforms(transforms);
 }
 
-void CSkinnedMesh::KeyframeTest()
+void CSkinnedMesh::KeyframeTest(size_t index)
 {
   auto& anim = m_pAnimationContext->m_animations[0];
 
   for (auto& channel : anim.m_channels)
   {
-    glm::vec3 pos   = channel.m_positionKeys[7].m_value;
-    glm::vec3 scale = channel.m_scaleKeys   [7].m_value;
-    glm::quat rot   = channel.m_rotationKeys[7].m_value;
+    glm::vec3 pos   = channel.m_positionKeys[index].m_value;
+    glm::vec3 scale = channel.m_scaleKeys   [index].m_value;
+    glm::quat rot   = channel.m_rotationKeys[index].m_value;
 
     if (m_pAnimationContext->m_boneMap.find(channel.m_nodeName) != m_pAnimationContext->m_boneMap.end())
     {

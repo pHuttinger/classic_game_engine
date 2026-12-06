@@ -37,7 +37,7 @@ public:
   TResult Initialize(render::CRenderer& renderer, const render::TDrawItemCreateInfo& createInfo);
   TResult SetRasterizerState(const ERasterizerState state);
   void SetDefaultPose();
-  void KeyframeTest();
+  void KeyframeTest(size_t index);
 
 private:
 
