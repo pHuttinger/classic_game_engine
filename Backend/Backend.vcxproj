@@ -160,6 +160,19 @@
     <ClInclude Include="Inc\DX11\DX11.h" />
     <ClInclude Include="Inc\DX11\DX11Instance.h" />
     <ClInclude Include="Inc\Instance.h" />
+    <ClInclude Include="Inc\OpenGL\OpenGL.h" />
+    <ClInclude Include="Inc\OpenGL\OpenGLBuffer.h" />
+    <ClInclude Include="Inc\OpenGL\OpenGLDepthBuffer.h" />
+    <ClInclude Include="Inc\OpenGL\OpenGLInstance.h" />
+    <ClInclude Include="Inc\OpenGL\OpenGLPipeline.h" />
+    <ClInclude Include="Inc\OpenGL\OpenGLPixelShader.h" />
+    <ClInclude Include="Inc\OpenGL\OpenGLRasterizerState.h" />
+    <ClInclude Include="Inc\OpenGL\OpenGLRenderTarget.h" />
+    <ClInclude Include="Inc\OpenGL\OpenGLSampler.h" />
+    <ClInclude Include="Inc\OpenGL\OpenGLSurface.h" />
+    <ClInclude Include="Inc\OpenGL\OpenGLTexture.h" />
+    <ClInclude Include="Inc\OpenGL\OpenGLVertexDescriptor.h" />
+    <ClInclude Include="Inc\OpenGL\OpenGLVertexShader.h" />
     <ClInclude Include="Inc\Pipeline.h" />
     <ClInclude Include="Inc\PixelShader.h" />
     <ClInclude Include="Inc\RasterizerState.h" />
@@ -168,6 +181,7 @@
     <ClInclude Include="Inc\VertexShader.h" />
     <ClInclude Include="Inc\VertexDescriptor.h" />
     <ClInclude Include="Inc\Texture.h" />
+    <ClInclude Include="Src\OpenGL\OpenGLShaderUtil.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Src\DX11\DX11RasterizerState.cpp" />
@@ -184,6 +198,19 @@
     <ClCompile Include="Src\DX11\DX11Pipeline.cpp" />
     <ClCompile Include="Src\DX11\DX11Instance.cpp" />
     <ClCompile Include="Src\Instance.cpp" />
+    <ClCompile Include="Src\OpenGL\OpenGL.cpp" />
+    <ClCompile Include="Src\OpenGL\OpenGLBuffer.cpp" />
+    <ClCompile Include="Src\OpenGL\OpenGLDepthBuffer.cpp" />
+    <ClCompile Include="Src\OpenGL\OpenGLInstance.cpp" />
+    <ClCompile Include="Src\OpenGL\OpenGLPipeline.cpp" />
+    <ClCompile Include="Src\OpenGL\OpenGLPixelShader.cpp" />
+    <ClCompile Include="Src\OpenGL\OpenGLRasterizerState.cpp" />
+    <ClCompile Include="Src\OpenGL\OpenGLRenderTarget.cpp" />
+    <ClCompile Include="Src\OpenGL\OpenGLSampler.cpp" />
+    <ClCompile Include="Src\OpenGL\OpenGLSurface.cpp" />
+    <ClCompile Include="Src\OpenGL\OpenGLTexture.cpp" />
+    <ClCompile Include="Src\OpenGL\OpenGLVertexDescriptor.cpp" />
+    <ClCompile Include="Src\OpenGL\OpenGLVertexShader.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

@@ -3,6 +3,7 @@
 //////////////////////////////////////////////////////
 
 #include "../Inc/DX11/DX11Instance.h"
+#include "../Inc/OpenGL/OpenGLInstance.h"
 
 namespace cge::rhi
 {
@@ -24,7 +25,7 @@ TResult CreateInstance(const TCreateInfo& createInfo, std::unique_ptr<IInstance>
   switch (createInfo.m_backend)
   {
     case EBackend::DX11  : return CreateInstance<dx11::CInstance>(createInfo, pInstance);
-    case EBackend::OpenGL: return TResult::Error("OpenGL is not implemented yet!");
+    case EBackend::OpenGL: return CreateInstance<opengl::CInstance>(createInfo, pInstance);
   }
 
   return TResult::Error("invalid 'lpe::rhi::EBackend'!");
