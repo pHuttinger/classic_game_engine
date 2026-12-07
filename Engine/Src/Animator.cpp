@@ -122,7 +122,7 @@ void CAnimator::ApplyKeyframeTransforms(TBoneModel& boneNode, const glm::mat4& p
     boneNode.m_localKeyframeTransform *
     boneNode.m_offsetMatrix           ;
 
-  m_mesh.m_vertexShaderData.m_bones[boneNode.m_boneIndex] = finalTransform;
+  m_mesh.SetBoneTransform(boneNode.m_boneIndex, finalTransform);
 
   for (auto* child : boneNode.m_children)
   {

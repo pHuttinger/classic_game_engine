@@ -35,7 +35,6 @@ class CSkinnedMesh
 friend class CActor;
 friend class CSceneManager;
 friend class CAssetManager;
-friend class CAnimator;
 
 public:
 
@@ -45,6 +44,7 @@ public:
   TResult SetRasterizerState(const ERasterizerState state);
   void SetAnimationContext(std::shared_ptr<TAnimationContext> pContext);
   void SetDefaultPose();
+  void SetBoneTransform(const size_t boneIndex, const glm::mat4& transform);
 
   CAnimator& GetAnimator() { return m_animator; };
 

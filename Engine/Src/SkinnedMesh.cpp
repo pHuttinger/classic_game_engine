@@ -8,6 +8,7 @@ namespace cge
 {
 CSkinnedMesh::CSkinnedMesh()
   : m_animator(*this)
+  , m_vertexShaderData{}
 {
 }
 
@@ -43,7 +44,7 @@ void CSkinnedMesh::SetBoneTransforms(const std::vector<glm::mat4>& transforms)
   {
     for (size_t i = transforms.size(); i < CGE_MAX_BONES; i++)
     {
-      m_vertexShaderData.m_bones[i] = glm::transpose(glm::mat4(1.0f));
+      m_vertexShaderData.m_bones[i] = glm::mat4(1.0f);
     }
   }
 }
@@ -61,10 +62,18 @@ void CSkinnedMesh::SetDefaultPose()
       kv.second.m_localTransform    *
       kv.second.m_offsetMatrix      ;
 
-    transforms.push_back(glm::transpose(defaultPoseMatrix));
+    transforms.push_back(defaultPoseMatrix);
   }
 
   SetBoneTransforms(transforms);
+}
+
+void CSkinnedMesh::SetBoneTransform(const size_t boneIndex, const glm::mat4& transform)
+{
+  if (boneIndex < CGE_MAX_BONES)
+  {
+    m_vertexShaderData.m_bones[boneIndex] = transform;
+  }
 }
 
 //static
