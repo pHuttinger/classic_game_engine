@@ -11,14 +11,10 @@ namespace cge
 CAnimator::CAnimator(CSkinnedMesh& skinnedMesh)
   : m_mesh(skinnedMesh)
 {
+  m_pContext = m_mesh.GetAnimationContext();
 }
 
-void CAnimator::SetContext(std::shared_ptr<TAnimationContext> pContext)
-{
-  m_pContext = pContext;
-}
-
-void CAnimator::SetCurrentAnimation(const std::string& name)
+void CAnimator::Set(const std::string& name)
 {
   for (auto& animation : m_pContext->m_animations)
   {
@@ -31,14 +27,14 @@ void CAnimator::SetCurrentAnimation(const std::string& name)
   }
 }
 
-void CAnimator::ResetAnimation()
+void CAnimator::Reset()
 {
   m_mesh.SetDefaultPose();
   m_pCurrentAnimation = nullptr;
   m_time = 0.0f;
 }
 
-void CAnimator::PlayAnimation(float deltaTime)
+void CAnimator::Play(float deltaTime)
 {
   if (m_pCurrentAnimation == nullptr)
   {

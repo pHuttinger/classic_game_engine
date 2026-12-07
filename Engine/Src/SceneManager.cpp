@@ -71,18 +71,18 @@ void CSceneManager::EvaluateActor(CCamera& camera, CActor* pActor, const glm::ma
     EvaluateActor(camera, pChild, model);
   }
 
-  for (const TStaticMeshContext& staticMeshContext : pActor->GetStaticMeshes())
+  for (const TStaticMeshInstance& staticMeshContext : pActor->GetStaticMeshes())
   {
     EvaluateStaticMesh(camera, model, staticMeshContext);
   }
 
-  for (const TSkinnedMeshContext& skinnedMeshContext : pActor->GetSkinnedMeshes())
+  for (const TSkinnedMeshInstance& skinnedMeshContext : pActor->GetSkinnedMeshes())
   {
     EvaluateSkinnedMesh(camera, model, skinnedMeshContext);
   }
 }
 
-void CSceneManager::EvaluateStaticMesh(CCamera& camera, const glm::mat4& model, const TStaticMeshContext& staticMeshContext)
+void CSceneManager::EvaluateStaticMesh(CCamera& camera, const glm::mat4& model, const TStaticMeshInstance& staticMeshContext)
 {
   CStaticMesh* pStaticMesh = staticMeshContext.m_pStaticMesh;
   render::CShaderData* pVertexShaderData = staticMeshContext.m_pVertexShaderData.get();
@@ -98,7 +98,7 @@ void CSceneManager::EvaluateStaticMesh(CCamera& camera, const glm::mat4& model, 
   m_instance.GetRenderProxy().GetFrameInput().AddDrawCall(drawCall);
 }
 
-void CSceneManager::EvaluateSkinnedMesh(CCamera& camera, const glm::mat4& model, const TSkinnedMeshContext& staticMeshContext)
+void CSceneManager::EvaluateSkinnedMesh(CCamera& camera, const glm::mat4& model, const TSkinnedMeshInstance& staticMeshContext)
 {
   CSkinnedMesh* pSkinnedMesh = staticMeshContext.m_pSkinnedMesh;
   render::CShaderData* pVertexShaderData = staticMeshContext.m_pVertexShaderData.get();

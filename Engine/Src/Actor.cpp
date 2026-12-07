@@ -17,7 +17,7 @@ TResult CActor::AddStaticMesh(CStaticMesh* pStaticMesh)
   std::shared_ptr<render::CShaderData> pVertexShaderData;
   CGE_TRY(pStaticMesh->GetVertexShaderData(m_instance.GetRenderProxy().GetRenderer(), pVertexShaderData));
 
-  TStaticMeshContext staticMeshContext
+  TStaticMeshInstance staticMeshContext
   {
     .m_pStaticMesh       = pStaticMesh,
     .m_pVertexShaderData = pVertexShaderData,
@@ -32,7 +32,7 @@ TResult CActor::AddSkinnedMesh(CSkinnedMesh* pSkinnedMesh)
   std::shared_ptr<render::CShaderData> pVertexShaderData;
   CGE_TRY(pSkinnedMesh->GetVertexShaderData(m_instance.GetRenderProxy().GetRenderer(), pVertexShaderData));
 
-  TSkinnedMeshContext skinnedMeshContext
+  TSkinnedMeshInstance skinnedMeshContext
   {
     .m_pSkinnedMesh      = pSkinnedMesh,
     .m_pVertexShaderData = pVertexShaderData,
@@ -45,5 +45,29 @@ TResult CActor::AddSkinnedMesh(CSkinnedMesh* pSkinnedMesh)
 void CActor::AddChild(CActor* pChild)
 {
   m_childs.push_back(pChild);
+}
+
+void CActor::SetAnimation(const size_t skinnedMeshIndex, const std::string& name)
+{
+  if (skinnedMeshIndex < m_skinnedMeshes.size())
+  {
+    m_skinnedMeshes[skinnedMeshIndex].m_animator.Set(name);
+  }
+}
+
+void CActor::Play(const size_t skinnedMeshIndex, const float deltaTime)
+{
+  if (skinnedMeshIndex < m_skinnedMeshes.size())
+  {
+    m_skinnedMeshes[skinnedMeshIndex].m_animator.Play(deltaTime);
+  }
+}
+
+void CActor::StopAnimation(const size_t skinnedMeshIndex)
+{
+  if (skinnedMeshIndex < m_skinnedMeshes.size())
+  {
+    m_skinnedMeshes[skinnedMeshIndex].m_animator.Reset();
+  }
 }
 }

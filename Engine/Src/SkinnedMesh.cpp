@@ -6,12 +6,6 @@
 
 namespace cge
 {
-CSkinnedMesh::CSkinnedMesh()
-  : m_animator(*this)
-  , m_vertexShaderData{}
-{
-}
-
 TResult CSkinnedMesh::Initialize(render::CRenderer& renderer, const render::TDrawItemCreateInfo& createInfo)
 {
   CGE_TRY(renderer.GetDrawItemFactory().CreateDrawItem(createInfo, m_pDrawItem));
@@ -114,6 +108,5 @@ TResult CSkinnedMesh::SetRasterizerState(const ERasterizerState state)
 void CSkinnedMesh::SetAnimationContext(std::shared_ptr<TAnimationContext> pContext)
 {
   m_pAnimationContext = pContext;
-  m_animator.SetContext(pContext);
 }
 }

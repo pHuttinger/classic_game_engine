@@ -12,26 +12,29 @@ namespace cge
 {
 class CInstance;
 
+using TShaderDataHandle = std::shared_ptr<render::CShaderData>;
+
 //----------------------------------------------------
-// TStaticMeshContext
+// TStaticMeshInstance
 //----------------------------------------------------
-struct TStaticMeshContext final
+struct TStaticMeshInstance final
 {
-  CStaticMesh* m_pStaticMesh = nullptr;
-  std::shared_ptr<render::CShaderData> m_pVertexShaderData;
+  CStaticMesh*      m_pStaticMesh = nullptr;
+  TShaderDataHandle m_pVertexShaderData;
 };
 
 //----------------------------------------------------
-// TSkinnedMeshContext
+// TSkinnedMeshInstance
 //----------------------------------------------------
-struct TSkinnedMeshContext final
+struct TSkinnedMeshInstance final
 {
-  CSkinnedMesh* m_pSkinnedMesh = nullptr;
-  std::shared_ptr<render::CShaderData> m_pVertexShaderData;
+  CSkinnedMesh*     m_pSkinnedMesh = nullptr;
+  TShaderDataHandle m_pVertexShaderData;
+  CAnimator         m_animator     = CAnimator(*m_pSkinnedMesh);
 };
 
 //----------------------------------------------------
-// TStaticMeshContext
+// TStaticMeshInstance
 //----------------------------------------------------
 class CActor final
 {
@@ -43,17 +46,22 @@ public:
   TResult AddSkinnedMesh(CSkinnedMesh* pSkinnedMesh);
   void AddChild(CActor* pChild);
 
+  // Animation control functions for skinned meshes
+  void SetAnimation(const size_t skinnedMeshIndex, const std::string& name);
+  void Play(const size_t skinnedMeshIndex, const float deltaTime);
+  void StopAnimation(const size_t skinnedMeshIndex);
+
   CTransform& GetTransform() { return m_transform; }
-  const std::vector<TStaticMeshContext>& GetStaticMeshes() const { return m_staticMeshes; }
-  const std::vector<TSkinnedMeshContext>& GetSkinnedMeshes() const { return m_skinnedMeshes; }
+  const std::vector<TStaticMeshInstance>& GetStaticMeshes() const { return m_staticMeshes; }
+  const std::vector<TSkinnedMeshInstance>& GetSkinnedMeshes() const { return m_skinnedMeshes; }
   const std::vector<CActor*> GetChilds() const { return m_childs; }
 
 private:
 
-  CInstance&                       m_instance;
-  CTransform                       m_transform;
-  std::vector<TStaticMeshContext>  m_staticMeshes;
-  std::vector<TSkinnedMeshContext> m_skinnedMeshes;
-  std::vector<CActor*>             m_childs;
+  CInstance&                        m_instance;
+  CTransform                        m_transform;
+  std::vector<TStaticMeshInstance>  m_staticMeshes;
+  std::vector<TSkinnedMeshInstance> m_skinnedMeshes;
+  std::vector<CActor*>              m_childs;
 };
 }

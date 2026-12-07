@@ -16,10 +16,9 @@ public:
 
   CAnimator(CSkinnedMesh& skinnedMesh);
 
-  void SetContext(std::shared_ptr<TAnimationContext> pContext);
-  void SetCurrentAnimation(const std::string& name = "");
-  void PlayAnimation(const float deltaTime);
-  void ResetAnimation();
+  void Set(const std::string& name = "");
+  void Play(const float deltaTime);
+  void Reset();
 
 private:
 

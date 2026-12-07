@@ -56,16 +56,14 @@ void CTestGame::OnTick(const float deltaTime)
   m_pMan->GetTransform().GetRotation() = glm::rotate(glm::mat4(1.0f), glm::radians(rotationAngle += rotationSpeed), glm::vec3(0.0f, 1.0f, 0.0f));
   m_pBox->GetTransform().GetRotation() = glm::rotate(glm::mat4(1.0f), glm::radians(rotationAngle * 2.0f), glm::vec3(1.0f, 1.0f, 1.0f));
 
-  auto* pManMesh = m_pMan->GetSkinnedMeshes().front().m_pSkinnedMesh;
-
   if (cge::CKeyboard::IsKeyPressed(VK_SPACE))
   {
-    pManMesh->GetAnimator().SetCurrentAnimation("ArmatureAction");
+    m_pMan->SetAnimation(0U, "ArmatureAction");
   }
   else if (cge::CKeyboard::IsKeyReleased(VK_SPACE))
   {
-    pManMesh->GetAnimator().ResetAnimation();
+    m_pMan->StopAnimation(0U);
   }
 
-  pManMesh->GetAnimator().PlayAnimation(deltaTime);
+  m_pMan->Play(0U, deltaTime);
 }

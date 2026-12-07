@@ -38,15 +38,13 @@ friend class CAssetManager;
 
 public:
 
-  CSkinnedMesh();
-
   TResult Initialize(render::CRenderer& renderer, const render::TDrawItemCreateInfo& createInfo);
   TResult SetRasterizerState(const ERasterizerState state);
   void SetAnimationContext(std::shared_ptr<TAnimationContext> pContext);
   void SetDefaultPose();
   void SetBoneTransform(const size_t boneIndex, const glm::mat4& transform);
 
-  CAnimator& GetAnimator() { return m_animator; };
+  std::shared_ptr<TAnimationContext> GetAnimationContext() const { return m_pAnimationContext; }
 
 private:
 
@@ -64,6 +62,5 @@ private:
   TSkinnedMeshVertexShaderData       m_vertexShaderData;
   std::vector<TAnimation>            m_animations;
   std::shared_ptr<TAnimationContext> m_pAnimationContext;
-  CAnimator                          m_animator;
 };
 }
