@@ -19,6 +19,7 @@ public:
   void SetContext(std::shared_ptr<TAnimationContext> pContext);
   void SetCurrentAnimation(const std::string& name = "");
   void PlayAnimation(const float deltaTime);
+  void ResetAnimation();
 
 private:
 

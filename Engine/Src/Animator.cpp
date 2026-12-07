@@ -29,8 +29,13 @@ void CAnimator::SetCurrentAnimation(const std::string& name)
       return;
     }
   }
+}
+
+void CAnimator::ResetAnimation()
+{
   m_mesh.SetDefaultPose();
   m_pCurrentAnimation = nullptr;
+  m_time = 0.0f;
 }
 
 void CAnimator::PlayAnimation(float deltaTime)

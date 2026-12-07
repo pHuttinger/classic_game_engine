@@ -62,9 +62,9 @@ void CTestGame::OnTick(const float deltaTime)
   {
     pManMesh->GetAnimator().SetCurrentAnimation("ArmatureAction");
   }
-  else if (cge::CKeyboard::IsKeyPressed(VK_RETURN))
+  else if (cge::CKeyboard::IsKeyReleased(VK_SPACE))
   {
-    pManMesh->GetAnimator().SetCurrentAnimation();
+    pManMesh->GetAnimator().ResetAnimation();
   }
 
   pManMesh->GetAnimator().PlayAnimation(deltaTime);
