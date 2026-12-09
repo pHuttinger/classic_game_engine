@@ -37,7 +37,7 @@ TResult CAssimp::LoadActorFromFile(const std::filesystem::path& filename, TActor
     }
 
     //TODO don't do it so
-    meshModel.m_textureNames = { "models/running/texture.png" };
+    meshModel.m_textureNames = { "models/lumberjack/lumberjack.png" };
 
     model.m_meshModels.push_back(meshModel);
   }
@@ -162,6 +162,8 @@ void CAssimp::ExtractWeights(aiMesh* pMesh, TMeshModel& model) const
 void CAssimp::ExtractAnimations(const aiScene* pScene, const aiMesh* pMesh, TMeshModel& model) const
 {
   auto& ctx = model.m_pAnimationContext;
+
+  ctx->m_globalInverseTransform = glm::inverse(ToGlm(pScene->mRootNode->mTransformation));
 
   for(size_t a = 0; a < pScene->mNumAnimations; a++)
   {

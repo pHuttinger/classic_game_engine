@@ -73,6 +73,7 @@ glm::vec3 CAnimator::GetCurrentPosition(const TChannel& channel) const
       return glm::mix(keyframe1.m_value, keyframe2.m_value, factor);
     }
   }
+  return glm::vec3(0.0f);
 }
 
 glm::quat CAnimator::GetCurrentRotation(const TChannel& channel) const
@@ -87,6 +88,7 @@ glm::quat CAnimator::GetCurrentRotation(const TChannel& channel) const
       return glm::slerp(keyframe1.m_value, keyframe2.m_value, factor);
     }
   }
+  return glm::quat(1.0f, 0.0f, 0.0f, 0.0f);
 }
 
 glm::vec3 CAnimator::GetCurrentScaling(const TChannel& channel) const
@@ -101,6 +103,7 @@ glm::vec3 CAnimator::GetCurrentScaling(const TChannel& channel) const
       return glm::mix(keyframe1.m_value, keyframe2.m_value, factor);
     }
   }
+  return glm::vec3(1.0f);
 }
 
 void CAnimator::ApplyKeyframeTransforms(TBoneModel& boneNode, const glm::mat4& parentTransform)

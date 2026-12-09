@@ -30,17 +30,18 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
   cge::filesystem::CAssimp assimp;
 
   cge::TActorModel manModel;
-  assimp.LoadActorFromFile("models/running/running.glb", manModel);
+  assimp.LoadActorFromFile("models/lumberjack/lumberjack.gltf", manModel);
   if (cge::TResult result = assetManager.CreateActor(manModel, m_pMan); result.IsError())
   {
     return result;
   }
 
-  m_pMan->GetTransform().GetScale() *= 0.5f;
+  m_pMan->GetTransform().GetScale() *= 2.0f;
+  m_pBox->GetTransform().GetPosition() = glm::vec3(-4.0f, 2.0f, 5.0f);
 
   cge::CScene* pScene = sceneManager.CreateScene("TestScene");
   pScene->AddActor(m_pMan);
-  m_pMan->AddChild(m_pBox);
+  pScene->AddActor(m_pBox);
 
   cge::CCamera& camera = pScene->GetCurrentCamera();
   camera.GetTransform().GetPosition() = glm::vec3(0.0f, 2.0f, -5.0f);
@@ -56,11 +57,20 @@ void CTestGame::OnTick(const float deltaTime)
   m_pMan->GetTransform().GetRotation() = glm::rotate(glm::mat4(1.0f), glm::radians(rotationAngle += rotationSpeed), glm::vec3(0.0f, 1.0f, 0.0f));
   m_pBox->GetTransform().GetRotation() = glm::rotate(glm::mat4(1.0f), glm::radians(rotationAngle * 2.0f), glm::vec3(1.0f, 1.0f, 1.0f));
 
-  if (cge::CKeyboard::IsKeyPressed(VK_SPACE))
+  if (cge::CKeyboard::IsKeyPressed('W'))
   {
-    m_pMan->SetAnimation(0U, "ArmatureAction");
+    m_pMan->SetAnimation(0U, "Walk");
   }
-  else if (cge::CKeyboard::IsKeyReleased(VK_SPACE))
+  else if (cge::CKeyboard::IsKeyReleased('W'))
+  {
+    m_pMan->StopAnimation(0U);
+  }
+
+  if (cge::CKeyboard::IsKeyPressed('E'))
+  {
+    m_pMan->SetAnimation(0U, "Chop");
+  }
+  else if (cge::CKeyboard::IsKeyReleased('E'))
   {
     m_pMan->StopAnimation(0U);
   }

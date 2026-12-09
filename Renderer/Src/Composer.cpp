@@ -8,6 +8,8 @@ namespace cge::render
 {
 constexpr const size_t PLANE_INDEX_COUNT = 6U;
 constexpr const uint16_t PS_CBUFFER_SLOT = 0U;
+constexpr const char* COMPOSER_VERTEX_SHADER_NAME = "VS_Composer";
+constexpr const char* COMPOSER_PIXEL_SHADER_NAME = "PS_Composer";
 
 CComposer::CComposer(CBackend& backend)
   : m_backend(backend)
@@ -51,7 +53,7 @@ TResult CComposer::CreateVertexShader()
 {
   rhi::TVertexShaderCreateInfo createInfo
   {
-    .m_shaderName = "VS_Composer"
+    .m_shaderName = COMPOSER_VERTEX_SHADER_NAME
   };
 
   CGE_TRY(m_backend.GetInstance().CreateVertexShader(createInfo, m_renderResources.m_pVertexShader));
@@ -63,7 +65,7 @@ TResult CComposer::CreatePixelShader()
 {
   rhi::TPixelShaderCreateInfo createInfo
   {
-    .m_shaderName = "PS_Composer"
+    .m_shaderName = COMPOSER_PIXEL_SHADER_NAME
   };
 
   CGE_TRY(m_backend.GetInstance().CreatePixelShader(createInfo, m_renderResources.m_pPixelShader));
