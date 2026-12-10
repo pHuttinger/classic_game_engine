@@ -9,7 +9,7 @@ PS_INPUT VSMain(VS_INPUT input)
   PS_INPUT output;
 
   output.position = mul(float4(input.position, 1.0f), data.m_mvp);
-  output.normal   = mul(input.normal, (float3x4) data.m_model);
+  output.normal   = mul(input.normal, (float3x3) data.m_model);
   output.texcoord = input.texcoord;
 	
   return output;

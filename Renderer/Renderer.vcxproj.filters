@@ -60,6 +60,9 @@
     <ClInclude Include="Shader\SkinnedMesh\SkinnedMeshSharedResources.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="Shader\Common\MaterialSharedResources.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Src\Renderer.cpp">

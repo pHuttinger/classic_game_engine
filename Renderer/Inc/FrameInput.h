@@ -6,6 +6,7 @@
 
 #include "DrawItem.h"
 #include "ShaderData.h"
+#include "../Shader/Composer/ComposerSharedResources.h"
 
 namespace cge::render
 {
@@ -33,12 +34,12 @@ public:
   void Reset();
   void AddDrawCall(const TDrawCall& drawCall);
   void SetCameraPosition(const glm::vec3& position);
+  void SetInvertedViewProjection(const glm::mat4& invViewProjection);
 
 private:
 
-  glm::vec4              m_clearColor;
-  glm::vec3              m_lightDirection;
-  glm::vec3              m_cameraPosition;
-  std::vector<TDrawCall> m_drawCalls;
+  glm::vec4                m_clearColor;
+  TComposerPixelShaderData m_composerPixelShaderData;
+  std::vector<TDrawCall>   m_drawCalls;
 };
 }

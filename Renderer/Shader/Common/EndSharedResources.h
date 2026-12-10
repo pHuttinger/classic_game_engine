@@ -11,6 +11,7 @@
 #undef float3
 #undef float4
 #undef float4x4
+#undef uint
 
 #undef FINAL
 

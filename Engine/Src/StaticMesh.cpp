@@ -6,6 +6,15 @@
 
 namespace cge
 {
+CStaticMesh::CStaticMesh()
+  : m_materialPixelShaderData
+  {
+    .m_metallic  = STATIC_MESH_DEFAULT_METALLIC,
+    .m_roughness = STATIC_MESH_DEFAULT_ROUGHNESS,
+  }
+{
+}
+
 TResult CStaticMesh::Initialize(render::CRenderer& renderer, const render::TDrawItemCreateInfo& createInfo)
 {
   CGE_TRY(renderer.GetDrawItemFactory().CreateDrawItem(createInfo, m_pDrawItem));
@@ -20,6 +29,21 @@ TResult CStaticMesh::GetVertexShaderData(render::CRenderer& renderer, std::share
   {
     .m_size        = sizeof(TStaticMeshVertexShaderData),
     .m_destination = render::EShaderDataDestination::Vertex,
+  };
+
+  CGE_TRY(pShaderData->Initialize(shaderDataCreateInfo));
+
+  return TResult::Okay();
+}
+
+TResult CStaticMesh::GetMaterialPixelShaderData(render::CRenderer& renderer, std::shared_ptr<render::CShaderData>& pShaderData)
+{
+  pShaderData = std::make_shared<render::CShaderData>(renderer);
+
+  render::TShaderDataCreateInfo shaderDataCreateInfo
+  {
+    .m_size        = sizeof(TMaterialPixelShaderData),
+    .m_destination = render::EShaderDataDestination::Pixel,
   };
 
   CGE_TRY(pShaderData->Initialize(shaderDataCreateInfo));
@@ -51,6 +75,17 @@ void CStaticMesh::UpdateVertexShaderData(render::CShaderData* pShaderData, const
   {
     .m_size  = sizeof(TStaticMeshVertexShaderData),
     .m_pData = &vertexShaderData,
+  };
+
+  pShaderData->SetData(dataHandle);
+}
+
+void CStaticMesh::UpdateMaterialPixelShaderData(render::CShaderData* pShaderData)
+{
+  TDataHandle dataHandle
+  {
+    .m_size  = sizeof(TMaterialPixelShaderData),
+    .m_pData = &m_materialPixelShaderData,
   };
 
   pShaderData->SetData(dataHandle);

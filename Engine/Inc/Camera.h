@@ -41,6 +41,7 @@ public:
 
   const glm::mat4 GetViewMatrix() const;
   const glm::mat4 GetProjectionMatrix() const;
+  const glm::mat4 GetInvertedViewProjection() const;
 
   bool SphereInFrustum(const glm::vec3& center, float radius) const;
 

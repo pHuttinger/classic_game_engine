@@ -10,11 +10,15 @@
 #include "Transform.h"
 #include "Animator.h"
 #include <Renderer/Shader/SkinnedMesh/SkinnedMeshSharedResources.h>
+#include <Renderer/Shader/Common/MaterialSharedResources.h>
 
 namespace cge
 {
 constexpr const char* SKINNED_MESH_VERTEX_SHADER_NAME = "VS_SkinnedMesh";
 constexpr const char* SKINNED_MESH_PIXEL_SHADER_NAME = "PS_SkinnedMesh";
+
+constexpr const float SKINNED_MESH_DEFAULT_ROUGHNESS = 0.5f;
+constexpr const float SKINNED_MESH_DEFAULT_METALLIC = 0.5f;
 
 //----------------------------------------------------
 // TSkinnedMeshCreateInfo
@@ -48,9 +52,11 @@ public:
 
 private:
 
-  void UpdateVertexShaderData(render::CShaderData* pShaderData, const CCamera& camera, const glm::mat4& modelMatrix);
   TResult GetVertexShaderData(render::CRenderer& renderer, std::shared_ptr<render::CShaderData>& pShaderData);
+  TResult GetMaterialPixelShaderData(render::CRenderer& renderer, std::shared_ptr<render::CShaderData>& pShaderData);
   void SetBoneTransforms(const std::vector<glm::mat4>& transforms);
+  void UpdateVertexShaderData(render::CShaderData* pShaderData, const CCamera& camera, const glm::mat4& modelMatrix);
+  void UpdateMaterialPixelShaderData(render::CShaderData* pShaderData);
 
   static std::vector<TVertexAttribute> GetVertexAttributes();
   static std::string GetVertexShaderName() { return SKINNED_MESH_VERTEX_SHADER_NAME; };
@@ -60,6 +66,7 @@ private:
 
   std::unique_ptr<render::CDrawItem> m_pDrawItem;
   TSkinnedMeshVertexShaderData       m_vertexShaderData;
+  TMaterialPixelShaderData           m_materialPixelShaderData;
   std::vector<TAnimation>            m_animations;
   std::shared_ptr<TAnimationContext> m_pAnimationContext;
 };

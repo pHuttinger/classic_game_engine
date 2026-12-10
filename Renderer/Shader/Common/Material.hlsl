@@ -1,0 +1,12 @@
+//////////////////////////////////////////////////////
+// Copyright (C) P.Huttinger 2026 - CGE game engine //
+//////////////////////////////////////////////////////
+
+#pragma once
+
+#include "MaterialSharedResources.h"
+
+cbuffer PS_CBUFFER
+{
+  TMaterialPixelShaderData material;
+};

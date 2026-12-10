@@ -17,10 +17,14 @@ TResult CActor::AddStaticMesh(CStaticMesh* pStaticMesh)
   std::shared_ptr<render::CShaderData> pVertexShaderData;
   CGE_TRY(pStaticMesh->GetVertexShaderData(m_instance.GetRenderProxy().GetRenderer(), pVertexShaderData));
 
+  std::shared_ptr<render::CShaderData> pPixelShaderData;
+  CGE_TRY(pStaticMesh->GetMaterialPixelShaderData(m_instance.GetRenderProxy().GetRenderer(), pPixelShaderData));
+
   TStaticMeshInstance staticMeshContext
   {
     .m_pStaticMesh       = pStaticMesh,
     .m_pVertexShaderData = pVertexShaderData,
+    .m_pPixelShaderData  = pPixelShaderData,
   };
 
   m_staticMeshes.push_back(staticMeshContext);
@@ -32,10 +36,14 @@ TResult CActor::AddSkinnedMesh(CSkinnedMesh* pSkinnedMesh)
   std::shared_ptr<render::CShaderData> pVertexShaderData;
   CGE_TRY(pSkinnedMesh->GetVertexShaderData(m_instance.GetRenderProxy().GetRenderer(), pVertexShaderData));
 
+  std::shared_ptr<render::CShaderData> pPixelShaderData;
+  CGE_TRY(pSkinnedMesh->GetMaterialPixelShaderData(m_instance.GetRenderProxy().GetRenderer(), pPixelShaderData));
+
   TSkinnedMeshInstance skinnedMeshContext
   {
     .m_pSkinnedMesh      = pSkinnedMesh,
     .m_pVertexShaderData = pVertexShaderData,
+    .m_pPixelShaderData  = pPixelShaderData,
   };
 
   m_skinnedMeshes.push_back(skinnedMeshContext);

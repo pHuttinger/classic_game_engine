@@ -13,6 +13,7 @@
 #define float3   glm::vec3
 #define float4   glm::vec4
 #define float4x4 glm::mat4
+#define uint     uint32_t
 
 #define FINAL final
 

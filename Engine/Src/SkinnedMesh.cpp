@@ -27,6 +27,21 @@ TResult CSkinnedMesh::GetVertexShaderData(render::CRenderer& renderer, std::shar
   return TResult::Okay();
 }
 
+TResult CSkinnedMesh::GetMaterialPixelShaderData(render::CRenderer& renderer, std::shared_ptr<render::CShaderData>& pShaderData)
+{
+  pShaderData = std::make_shared<render::CShaderData>(renderer);
+
+  render::TShaderDataCreateInfo shaderDataCreateInfo
+  {
+    .m_size        = sizeof(TMaterialPixelShaderData),
+    .m_destination = render::EShaderDataDestination::Pixel,
+  };
+
+  CGE_TRY(pShaderData->Initialize(shaderDataCreateInfo));
+
+  return TResult::Okay();
+}
+
 void CSkinnedMesh::SetBoneTransforms(const std::vector<glm::mat4>& transforms)
 {
   for (size_t i = 0U; i < transforms.size() && i < CGE_MAX_BONES; i++)
@@ -95,6 +110,17 @@ void CSkinnedMesh::UpdateVertexShaderData(render::CShaderData* pShaderData, cons
   {
     .m_size  = sizeof(TSkinnedMeshVertexShaderData),
     .m_pData = &m_vertexShaderData,
+  };
+
+  pShaderData->SetData(dataHandle);
+}
+
+void CSkinnedMesh::UpdateMaterialPixelShaderData(render::CShaderData* pShaderData)
+{
+  TDataHandle dataHandle
+  {
+    .m_size  = sizeof(TMaterialPixelShaderData),
+    .m_pData = &m_materialPixelShaderData,
   };
 
   pShaderData->SetData(dataHandle);

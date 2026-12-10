@@ -19,7 +19,9 @@ PS_INPUT VSMain(VS_INPUT input)
 	float4 skinnedPos = mul(skin, pos);
 
 	output.position = mul(skinnedPos, data.m_mvp);
-	output.normal   = mul(input.normal, (float3x4) mul(skin, data.m_model));
+	// Gleiche Multiplikationsreihenfolge wie bei der Position: erst skin, dann model
+	float3 skinnedNormal = mul((float3x3) skin, input.normal);
+	output.normal   = mul(skinnedNormal, (float3x3) data.m_model);
 	output.texcoord = input.texcoord;
 	
 	return output;

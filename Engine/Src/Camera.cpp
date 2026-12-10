@@ -37,6 +37,11 @@ const glm::mat4 CCamera::GetProjectionMatrix() const
   return glm::perspectiveRH_ZO(glm::radians(FOV), m_viewportSize.x / m_viewportSize.y, NEAR_PLANE, FAR_PLANE);
 }
 
+const glm::mat4 CCamera::GetInvertedViewProjection() const
+{
+  return glm::inverse(GetProjectionMatrix() * GetViewMatrix());
+}
+
 bool CCamera::SphereInFrustum(const glm::vec3& center, float radius) const
 {
   TFrustum frustum = ExtractFrustum();

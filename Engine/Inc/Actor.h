@@ -21,6 +21,7 @@ struct TStaticMeshInstance final
 {
   CStaticMesh*      m_pStaticMesh = nullptr;
   TShaderDataHandle m_pVertexShaderData;
+  TShaderDataHandle m_pPixelShaderData;
 };
 
 //----------------------------------------------------
@@ -30,6 +31,7 @@ struct TSkinnedMeshInstance final
 {
   CSkinnedMesh*     m_pSkinnedMesh = nullptr;
   TShaderDataHandle m_pVertexShaderData;
+  TShaderDataHandle m_pPixelShaderData;
   CAnimator         m_animator     = CAnimator(*m_pSkinnedMesh);
 };
 

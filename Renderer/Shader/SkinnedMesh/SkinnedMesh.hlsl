@@ -3,6 +3,7 @@
 //////////////////////////////////////////////////////
 
 #include "SkinnedMeshSharedResources.h"
+#include "../Common/GBuffer.hlsl"
 
 cbuffer VS_CBUFFER
 {
@@ -23,10 +24,4 @@ struct PS_INPUT
   float4 position : SV_POSITION;
   float3 normal   : NORMAL;
   float2 texcoord : TEXCOORD;
-};
-
-struct PS_OUTPUT
-{
-  float4 albedo   : SV_Target0;
-  float4 normal   : SV_Target1;
 };

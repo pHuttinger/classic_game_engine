@@ -3,6 +3,7 @@
 //////////////////////////////////////////////////////
 
 #include "StaticMesh.hlsl"
+#include "../Common/Material.hlsl"
 
 SamplerState samplerState : register(s0);
 
@@ -12,8 +13,12 @@ PS_OUTPUT PSMain(PS_INPUT input)
 {
   PS_OUTPUT output;
   
-	output.albedo = texture1.Sample(samplerState, input.texcoord);
-  output.normal = float4(normalize(input.normal), 1.0);
+  float4 albedo = texture1.Sample(samplerState, input.texcoord);
+  clip(albedo.a - 0.5f); // Alpha-Test: Deferred kann kein Alpha-Blending
+
+  output.albedo   = float4(albedo.rgb, 1.0f);
+  output.normal   = float4(EncodeNormal(input.normal), 1.0f);
+  output.material = float4(material.m_metallic, material.m_roughness, 0.0f, 1.0f);
 
   return output;
 }
