@@ -8,6 +8,8 @@ namespace cge
 {
 TResult CSkinnedMesh::Initialize(render::CRenderer& renderer, const render::TDrawItemCreateInfo& createInfo)
 {
+  m_materialPixelShaderData.m_emissive = 1.0f;
+  m_materialPixelShaderData.m_diffuseColor = glm::vec4(1.0f, 0.0f, 0.0f, 1.0f);
   CGE_TRY(renderer.GetDrawItemFactory().CreateDrawItem(createInfo, m_pDrawItem));
   return TResult::Okay();
 }

@@ -25,17 +25,20 @@ CFrameInput::CFrameInput()
 
   auto& lights = m_composerPixelShaderData.m_pointLights;
 
-  lights[0].m_position = glm::vec3(0.0f, 5.0f, -5.0f);
-  lights[0].m_radius   = 10.0f;
-  lights[0].m_color    = glm::vec3(1.0f, 1.0f, 1.0f);
+  lights[0].m_position  = glm::vec3(0.0f, 5.0f, -5.0f);
+  lights[0].m_radius    = 10.0f;
+  lights[0].m_color     = glm::vec3(1.0f, 1.0f, 1.0f);
+  lights[0].m_intensity = 1.0f;
 
-  lights[1].m_position = glm::vec3(3.0f, 0.5f, 1.0f);
-  lights[1].m_radius   = 6.0f;
-  lights[1].m_color    = glm::vec3(1.0f, 0.15f, 0.6f);
+  lights[1].m_position  = glm::vec3(-1.0f, 4.0f, 5.0f);
+  lights[1].m_radius    = 20.0f;
+  lights[1].m_color     = glm::vec3(1.0f, 0.0f, 0.0f);
+  lights[1].m_intensity = 15.0f;
 
-  lights[2].m_position = glm::vec3(0.0f, 3.0f, -3.0f);
-  lights[2].m_radius   = 10.0f;
-  lights[2].m_color    = glm::vec3(1.0f, 0.65f, 1.0);
+  lights[2].m_position  = glm::vec3(0.0f, 3.0f, -3.0f);
+  lights[2].m_radius    = 10.0f;
+  lights[2].m_color     = glm::vec3(1.0f, 0.65f, 1.0);
+  lights[2].m_intensity = 1.0f;
 }
 
 void CFrameInput::Reset()

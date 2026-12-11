@@ -13,10 +13,10 @@
 //----------------------------------------------------
 struct TPointLight FINAL
 {
-  float3 m_position;  // Weltraum
+  float3 m_position;
   float  m_radius;
-  float3 m_color;     // Farbe * Intensitaet
-  PADDING(0)
+  float3 m_color;
+  float  m_intensity;
 };
 
 //----------------------------------------------------

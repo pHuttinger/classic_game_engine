@@ -17,6 +17,7 @@ struct TSurface
   float3 albedo;    // linear
   float  metallic;
   float  roughness;
+	float  emissive;
   float3 N;
   float3 V;
 };
@@ -83,12 +84,13 @@ float4 PSMain(PS_INPUT input) : SV_TARGET
 	clip(depth < 1.0f ? 1 : -1); // Hintergrund
 
   float3 position = ReconstructWorldPosition(input.texcoord, depth);
-  float2 material = textureMaterial.Load(pixel).rg;
+  float3 material = textureMaterial.Load(pixel).rgb;
 
   TSurface surface;
   surface.albedo    = pow(textureAlbedo.Load(pixel).rgb, 2.2f); // sRGB -> linear
   surface.metallic  = material.r;
   surface.roughness = max(material.g, 0.045f);
+	surface.emissive  = material.b;
   surface.N         = DecodeNormal(textureNormal.Load(pixel).xyz);
   surface.V         = normalize(data.m_cameraPosition - position);
 
@@ -113,9 +115,10 @@ float4 PSMain(PS_INPUT input) : SV_TARGET
     attenuation *= attenuation;
 
     float3 L = toLight / max(dist, 0.0001f);
-    color += Shade(surface, L, light.m_color * attenuation);
-  }
+		color += Shade(surface, L, light.m_color * light.m_intensity * attenuation);
+	}
 
+	color += surface.albedo * surface.emissive;
   color = color / (color + 1.0f);   // Tone Mapping (Reinhard)
   color = pow(color, 1.0f / 2.2f);  // linear -> sRGB
 
