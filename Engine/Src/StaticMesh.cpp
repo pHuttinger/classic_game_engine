@@ -6,15 +6,6 @@
 
 namespace cge
 {
-CStaticMesh::CStaticMesh()
-  : m_materialPixelShaderData
-  {
-    .m_metallic  = STATIC_MESH_DEFAULT_METALLIC,
-    .m_roughness = STATIC_MESH_DEFAULT_ROUGHNESS,
-  }
-{
-}
-
 TResult CStaticMesh::Initialize(render::CRenderer& renderer, const render::TDrawItemCreateInfo& createInfo)
 {
   CGE_TRY(renderer.GetDrawItemFactory().CreateDrawItem(createInfo, m_pDrawItem));

@@ -27,7 +27,7 @@ CFrameInput::CFrameInput()
 
   lights[0].m_position = glm::vec3(0.0f, 5.0f, -5.0f);
   lights[0].m_radius   = 10.0f;
-  lights[0].m_color    = glm::vec3(1.0f, 0.0f, 0.0f);
+  lights[0].m_color    = glm::vec3(1.0f, 1.0f, 1.0f);
 
   lights[1].m_position = glm::vec3(3.0f, 0.5f, 1.0f);
   lights[1].m_radius   = 6.0f;

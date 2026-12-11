@@ -15,9 +15,6 @@ namespace cge
 constexpr const char* STATIC_MESH_VERTEX_SHADER_NAME = "VS_StaticMesh";
 constexpr const char* STATIC_MESH_PIXEL_SHADER_NAME = "PS_StaticMesh";
 
-constexpr const float STATIC_MESH_DEFAULT_ROUGHNESS = 0.5f;
-constexpr const float STATIC_MESH_DEFAULT_METALLIC = 0.5f;
-
 //----------------------------------------------------
 // TStaticMeshCreateInfo
 //----------------------------------------------------
@@ -38,8 +35,6 @@ friend class CSceneManager;
 friend class CAssetManager;
 
 public:
-
-  CStaticMesh();
 
   TResult Initialize(render::CRenderer& renderer, const render::TDrawItemCreateInfo& createInfo);
   TResult SetRasterizerState(const ERasterizerState state);

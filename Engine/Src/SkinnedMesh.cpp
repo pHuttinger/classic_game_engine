@@ -6,14 +6,6 @@
 
 namespace cge
 {
-CSkinnedMesh::CSkinnedMesh()
-  : m_materialPixelShaderData
-  {
-    .m_metallic  = SKINNED_MESH_DEFAULT_METALLIC,
-    .m_roughness = SKINNED_MESH_DEFAULT_ROUGHNESS,
-  }
-{}
-
 TResult CSkinnedMesh::Initialize(render::CRenderer& renderer, const render::TDrawItemCreateInfo& createInfo)
 {
   CGE_TRY(renderer.GetDrawItemFactory().CreateDrawItem(createInfo, m_pDrawItem));

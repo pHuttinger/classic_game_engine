@@ -14,7 +14,7 @@
 #undef uint
 
 #undef FINAL
-
 #undef PADDING
+#undef CPP_ONLY
 
 #endif
