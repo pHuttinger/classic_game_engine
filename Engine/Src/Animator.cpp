@@ -44,9 +44,9 @@ void CAnimator::Play(float deltaTime)
   for (auto& channel : m_pCurrentAnimation->m_channels)
   {
     CTransform transform;
-    transform.SetPosition(GetCurrentPosition(channel));
-    transform.SetRotation(GetCurrentRotation(channel));
-    transform.SetScale   (GetCurrentScaling (channel));
+    transform.SetPosition(SearchCurrentPosition(channel));
+    transform.SetRotation(SearchCurrentRotation(channel));
+    transform.SetScale   (SearchCurrentScaling (channel));
 
     if (m_pContext->m_boneMap.find(channel.m_nodeName) != m_pContext->m_boneMap.end())
     {
@@ -61,48 +61,90 @@ void CAnimator::Play(float deltaTime)
   m_time = std::fmod(m_time, m_pCurrentAnimation->m_duration);
 }
 
-glm::vec3 CAnimator::GetCurrentPosition(const TChannel& channel) const
+glm::vec3 CAnimator::SearchCurrentPosition(const TChannel& channel)
 {
-  for (size_t i = 0; i < channel.m_positionKeys.size() - 1; i++)
+  for (size_t i = m_keyframeIndexCache.m_positionIndex; i < channel.m_positionKeys.size() - 1; i++)
   {
     const auto& keyframe1 = channel.m_positionKeys[i];
     const auto& keyframe2 = channel.m_positionKeys[i + 1];
     if (m_time >= keyframe1.m_time && m_time <= keyframe2.m_time)
     {
+      m_keyframeIndexCache.m_positionIndex = i;
       float factor = (m_time - keyframe1.m_time) / (keyframe2.m_time - keyframe1.m_time);
       return glm::mix(keyframe1.m_value, keyframe2.m_value, factor);
     }
   }
+
+  for (size_t i = 0U; i < m_keyframeIndexCache.m_positionIndex; i++)
+  {
+    const auto& keyframe1 = channel.m_positionKeys[i];
+    const auto& keyframe2 = channel.m_positionKeys[i + 1];
+    if (m_time >= keyframe1.m_time && m_time <= keyframe2.m_time)
+    {
+      m_keyframeIndexCache.m_positionIndex = i;
+      float factor = (m_time - keyframe1.m_time) / (keyframe2.m_time - keyframe1.m_time);
+      return glm::mix(keyframe1.m_value, keyframe2.m_value, factor);
+    }
+  }
+
   return glm::vec3(0.0f);
 }
 
-glm::quat CAnimator::GetCurrentRotation(const TChannel& channel) const
+glm::quat CAnimator::SearchCurrentRotation(const TChannel& channel)
 {
-  for (size_t i = 0; i < channel.m_rotationKeys.size() - 1; i++)
+  for (size_t i = m_keyframeIndexCache.m_rotationIndex; i < channel.m_rotationKeys.size() - 1; i++)
   {
     const auto& keyframe1 = channel.m_rotationKeys[i];
     const auto& keyframe2 = channel.m_rotationKeys[i + 1];
     if (m_time >= keyframe1.m_time && m_time <= keyframe2.m_time)
     {
+      m_keyframeIndexCache.m_rotationIndex = i;
       float factor = (m_time - keyframe1.m_time) / (keyframe2.m_time - keyframe1.m_time);
       return glm::slerp(keyframe1.m_value, keyframe2.m_value, factor);
     }
   }
+
+  for (size_t i = 0U; i < m_keyframeIndexCache.m_rotationIndex; i++)
+  {
+    const auto& keyframe1 = channel.m_rotationKeys[i];
+    const auto& keyframe2 = channel.m_rotationKeys[i + 1];
+    if (m_time >= keyframe1.m_time && m_time <= keyframe2.m_time)
+    {
+      m_keyframeIndexCache.m_rotationIndex = i;
+      float factor = (m_time - keyframe1.m_time) / (keyframe2.m_time - keyframe1.m_time);
+      return glm::slerp(keyframe1.m_value, keyframe2.m_value, factor);
+    }
+  }
+
   return glm::quat(1.0f, 0.0f, 0.0f, 0.0f);
 }
 
-glm::vec3 CAnimator::GetCurrentScaling(const TChannel& channel) const
+glm::vec3 CAnimator::SearchCurrentScaling(const TChannel& channel)
 {
-  for (size_t i = 0; i < channel.m_scalingKeys.size() - 1; i++)
+  for (size_t i = m_keyframeIndexCache.m_scalingIndex; i < channel.m_scalingKeys.size() - 1; i++)
   {
     const auto& keyframe1 = channel.m_scalingKeys[i];
     const auto& keyframe2 = channel.m_scalingKeys[i + 1];
     if (m_time >= keyframe1.m_time && m_time <= keyframe2.m_time)
     {
+      m_keyframeIndexCache.m_scalingIndex = i;
       float factor = (m_time - keyframe1.m_time) / (keyframe2.m_time - keyframe1.m_time);
       return glm::mix(keyframe1.m_value, keyframe2.m_value, factor);
     }
   }
+
+  for (size_t i = 0U; i < m_keyframeIndexCache.m_scalingIndex; i++)
+  {
+    const auto& keyframe1 = channel.m_scalingKeys[i];
+    const auto& keyframe2 = channel.m_scalingKeys[i + 1];
+    if (m_time >= keyframe1.m_time && m_time <= keyframe2.m_time)
+    {
+      m_keyframeIndexCache.m_scalingIndex = i;
+      float factor = (m_time - keyframe1.m_time) / (keyframe2.m_time - keyframe1.m_time);
+      return glm::mix(keyframe1.m_value, keyframe2.m_value, factor);
+    }
+  }
+
   return glm::vec3(1.0f);
 }
 

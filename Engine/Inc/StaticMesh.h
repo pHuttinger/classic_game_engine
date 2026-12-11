@@ -47,6 +47,7 @@ private:
   void UpdateMaterialPixelShaderData(render::CShaderData* pShaderData);
 
   static std::vector<TVertexAttribute> GetVertexAttributes();
+
   static std::string GetVertexShaderName() { return STATIC_MESH_VERTEX_SHADER_NAME; };
   static std::string GetPixelShaderName () { return STATIC_MESH_PIXEL_SHADER_NAME;  };
 
