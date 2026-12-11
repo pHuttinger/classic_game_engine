@@ -42,6 +42,8 @@ friend class CAssetManager;
 
 public:
 
+  CSkinnedMesh();
+
   TResult Initialize(render::CRenderer& renderer, const render::TDrawItemCreateInfo& createInfo);
   TResult SetRasterizerState(const ERasterizerState state);
   void SetAnimationContext(std::shared_ptr<TAnimationContext> pContext);

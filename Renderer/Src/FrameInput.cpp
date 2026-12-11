@@ -4,8 +4,10 @@
 
 #include "../Inc/FrameInput.h"
 
-constexpr glm::vec4 DEFAULT_CLEAR_COLOR = glm::vec4(0.1f, 0.3f, 0.5f, 1.0f);
+constexpr glm::vec4 DEFAULT_CLEAR_COLOR     = glm::vec4(0.1f, 0.3f, 0.5f, 1.0f);
 constexpr glm::vec3 DEFAULT_LIGHT_DIRECTION = glm::vec3(0.5f, 0.25f, 1.0f);
+constexpr glm::vec3 DEFAULT_LIGHT_COLOR     = glm::vec3(1.0f, 0.78f, 1.0f);
+constexpr float     DEFAULT_AMBIENT         = 0.1f;
 
 namespace cge::render
 {
@@ -16,27 +18,24 @@ CFrameInput::CFrameInput()
   m_composerPixelShaderData =
   {
     .m_lightDirection  = glm::normalize(DEFAULT_LIGHT_DIRECTION),
-    .m_ambient         = 0.5f,
-    .m_lightColor      = glm::vec3(1.0f, 0.78f, 1.0f),
+    .m_ambient         = DEFAULT_AMBIENT,
+    .m_lightColor      = DEFAULT_LIGHT_COLOR,
     .m_pointLightCount = 3U,
   };
 
   auto& lights = m_composerPixelShaderData.m_pointLights;
 
-  // Türkises Gegenlicht, hinten links
-  lights[0].m_position = glm::vec3(-3.0f, 2.0f, 2.0f);
-  lights[0].m_radius   = 8.0f;
-  lights[0].m_color    = glm::vec3(0.1f, 0.8f, 0.9f);
+  lights[0].m_position = glm::vec3(0.0f, 5.0f, -5.0f);
+  lights[0].m_radius   = 10.0f;
+  lights[0].m_color    = glm::vec3(1.0f, 0.0f, 0.0f);
 
-  // Magenta-Akzent, rechts unten
   lights[1].m_position = glm::vec3(3.0f, 0.5f, 1.0f);
   lights[1].m_radius   = 6.0f;
   lights[1].m_color    = glm::vec3(1.0f, 0.15f, 0.6f);
 
-  // Weiches, warmes Fülllicht von vorne
   lights[2].m_position = glm::vec3(0.0f, 3.0f, -3.0f);
   lights[2].m_radius   = 10.0f;
-  lights[2].m_color    = glm::vec3(1.0f, 0.65f, 0.35f);
+  lights[2].m_color    = glm::vec3(1.0f, 0.65f, 1.0);
 }
 
 void CFrameInput::Reset()

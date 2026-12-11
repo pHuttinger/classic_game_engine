@@ -30,7 +30,7 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
   cge::filesystem::CAssimp assimp;
 
   cge::TActorModel manModel;
-  assimp.LoadActorFromFile("models/running/running.glb", manModel);
+  assimp.LoadActorFromFile("models/running_smooth/running.glb", manModel);
   if (cge::TResult result = assetManager.CreateActor(manModel, m_pMan); result.IsError())
   {
     return result;

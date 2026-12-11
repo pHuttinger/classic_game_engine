@@ -34,8 +34,8 @@ void CRenderer::RenderFrame(const CFrameInput& input)
 
   TComposerInput composerInput
   {
-    .m_channels        = m_renderGraph.Execute(input),
-    .m_pixelShaderData = input.m_composerPixelShaderData,
+    .m_channels         = m_renderGraph.Execute(input),
+    .m_pPixelShaderData = &const_cast<CFrameInput&>(input).m_composerPixelShaderData,
   };
 
   m_composer.ComposeFrame(composerInput);

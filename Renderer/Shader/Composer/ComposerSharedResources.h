@@ -25,20 +25,12 @@ struct TPointLight FINAL
 struct TComposerPixelShaderData FINAL
 {
   float4x4 m_invViewProj;
-
-  float3 m_lightDirection;   // Richtung ZUM Licht
-  float  m_ambient;
-
-  float3 m_lightColor;
-  PADDING(4)
-
-  float3 m_cameraPosition;
-  PADDING(5)
-
-  uint m_pointLightCount;
+  float3   m_lightDirection;
+  float    m_ambient;
+  float3   m_lightColor;
   PADDING(1)
-  PADDING(2)
-  PADDING(3)
+  float3   m_cameraPosition;
+  uint     m_pointLightCount;
 
   TPointLight m_pointLights[CGE_MAX_POINT_LIGHTS];
 };

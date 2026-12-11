@@ -50,9 +50,8 @@ void CSceneManager::EvaluateCurrentScene()
     return;
   }
 
-  render::CFrameInput& frameInput = m_instance.GetRenderProxy().GetFrameInput();
-
   CCamera& camera = m_pCurrentScene->GetCurrentCamera();
+  render::CFrameInput& frameInput = m_instance.GetRenderProxy().GetFrameInput();
 
   frameInput.SetCameraPosition(camera.GetTransform().GetPosition());
   frameInput.SetInvertedViewProjection(camera.GetInvertedViewProjection());

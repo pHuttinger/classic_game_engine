@@ -40,7 +40,7 @@ struct TComposerVertex final
 struct TComposerInput final
 {
   std::vector<rhi::IShaderView*> m_channels;
-  TComposerPixelShaderData       m_pixelShaderData;
+  TComposerPixelShaderData*      m_pPixelShaderData = nullptr;
 };
 
 //----------------------------------------------------
@@ -67,7 +67,7 @@ private:
   TResult CreateRasterizerState();
   TResult CreatePixelShaderBuffer();
 
-  void UpdatePixelShaderBuffer(const TComposerPixelShaderData& data);
+  void UpdatePixelShaderData(const TComposerPixelShaderData& data);
 
   CBackend& m_backend;
   TComposerRenderResources m_renderResources;

@@ -44,7 +44,7 @@ void CComposer::ComposeFrame(const TComposerInput& input)
   m_backend.GetPipeline().BindRasterizerState      (m_renderResources.m_pRasterizerState.get());
   m_backend.GetPipeline().BindPixelShaderResources (PS_CBUFFER_SLOT, m_renderResources.m_pPixelShaderBuffer.get());
 
-  UpdatePixelShaderBuffer(input.m_pixelShaderData);
+  UpdatePixelShaderData(*input.m_pPixelShaderData);
 
   m_backend.GetPipeline().DrawIndexed(PLANE_INDEX_COUNT);
 }
@@ -170,7 +170,7 @@ TResult CComposer::CreatePixelShaderBuffer()
   return TResult::Okay();
 }
 
-void CComposer::UpdatePixelShaderBuffer(const TComposerPixelShaderData& data)
+void CComposer::UpdatePixelShaderData(const TComposerPixelShaderData& data)
 {
   rhi::TBufferUpdateInfo updateInfo
   {
