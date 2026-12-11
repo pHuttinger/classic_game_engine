@@ -10,6 +10,8 @@ namespace cge::render
 {
 class CRenderer;
 
+using ESamplerType = rhi::ESamplerFilter;
+
 //----------------------------------------------------
 // TDrawItemCreateInfo
 //----------------------------------------------------
@@ -23,6 +25,7 @@ struct TDrawItemCreateInfo final
   size_t                        m_indexCount      = 0U;
   size_t                        m_stride          = 0U;
   ERasterizerState              m_rasterizerState = ERasterizerState::Solid;
+  ESamplerType                  m_samplerType     = ESamplerType::Anisotropic;
   std::vector<std::string>      m_textureNames;
 };
 
@@ -35,6 +38,7 @@ struct TSharedDrawResources final
   std::shared_ptr<rhi::IPixelShader>          m_pPixelShader;
   std::shared_ptr<rhi::IVertexDescriptor>     m_pVertexDescriptor;
   std::shared_ptr<rhi::IRasterizerState>      m_pRasterizerState;
+  std::shared_ptr<rhi::ISampler>              m_pSampler;
   std::vector<std::shared_ptr<rhi::ITexture>> m_pTextures;
 };
 

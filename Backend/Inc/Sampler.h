@@ -8,12 +8,33 @@
 
 namespace cge::rhi
 {
+//----------------------------------------------------
+// ESamplerFilter
+//----------------------------------------------------
+enum class ESamplerFilter : uint32_t
+{
+  Point,
+  Linear,
+  Anisotropic
+};
+
+//----------------------------------------------------
+// TSamplerCreateInfo
+//----------------------------------------------------
+struct TSamplerCreateInfo final
+{
+  ESamplerFilter m_filter = ESamplerFilter::Point;
+};
+
+//----------------------------------------------------
+// ISampler
+//----------------------------------------------------
 class ISampler
 {
 public:
 
   virtual ~ISampler() = default;
 
-  virtual TResult Initialize() = 0;
+  virtual TResult Initialize(const TSamplerCreateInfo& createInfo) = 0;
 };
 }

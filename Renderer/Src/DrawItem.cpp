@@ -52,11 +52,17 @@ TResult CDrawItemFactory::CreateSharedDrawResources(const TDrawItemCreateInfo& c
 {
   TSharedDrawResources resources;
 
+  rhi::TSamplerCreateInfo samplerCreateInfo =
+  {
+    .m_filter = createInfo.m_samplerType
+  };
+
   CResourceManager& resourceManager = m_renderer.GetResourceManager();
   CGE_TRY(resourceManager.GetVertexShader    (createInfo.m_vertexShaderName, resources.m_pVertexShader));
   CGE_TRY(resourceManager.GetPixelShader     (createInfo.m_pixelShaderName, resources.m_pPixelShader));
   CGE_TRY(resourceManager.GetVertexDescriptor(createInfo.m_vertexAttributes, createInfo.m_vertexShaderName, resources.m_pVertexDescriptor));
   CGE_TRY(resourceManager.GetRasterizerState (createInfo.m_rasterizerState, resources.m_pRasterizerState));
+  CGE_TRY(resourceManager.GetSampler         (samplerCreateInfo, resources.m_pSampler));
   
   for (const auto& textureName : createInfo.m_textureNames)
   {

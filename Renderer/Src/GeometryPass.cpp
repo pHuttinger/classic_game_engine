@@ -16,7 +16,6 @@ CGeometryPass::CGeometryPass(CRenderer& renderer)
 TResult CGeometryPass::Initialize()
 {
   CGE_TRY(CreateDepthBuffer());
-  CGE_TRY(m_renderer.GetResourceManager().GetSampler(m_pSampler));
 
   CGE_TRY(CreateRenderTarget(m_pRenderTarget_Albedo));
   CGE_TRY(CreateRenderTarget(m_pRenderTarget_Normal));
@@ -30,12 +29,12 @@ TResult CGeometryPass::Initialize()
 std::vector<rhi::IShaderView*> CGeometryPass::Execute(const CFrameInput& input)
 {
   m_pDepthBuffer->Clear();
+
   m_pRenderTarget_Albedo->Clear(CLEAR_COLOR_TRANSPARENT);
   m_pRenderTarget_Normal->Clear(CLEAR_COLOR_TRANSPARENT);
   m_pRenderTarget_Material->Clear(CLEAR_COLOR_TRANSPARENT);
 
   m_renderer.GetBackend().GetPipeline().BindRenderTargets(m_renderTargets, m_pDepthBuffer.get());
-  m_renderer.GetBackend().GetPipeline().BindSampler(m_pSampler.get());
 
   for (const auto& drawCall : input.m_drawCalls)
   {
@@ -94,6 +93,7 @@ void CGeometryPass::Draw(const TDrawCall& drawCall)
   pipeline.BindIndexBuffer     (drawCall.m_pDrawItem->GetGeometryBuffer().m_pIndexBuffer.get());
   pipeline.BindVertexShader    (drawCall.m_pDrawItem->GetSharedMeshResources().m_pVertexShader.get());
   pipeline.BindPixelShader     (drawCall.m_pDrawItem->GetSharedMeshResources().m_pPixelShader.get());
+  pipeline.BindSampler         (drawCall.m_pDrawItem->GetSharedMeshResources().m_pSampler.get());
   pipeline.BindTextures        (drawCall.m_pDrawItem->GetTextures());
   pipeline.BindRasterizerState (drawCall.m_pDrawItem->GetSharedMeshResources().m_pRasterizerState.get());
 

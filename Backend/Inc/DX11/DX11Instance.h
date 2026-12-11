@@ -25,7 +25,7 @@ public:
   TResult CreateDepthBuffer(const TDepthBufferCreateInfo& createInfo, std::unique_ptr<IDepthBuffer>& pDepthBuffer) override;
   TResult CreatePixelShader(const TPixelShaderCreateInfo& createInfo, std::unique_ptr<IPixelShader>& pPixelShader) override;
   TResult CreateVertexShader(const TVertexShaderCreateInfo& createInfo, std::unique_ptr<IVertexShader>& pVertexShader) override;
-  TResult CreateSampler(std::unique_ptr<ISampler>& pSampler) override;
+  TResult CreateSampler(const TSamplerCreateInfo createInfo, std::unique_ptr<ISampler>& pSampler) override;
   TResult CreateBuffer(const TBufferCreateInfo& createInfo, std::unique_ptr<IBuffer>& pBuffer)override;
   TResult CreateVertexDescriptor(const TVertexDescriptorCreateInfo& createInfo, std::unique_ptr<IVertexDescriptor>& pVertexDescriptor) override;
   TResult CreateTexture(const TTextureCreateInfo& createInfo, std::unique_ptr<ITexture>& pTexture) override;

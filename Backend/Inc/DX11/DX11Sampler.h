@@ -15,11 +15,13 @@ public:
 
   CSampler(IInstance& instance);
 
-  TResult Initialize() override;
+  TResult Initialize(const TSamplerCreateInfo& createInfo) override;
 
   ID3D11SamplerState* GetSamplerState() { return m_pSamplerState.Get(); }
 
 private:
+
+  D3D11_FILTER GetDX11Filter(const ESamplerFilter filter);
 
   CInstance& m_instance;
 

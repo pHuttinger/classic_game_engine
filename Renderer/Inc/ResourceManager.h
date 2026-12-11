@@ -15,7 +15,7 @@ public:
 
   CResourceManager(CBackend& backend);
 
-  TResult GetSampler         (std::shared_ptr<rhi::ISampler>& pSampler);
+  TResult GetSampler         (const rhi::TSamplerCreateInfo& createInfo, std::shared_ptr<rhi::ISampler>& pSampler);
   TResult GetVertexDescriptor(const std::vector<TVertexAttribute>& vertexAttributes, const std::string& vertexShaderName, std::shared_ptr<rhi::IVertexDescriptor>& pVertexDescriptor);
   TResult GetVertexShader    (const std::string& shaderName, std::shared_ptr<rhi::IVertexShader>& pVertexShader);
   TResult GetPixelShader     (const std::string& shaderName, std::shared_ptr<rhi::IPixelShader>& pVixelShader);
@@ -28,11 +28,11 @@ private:
   rhi::TRasterizerStateCreateInfo GetRasterizerStateCreateInfo(const ERasterizerState rasterizerState) const;
   std::string GetVertexDescriptorKey(const std::vector<TVertexAttribute>& vertexAttributes) const;
   std::string GetShaderDataCreateInfoKey(const TShaderDataCreateInfo& createInfo) const;
+  std::string GetSamplerKey(const rhi::TSamplerCreateInfo& createInfo) const;
 
   CBackend& m_backend;
 
-  std::shared_ptr<rhi::ISampler> m_pSampler;
-
+  std::unordered_map<std::string, std::shared_ptr<rhi::ISampler>>              m_samplers;
   std::unordered_map<std::string, std::shared_ptr<rhi::IVertexDescriptor>>     m_vertexDescriptors;
   std::unordered_map<std::string, std::shared_ptr<rhi::IVertexShader>>         m_vertexShaders;
   std::unordered_map<std::string, std::shared_ptr<rhi::IPixelShader>>          m_pixelShaders;

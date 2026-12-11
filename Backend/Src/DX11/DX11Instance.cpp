@@ -63,10 +63,10 @@ TResult CInstance::CreateVertexShader(const TVertexShaderCreateInfo& createInfo,
   return pVertexShader->Initialize(createInfo);
 }
 
-TResult CInstance::CreateSampler(std::unique_ptr<ISampler>& pSampler)
+TResult CInstance::CreateSampler(const TSamplerCreateInfo createInfo, std::unique_ptr<ISampler>& pSampler)
 {
   pSampler = std::make_unique<CSampler>(*this);
-  return pSampler->Initialize();
+  return pSampler->Initialize(createInfo);
 }
 
 TResult CInstance::CreateBuffer(const TBufferCreateInfo& createInfo, std::unique_ptr<IBuffer>& pBuffer)

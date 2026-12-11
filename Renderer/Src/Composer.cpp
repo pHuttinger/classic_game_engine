@@ -137,7 +137,12 @@ TResult CComposer::CreateIndexBuffer()
 
 TResult CComposer::CreateSampler()
 {
-  CGE_TRY(m_backend.GetInstance().CreateSampler(m_renderResources.m_pSampler));
+  rhi::TSamplerCreateInfo createInfo
+  {
+    .m_filter = rhi::ESamplerFilter::Point
+  };
+
+  CGE_TRY(m_backend.GetInstance().CreateSampler(createInfo, m_renderResources.m_pSampler));
 
   return TResult::Okay();
 }

@@ -11,20 +11,21 @@ CResourceManager::CResourceManager(CBackend& backend)
 {
 }
 
-TResult CResourceManager::GetSampler(std::shared_ptr<rhi::ISampler>& pSampler)
+TResult CResourceManager::GetSampler(const rhi::TSamplerCreateInfo& createInfo, std::shared_ptr<rhi::ISampler>& pSampler)
 {
-  if (m_pSampler == nullptr)
+  std::string key = GetSamplerKey(createInfo);
+  if (m_samplers.find(key) == m_samplers.end())
   {
     std::unique_ptr<rhi::ISampler> sampler;
-    if (TResult result = m_backend.GetInstance().CreateSampler(sampler); result.IsError())
+    if (TResult result = m_backend.GetInstance().CreateSampler(createInfo, sampler); result.IsError())
     {
       return result;
     }
 
-    m_pSampler = std::move(sampler);
+    m_samplers[key] = std::move(sampler);
   }
 
-  pSampler = m_pSampler;
+  pSampler = m_samplers[key];
   return TResult::Okay();
 }
 
@@ -200,6 +201,11 @@ std::string CResourceManager::GetShaderDataCreateInfoKey(const TShaderDataCreate
   std::string destStr = std::to_string(static_cast<uint32_t>(createInfo.m_destination));
   std::string sizeStr = std::to_string(createInfo.m_size);
   return destStr + ":" + sizeStr;
+}
+
+std::string CResourceManager::GetSamplerKey(const rhi::TSamplerCreateInfo& createInfo) const
+{
+  return std::to_string(static_cast<uint32_t>(createInfo.m_filter));
 }
 
 std::string CResourceManager::GetVertexDescriptorKey(const std::vector<TVertexAttribute>& vertexAttributes) const
