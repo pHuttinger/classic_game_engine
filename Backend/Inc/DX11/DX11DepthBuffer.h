@@ -20,14 +20,18 @@ public:
   void Clear() override;
 
   ID3D11DepthStencilView* GetDepthStencilView() { return m_pDepthStencilView.Get(); }
+  ID3D11ShaderResourceView* GetShaderResourceView() { return m_pShaderResourceView.Get(); }
 
 private:
 
+  TResult CreateTexture2D(const TDepthBufferCreateInfo& createInfo);
   TResult CreateDepthStencilView(const TDepthBufferCreateInfo& createInfo);
+  TResult CreateShaderResourceView(const TDepthBufferCreateInfo& createInfo);
 
   CInstance& m_instance;
 
-  CComPtr<ID3D11Texture2D>        m_pDepthBuffer;
-  CComPtr<ID3D11DepthStencilView> m_pDepthStencilView;
+  CComPtr<ID3D11Texture2D>          m_pDepthBuffer;
+  CComPtr<ID3D11DepthStencilView>   m_pDepthStencilView;
+  CComPtr<ID3D11ShaderResourceView> m_pShaderResourceView;
 };
 }

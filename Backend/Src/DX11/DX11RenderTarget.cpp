@@ -26,19 +26,19 @@ void CRenderTarget::Clear(const glm::vec4& color)
 
 TResult CRenderTarget::CreateTexture2D(const TRenderTargetCreateInfo& createInfo)
 {
-  D3D11_TEXTURE2D_DESC textureDesc{};
-  textureDesc.Width          = createInfo.m_width;
-  textureDesc.Height         = createInfo.m_height;
-  textureDesc.MipLevels      = 1;
-  textureDesc.ArraySize      = 1;
-  textureDesc.Format         = CGE_DEFAULT_DXGI_FORMAT;
-  textureDesc.SampleDesc     = { 1, 0 };
-  textureDesc.Usage          = D3D11_USAGE_DEFAULT;
-  textureDesc.BindFlags      = D3D11_BIND_RENDER_TARGET | D3D11_BIND_SHADER_RESOURCE;
-  textureDesc.CPUAccessFlags = 0;
-  textureDesc.MiscFlags      = 0;
+  D3D11_TEXTURE2D_DESC desc{};
+  desc.Width          = createInfo.m_width;
+  desc.Height         = createInfo.m_height;
+  desc.MipLevels      = 1;
+  desc.ArraySize      = 1;
+  desc.Format         = CGE_DEFAULT_DXGI_FORMAT;
+  desc.SampleDesc     = { 1, 0 };
+  desc.Usage          = D3D11_USAGE_DEFAULT;
+  desc.BindFlags      = D3D11_BIND_RENDER_TARGET | D3D11_BIND_SHADER_RESOURCE;
+  desc.CPUAccessFlags = 0;
+  desc.MiscFlags      = 0;
 
-  HRESULT hr = m_instance.GetDevice()->CreateTexture2D(&textureDesc, nullptr, &m_pTexture.Get());
+  HRESULT hr = m_instance.GetDevice()->CreateTexture2D(&desc, nullptr, &m_pTexture.Get());
   CGE_HRESULT_CHECK(hr, "Can't create Texture2D");
 
   return TResult::Okay();
@@ -54,13 +54,13 @@ TResult CRenderTarget::CreateRenderTargetView()
 
 TResult CRenderTarget::CreateShaderResourceView()
 {
-  D3D11_SHADER_RESOURCE_VIEW_DESC shaderResourceViewDesc{};
-  shaderResourceViewDesc.Format                    = CGE_DEFAULT_DXGI_FORMAT;
-  shaderResourceViewDesc.ViewDimension             = D3D11_SRV_DIMENSION_TEXTURE2D;
-  shaderResourceViewDesc.Texture2D.MipLevels       = 1;
-  shaderResourceViewDesc.Texture2D.MostDetailedMip = 0;
+  D3D11_SHADER_RESOURCE_VIEW_DESC desc{};
+  desc.Format                    = CGE_DEFAULT_DXGI_FORMAT;
+  desc.ViewDimension             = D3D11_SRV_DIMENSION_TEXTURE2D;
+  desc.Texture2D.MipLevels       = 1;
+  desc.Texture2D.MostDetailedMip = 0;
 
-  HRESULT hr = m_instance.GetDevice()->CreateShaderResourceView(m_pTexture.Get(), &shaderResourceViewDesc, &m_pShaderResourceView.Get());
+  HRESULT hr = m_instance.GetDevice()->CreateShaderResourceView(m_pTexture.Get(), &desc, &m_pShaderResourceView.Get());
   CGE_HRESULT_CHECK(hr, "Can't create ShaderResourceView");
 
   return TResult::Okay();
