@@ -144,6 +144,7 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Inc\DX11\DX11ShaderView.h" />
     <ClInclude Include="Inc\DX11\DX11RasterizerState.h" />
     <ClInclude Include="Inc\DX11\DX11Texture.h" />
     <ClInclude Include="Inc\DX11\DX11VertexDescriptor.h" />
@@ -165,6 +166,7 @@
     <ClInclude Include="Inc\RasterizerState.h" />
     <ClInclude Include="Inc\RenderTarget.h" />
     <ClInclude Include="Inc\Sampler.h" />
+    <ClInclude Include="Inc\ShaderView.h" />
     <ClInclude Include="Inc\VertexShader.h" />
     <ClInclude Include="Inc\VertexDescriptor.h" />
     <ClInclude Include="Inc\Texture.h" />

@@ -6,6 +6,7 @@
 
 #include <Backend/Inc/Instance.h>
 #include <Backend/Inc/Pipeline.h>
+#include <Backend/Inc/ShaderView.h>
 
 namespace cge::render
 {

@@ -16,8 +16,8 @@ public:
   CRenderTarget(IInstance& instance);
 
   TResult Initialize(const TRenderTargetCreateInfo& createInfo) override;
-
   void Clear(const glm::vec4& color) override;
+  std::unique_ptr<IShaderView> CreateShaderView() override;
 
   ID3D11RenderTargetView* GetRenderTargetView() { return m_pRenderTargetView.Get(); }
   ID3D11ShaderResourceView* GetShaderResourceView() { return m_pShaderResourceView.Get(); }

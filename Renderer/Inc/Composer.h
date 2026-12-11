@@ -39,8 +39,8 @@ struct TComposerVertex final
 //----------------------------------------------------
 struct TComposerInput final
 {
-  std::vector<rhi::IRenderTarget*> m_channels;
-  TComposerPixelShaderData         m_pixelShaderData;
+  std::vector<rhi::IShaderView*> m_channels;
+  TComposerPixelShaderData       m_pixelShaderData;
 };
 
 //----------------------------------------------------

@@ -3,6 +3,7 @@
 //////////////////////////////////////////////////////
 
 #include "../../Inc/DX11/DX11RenderTarget.h"
+#include "../../Inc/DX11/DX11ShaderView.h"
 
 namespace cge::rhi::dx11
 {
@@ -23,6 +24,13 @@ void CRenderTarget::Clear(const glm::vec4& color)
 {
   m_instance.GetDeviceContext()->ClearRenderTargetView(m_pRenderTargetView.Get(), D3DXCOLOR(color.r, color.g, color.b, color.a));
 }
+
+std::unique_ptr<IShaderView> CRenderTarget::CreateShaderView()
+{
+  auto pShaderView = std::make_unique<CShaderView>();
+  pShaderView->m_pShaderResourceView = m_pShaderResourceView.Get();
+  return pShaderView;
+} 
 
 TResult CRenderTarget::CreateTexture2D(const TRenderTargetCreateInfo& createInfo)
 {

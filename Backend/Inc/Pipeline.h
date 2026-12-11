@@ -13,6 +13,7 @@
 #include "Buffer.h"
 #include "RasterizerState.h"
 #include "Texture.h"
+#include "ShaderView.h"
 
 namespace cge::rhi
 {
@@ -43,7 +44,7 @@ public:
   virtual void BindRenderTargets(const std::vector<IRenderTarget*>& renderTargets, IDepthBuffer* depthBuffer) = 0;
   virtual void BindVertexShader(IVertexShader* vertexShader) = 0;
   virtual void BindPixelShader(IPixelShader* pixelShader) = 0;
-  virtual void BindPixelShaderResources(const std::vector<IRenderTarget*>& renderTargets) = 0;
+  virtual void BindPixelShaderResources(const std::vector<IShaderView*>& shaderViews) = 0;
   virtual void BindPixelShaderResources(size_t slot, IBuffer* pBuffer) = 0;
   virtual void BindVertexShaderResources(size_t slot, IBuffer* pBuffer) = 0;
   virtual void BindSampler(ISampler* sampler) = 0;

@@ -22,10 +22,12 @@ TResult CGeometryPass::Initialize()
   CGE_TRY(CreateRenderTarget(m_pRenderTarget_Normal));
   CGE_TRY(CreateRenderTarget(m_pRenderTarget_Material));
 
+  CreateShaderViewFromDepthBuffer();
+
   return TResult::Okay();
 }
 
-std::vector<rhi::IRenderTarget*> CGeometryPass::Execute(const CFrameInput& input)
+std::vector<rhi::IShaderView*> CGeometryPass::Execute(const CFrameInput& input)
 {
   m_pDepthBuffer->Clear();
   m_pRenderTarget_Albedo->Clear(CLEAR_COLOR_TRANSPARENT);
@@ -40,7 +42,7 @@ std::vector<rhi::IRenderTarget*> CGeometryPass::Execute(const CFrameInput& input
     Draw(drawCall);
   }
 
-  return m_renderTargets;
+  return m_shaderViewsOutput;
 }
 
 TResult CGeometryPass::CreateRenderTarget(std::unique_ptr<rhi::IRenderTarget>& renderTarget)
@@ -55,6 +57,10 @@ TResult CGeometryPass::CreateRenderTarget(std::unique_ptr<rhi::IRenderTarget>& r
 
   CGE_TRY(backend.GetInstance().CreateRenderTarget(createInfo, renderTarget));
   m_renderTargets.push_back(renderTarget.get());
+
+  m_shaderViewsStorage.push_back(renderTarget->CreateShaderView());
+  m_shaderViewsOutput.push_back(m_shaderViewsStorage.back().get());
+
   return TResult::Okay();
 }
 
@@ -70,6 +76,12 @@ TResult CGeometryPass::CreateDepthBuffer()
 
   return backend.GetInstance().CreateDepthBuffer(createInfo, m_pDepthBuffer);
 }
+
+void CGeometryPass::CreateShaderViewFromDepthBuffer()
+{
+  m_shaderViewsStorage.push_back(m_pDepthBuffer->CreateShaderView());
+  m_shaderViewsOutput.push_back(m_shaderViewsStorage.back().get());
+} 
 
 void CGeometryPass::Draw(const TDrawCall& drawCall)
 {

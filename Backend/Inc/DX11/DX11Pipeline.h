@@ -20,7 +20,7 @@ public:
   void BindRenderTargets(const std::vector<IRenderTarget*>& renderTargets, IDepthBuffer* depthBuffer) override;
   void BindVertexShader(IVertexShader* vertexShader) override;
   void BindPixelShader(IPixelShader* pixelShader) override;
-  void BindPixelShaderResources(const std::vector<IRenderTarget*>& renderTargets) override;
+  void BindPixelShaderResources(const std::vector<IShaderView*>& shaderViews) override;
   void BindPixelShaderResources(size_t slot, IBuffer* pBuffer) override;
   void BindVertexShaderResources(size_t slot, IBuffer* pBuffer) override;
   void BindSampler(ISampler* sampler) override;

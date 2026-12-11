@@ -3,6 +3,7 @@
 //////////////////////////////////////////////////////
 
 #include "../../Inc/DX11/DX11DepthBuffer.h"
+#include "../../Inc/DX11/DX11ShaderView.h"
 
 namespace cge::rhi::dx11
 {
@@ -22,6 +23,13 @@ TResult CDepthBuffer::Initialize(const TDepthBufferCreateInfo& createInfo)
 void CDepthBuffer::Clear()
 {
   m_instance.GetDeviceContext()->ClearDepthStencilView(m_pDepthStencilView.Get(), D3D11_CLEAR_DEPTH | D3D11_CLEAR_STENCIL, 1.0f, 0);
+}
+
+std::unique_ptr<IShaderView> CDepthBuffer::CreateShaderView()
+{
+  auto pShaderView = std::make_unique<CShaderView>();
+  pShaderView->m_pShaderResourceView = m_pShaderResourceView.Get();
+  return pShaderView;
 }
 
 TResult CDepthBuffer::CreateTexture2D(const TDepthBufferCreateInfo& createInfo)

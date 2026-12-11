@@ -19,13 +19,13 @@ TResult CRenderGraph::Initialize()
   return TResult::Okay();
 }
 
-std::vector<rhi::IRenderTarget*> CRenderGraph::Execute(const CFrameInput& input) const
+std::vector<rhi::IShaderView*> CRenderGraph::Execute(const CFrameInput& input) const
 {
-  std::vector<rhi::IRenderTarget*> output;
+  std::vector<rhi::IShaderView*> output;
 
   for (auto& renderPass : m_renderPasses)
   {
-    std::vector<rhi::IRenderTarget*> renderPassOutput = renderPass->Execute(input);
+    std::vector<rhi::IShaderView*> renderPassOutput = renderPass->Execute(input);
     output.insert(output.end(), renderPassOutput.begin(), renderPassOutput.end());
   }
 

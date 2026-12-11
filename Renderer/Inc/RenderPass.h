@@ -15,6 +15,6 @@ public:
 
   virtual ~IRenderPass() = default;
 
-  virtual std::vector<rhi::IRenderTarget*> Execute(const CFrameInput& input) = 0;
+  virtual std::vector<rhi::IShaderView*> Execute(const CFrameInput& input) = 0;
 };
 }

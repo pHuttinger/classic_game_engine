@@ -19,12 +19,13 @@ public:
 
   TResult Initialize();
 
-  std::vector<rhi::IRenderTarget*> Execute(const CFrameInput& input) override;
+  std::vector<rhi::IShaderView*> Execute(const CFrameInput& input) override;
 
 private:
 
   TResult CreateRenderTarget(std::unique_ptr<rhi::IRenderTarget>& renderTarget);
   TResult CreateDepthBuffer();
+  void CreateShaderViewFromDepthBuffer();
 
   void Draw(const TDrawCall& drawCall);
   void BindShaderData(const std::vector<CShaderData*>& shaderData);
@@ -38,5 +39,8 @@ private:
   std::unique_ptr<rhi::IRenderTarget> m_pRenderTarget_Albedo;
   std::unique_ptr<rhi::IRenderTarget> m_pRenderTarget_Normal;
   std::unique_ptr<rhi::IRenderTarget> m_pRenderTarget_Material;
+
+  std::vector<std::unique_ptr<rhi::IShaderView>> m_shaderViewsStorage;
+  std::vector<rhi::IShaderView*>                 m_shaderViewsOutput;
 };
 }

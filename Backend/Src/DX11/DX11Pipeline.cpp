@@ -12,6 +12,7 @@
 #include "../../Inc/DX11/DX11VertexDescriptor.h"
 #include "../../Inc/DX11/DX11RasterizerState.h"
 #include "../../Inc/DX11/DX11Texture.h"
+#include "../../Inc/DX11/DX11ShaderView.h"
 
 namespace cge::rhi::dx11
 {
@@ -63,12 +64,12 @@ void CPipeline::BindPixelShader(IPixelShader* pixelShader)
   m_instance.GetDeviceContext()->PSSetShader(pPixelShader->GetPixelShader(), nullptr, 0);
 }
 
-void CPipeline::BindPixelShaderResources(const std::vector<IRenderTarget*>& renderTargets)
+void CPipeline::BindPixelShaderResources(const std::vector<IShaderView*>& shaderViews)
 {
   std::vector<ID3D11ShaderResourceView*> shaderResourceViews;
-  for (IRenderTarget* renderTarget : renderTargets)
+  for (IShaderView* shaderView : shaderViews)
   {
-    shaderResourceViews.push_back(static_cast<CRenderTarget*>(renderTarget)->GetShaderResourceView());
+    shaderResourceViews.push_back(static_cast<CShaderView*>(shaderView)->GetShaderResourceView());
   }
   m_instance.GetDeviceContext()->PSSetShaderResources(0U, shaderResourceViews.size(), shaderResourceViews.data());
 }

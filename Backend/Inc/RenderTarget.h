@@ -5,6 +5,7 @@
 #pragma once
 
 #include <Common/Inc/Common.h>
+#include "ShaderView.h"
 
 namespace cge::rhi
 {
@@ -27,7 +28,7 @@ public:
   virtual ~IRenderTarget() = default;
 
   virtual TResult Initialize(const TRenderTargetCreateInfo& createInfo) = 0;
-
   virtual void Clear(const glm::vec4& color) = 0;
+  virtual std::unique_ptr<IShaderView> CreateShaderView() = 0;
 };
 }

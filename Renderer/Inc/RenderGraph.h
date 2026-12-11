@@ -19,7 +19,7 @@ public:
 
   TResult Initialize();
 
-  std::vector<rhi::IRenderTarget*> Execute(const CFrameInput& input) const;
+  std::vector<rhi::IShaderView*> Execute(const CFrameInput& input) const;
 
 private:
 

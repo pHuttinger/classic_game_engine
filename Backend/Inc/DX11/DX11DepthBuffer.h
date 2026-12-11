@@ -16,8 +16,8 @@ public:
   CDepthBuffer(IInstance& instance);
 
   TResult Initialize(const TDepthBufferCreateInfo& createInfo) override;
-
   void Clear() override;
+  std::unique_ptr<IShaderView> CreateShaderView() override;
 
   ID3D11DepthStencilView* GetDepthStencilView() { return m_pDepthStencilView.Get(); }
   ID3D11ShaderResourceView* GetShaderResourceView() { return m_pShaderResourceView.Get(); }
