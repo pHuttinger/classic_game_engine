@@ -30,14 +30,11 @@ TResult CAssimp::LoadActorFromFile(const std::filesystem::path& filename, TActor
   {
     aiMesh* pMesh = pScene->mMeshes[i];
 
-    TMeshModel meshModel = ExtractMeshModel(pScene, pMesh);
+    TMeshModel meshModel = ExtractMeshModel(filename.parent_path(), pScene, pMesh);
     if (pMesh->HasBones())
     {
       meshModel.m_meshType = EMeshType::Skinned;
     }
-
-    //TODO don't do it so
-    meshModel.m_textureNames = { "models/running/texture.png" };
 
     model.m_meshModels.push_back(meshModel);
   }
@@ -45,7 +42,7 @@ TResult CAssimp::LoadActorFromFile(const std::filesystem::path& filename, TActor
   return TResult::Okay();
 }
 
-TMeshModel CAssimp::ExtractMeshModel(const aiScene* pScene, aiMesh* pMesh) const
+TMeshModel CAssimp::ExtractMeshModel(const std::filesystem::path& modelPath, const aiScene* pScene, aiMesh* pMesh) const
 {
   TMeshModel model
   {
@@ -55,6 +52,7 @@ TMeshModel CAssimp::ExtractMeshModel(const aiScene* pScene, aiMesh* pMesh) const
   ExtractGeometry(pMesh, model);
   ExtractWeights(pMesh, model);
   ExtractMaterial(pScene, pMesh, model);
+  ExtractTextures(modelPath, pScene, pMesh, model);
 
   TAnimationContext ctx
   {
@@ -134,6 +132,38 @@ void CAssimp::ExtractMaterial(const aiScene* pScene, aiMesh* pMesh, TMeshModel& 
   pMaterial->Get(AI_MATKEY_EMISSIVE_INTENSITY, intensity);
 
   material.m_emissive = std::max({ emissive.r, emissive.g, emissive.b }) * intensity;
+}
+
+void CAssimp::ExtractTextures(const std::filesystem::path& modelPath, const aiScene* pScene, aiMesh* pMesh, TMeshModel& model) const
+{
+  if (!pMesh || pMesh->mMaterialIndex >= pScene->mNumMaterials)
+    return;
+
+  const aiMaterial* pMaterial = pScene->mMaterials[pMesh->mMaterialIndex];
+  filesystem::CImageLoader imageLoader;
+
+  aiString path;
+  if (pMaterial->GetTexture(aiTextureType_BASE_COLOR, 0, &path) != AI_SUCCESS)
+    return;
+
+  // Eingebettete Texturen liegen nicht im Filesystem (siehe unten)
+  if (pScene->GetEmbeddedTexture(path.C_Str()))
+    return;
+
+  std::filesystem::path texturePath = modelPath / path.C_Str();
+
+  filesystem::TImageData imageData;
+  TResult result = imageLoader.Load(texturePath.string(), imageData);
+  if (result.IsError())
+    return;
+
+  TTexture texture
+  {
+    .m_textureName = texturePath.string(),
+    .m_data = imageData,
+  };
+
+  model.m_textures.push_back(texture);
 }
 
 TVertexModel CAssimp::ExtractVertex(aiMesh* pMesh, const size_t vertexIndex) const

@@ -5,6 +5,7 @@
 #pragma once
 
 #include <Common/Inc/Common.h>
+#include <Common/Inc/FileSystem/ImageLoader.h>
 
 namespace cge::rhi
 {
@@ -13,7 +14,8 @@ namespace cge::rhi
 //----------------------------------------------------
 struct TTextureCreateInfo final
 {
-  std::filesystem::path m_filename;
+  std::string            m_textureName;
+  filesystem::TImageData m_imageData;
 };
 
 //----------------------------------------------------

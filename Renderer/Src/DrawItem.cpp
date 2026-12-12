@@ -64,10 +64,16 @@ TResult CDrawItemFactory::CreateSharedDrawResources(const TDrawItemCreateInfo& c
   CGE_TRY(resourceManager.GetRasterizerState (createInfo.m_rasterizerState, resources.m_pRasterizerState));
   CGE_TRY(resourceManager.GetSampler         (samplerCreateInfo, resources.m_pSampler));
   
-  for (const auto& textureName : createInfo.m_textureNames)
+  for (const auto& texture : createInfo.m_textures)
   {
+    rhi::TTextureCreateInfo createInfo =
+    {
+      .m_textureName = texture.m_textureName,
+      .m_imageData   = texture.m_data,
+    };
+
     std::shared_ptr<rhi::ITexture> pTexture;
-    CGE_TRY(resourceManager.GetTexture(textureName, pTexture));
+    CGE_TRY(resourceManager.GetTexture(createInfo, pTexture));
     resources.m_pTextures.push_back(pTexture);
   }
 

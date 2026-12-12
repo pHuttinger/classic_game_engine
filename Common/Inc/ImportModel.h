@@ -5,6 +5,7 @@
 #pragma once
 
 #include "Common.h"
+#include "FileSystem/ImageLoader.h"
 
 namespace cge
 {
@@ -121,16 +122,25 @@ struct TMaterial final
 };
 
 //----------------------------------------------------
+// TTexture
+//----------------------------------------------------
+struct TTexture final
+{
+  std::string            m_textureName;
+  filesystem::TImageData m_data;
+};
+
+//----------------------------------------------------
 // TMeshModel
 //----------------------------------------------------
 struct TMeshModel final
 {
-  EMeshType                          m_meshType = EMeshType::Static;
-  TMaterial                          m_material;
-  std::vector<TVertexModel>          m_vertices;
-  std::vector<uint32_t>              m_indices;
-  std::vector<std::string>           m_textureNames;
-  std::shared_ptr<TAnimationContext> m_pAnimationContext;
+  EMeshType                           m_meshType = EMeshType::Static;
+  TMaterial                           m_material;
+  std::vector<TVertexModel>           m_vertices;
+  std::vector<uint32_t>               m_indices;
+  std::vector<TTexture>               m_textures;
+  std::shared_ptr<TAnimationContext>  m_pAnimationContext;
 };
 
 //----------------------------------------------------

@@ -103,25 +103,21 @@ TResult CResourceManager::GetPixelShader(const std::string& shaderName, std::sha
   return TResult::Okay();
 }
 
-TResult CResourceManager::GetTexture(const std::string& textureName, std::shared_ptr<rhi::ITexture>& pTexture)
+TResult CResourceManager::GetTexture(const rhi::TTextureCreateInfo createInfo, std::shared_ptr<rhi::ITexture>& pTexture)
 {
-  if (m_textures.find(textureName) == m_textures.end())
+  std::string key = GetTextureKey(createInfo);
+  if (m_textures.find(key) == m_textures.end())
   {
-    rhi::TTextureCreateInfo createInfo
-    {
-      .m_filename = textureName
-    };
-
     std::unique_ptr<rhi::ITexture> pTexture;
     if (TResult result = m_backend.GetInstance().CreateTexture(createInfo, pTexture); result.IsError())
     {
       return result;
     }
 
-    m_textures[textureName] = std::move(pTexture);
+    m_textures[key] = std::move(pTexture);
   }
 
-  pTexture = m_textures[textureName];
+  pTexture = m_textures[key];
   return TResult::Okay();
 }
 
@@ -206,6 +202,11 @@ std::string CResourceManager::GetShaderDataCreateInfoKey(const TShaderDataCreate
 std::string CResourceManager::GetSamplerKey(const rhi::TSamplerCreateInfo& createInfo) const
 {
   return std::to_string(static_cast<uint32_t>(createInfo.m_filter));
+}
+
+std::string CResourceManager::GetTextureKey(const rhi::TTextureCreateInfo createInfo) const
+{
+  return createInfo.m_textureName;
 }
 
 std::string CResourceManager::GetVertexDescriptorKey(const std::vector<TVertexAttribute>& vertexAttributes) const

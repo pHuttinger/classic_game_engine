@@ -14,13 +14,9 @@ CTexture::CTexture(IInstance& instance)
 
 TResult CTexture::Initialize(const TTextureCreateInfo& createInfo)
 {
-  filesystem::CImageLoader imageLoader;
-  filesystem::TImageData imageData;
-  CGE_TRY(imageLoader.Load(createInfo.m_filename, imageData));
-
   D3D11_TEXTURE2D_DESC desc{};
-  desc.Width            = imageData.m_width;
-  desc.Height           = imageData.m_height;
+  desc.Width            = createInfo.m_imageData.m_width;
+  desc.Height           = createInfo.m_imageData.m_height;
   desc.MipLevels        = 0;
   desc.ArraySize        = 1;
   desc.Format           = DXGI_FORMAT_R8G8B8A8_UNORM;
@@ -29,10 +25,10 @@ TResult CTexture::Initialize(const TTextureCreateInfo& createInfo)
   desc.BindFlags        = D3D11_BIND_SHADER_RESOURCE | D3D11_BIND_RENDER_TARGET;
   desc.MiscFlags        = D3D11_RESOURCE_MISC_GENERATE_MIPS;
 
-  const uint32_t memPitch = imageData.m_width * 4U;
+  const uint32_t memPitch = createInfo.m_imageData.m_width * 4U;
 
   D3D11_SUBRESOURCE_DATA initData{};
-  initData.pSysMem     = imageData.m_data;
+  initData.pSysMem     = createInfo.m_imageData.m_data;
   initData.SysMemPitch = memPitch;
 
   ID3D11Texture2D* texture = nullptr;
@@ -43,7 +39,7 @@ TResult CTexture::Initialize(const TTextureCreateInfo& createInfo)
     texture,
     0U,
     nullptr,
-    imageData.m_data,
+    createInfo.m_imageData.m_data,
     memPitch,
     0U
   );
@@ -52,6 +48,7 @@ TResult CTexture::Initialize(const TTextureCreateInfo& createInfo)
   CGE_HRESULT_CHECK(hr, "Failed to create ShaderResouceView");
 
   texture->Release();
+  createInfo.m_imageData.Release();
 
   m_instance.GetDeviceContext()->GenerateMips(m_pShaderResourceView.Get());
 

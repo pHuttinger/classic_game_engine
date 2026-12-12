@@ -23,8 +23,8 @@ struct TStaticMeshCreateInfo final
 {
   std::vector<TVertexStaticMesh> m_vertices;
   std::vector<uint32_t>          m_indices;
-  std::vector<std::string>       m_textureNames;
   TMaterial                      m_material;
+  std::vector<TTexture>          m_textures;
 };
 
 //----------------------------------------------------

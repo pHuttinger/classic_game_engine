@@ -22,11 +22,11 @@ constexpr const char* SKINNED_MESH_PIXEL_SHADER_NAME = "PS_SkinnedMesh";
 //----------------------------------------------------
 struct TSkinnedMeshCreateInfo final
 {
-  std::vector<TVertexSkinnedMesh>    m_vertices;
-  std::vector<uint32_t>              m_indices;
-  std::vector<std::string>           m_textureNames;
-  std::shared_ptr<TAnimationContext> m_pAnimationContext;
-  TMaterial                          m_material;
+  std::vector<TVertexSkinnedMesh>     m_vertices;
+  std::vector<uint32_t>               m_indices;
+  TMaterial                           m_material;
+  std::vector<TTexture>               m_textures;
+  std::shared_ptr<TAnimationContext>  m_pAnimationContext;
 };
 
 //----------------------------------------------------

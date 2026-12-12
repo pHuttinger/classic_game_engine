@@ -9,11 +9,12 @@
 
 namespace cge::filesystem
 {
-TImageData::~TImageData()
+void TImageData::Release() const
 {
   if (m_data != nullptr)
   {
     stbi_image_free(m_data);
+    m_data = nullptr;
   }
 }
 

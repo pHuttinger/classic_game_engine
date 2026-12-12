@@ -72,7 +72,7 @@ TResult CAssetManager::CreateStaticMesh(TStaticMeshCreateInfo& createInfo, CStat
     .m_indexData        = indexData,
     .m_indexCount       = createInfo.m_indices.size(),
     .m_stride           = sizeof(TVertexStaticMesh),
-    .m_textureNames     = createInfo.m_textureNames,
+    .m_textures         = createInfo.m_textures,
   };
 
   auto staticMesh = std::make_unique<CStaticMesh>();
@@ -137,7 +137,7 @@ TResult CAssetManager::CreateSkinnedMesh(TSkinnedMeshCreateInfo& createInfo, CSk
     .m_indexData        = indexData,
     .m_indexCount       = createInfo.m_indices.size(),
     .m_stride           = sizeof(TVertexSkinnedMesh),
-    .m_textureNames     = createInfo.m_textureNames,
+    .m_textures         = createInfo.m_textures,
   };
 
   auto skinnedMesh = std::make_unique<CSkinnedMesh>();
@@ -211,9 +211,9 @@ TStaticMeshCreateInfo CAssetManager::StaticMeshCreateInfoFromMeshModel(TMeshMode
 {
   TStaticMeshCreateInfo createInfo
   {
-    .m_indices      = meshModel.m_indices,
-    .m_textureNames = meshModel.m_textureNames,
-    .m_material     = meshModel.m_material,
+    .m_indices  = meshModel.m_indices,
+    .m_material = meshModel.m_material,
+    .m_textures = meshModel.m_textures,
   };
 
   for (auto& vertexModel : meshModel.m_vertices)
@@ -236,9 +236,9 @@ TSkinnedMeshCreateInfo CAssetManager::SkinnedMeshCreateInfoFromMeshModel(TMeshMo
   TSkinnedMeshCreateInfo createInfo
   {
     .m_indices           = meshModel.m_indices,
-    .m_textureNames      = meshModel.m_textureNames,
-    .m_pAnimationContext = meshModel.m_pAnimationContext,
     .m_material          = meshModel.m_material,
+    .m_textures          = meshModel.m_textures,
+    .m_pAnimationContext = meshModel.m_pAnimationContext,
   };
 
   for (auto& vertexModel : meshModel.m_vertices)

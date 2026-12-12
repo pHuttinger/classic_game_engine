@@ -13,12 +13,13 @@ namespace cge::filesystem
 //----------------------------------------------------
 struct TImageData final
 {
-  ~TImageData();
+  void Release() const;
 
-  unsigned char* m_data;
-  int            m_width    = 0;
-  int            m_height   = 0;
-  int            m_channels = 0;
+  mutable unsigned char* m_data;
+
+  int m_width    = 0;
+  int m_height   = 0;
+  int m_channels = 0;
 };
 
 //----------------------------------------------------

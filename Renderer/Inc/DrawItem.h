@@ -5,6 +5,7 @@
 #pragma once
 
 #include "Backend.h"
+#include <Common/Inc/ImportModel.h>
 
 namespace cge::render
 {
@@ -26,7 +27,7 @@ struct TDrawItemCreateInfo final
   size_t                        m_stride          = 0U;
   ERasterizerState              m_rasterizerState = ERasterizerState::Solid;
   ESamplerType                  m_samplerType     = ESamplerType::Anisotropic;
-  std::vector<std::string>      m_textureNames;
+  std::vector<TTexture>         m_textures;
 };
 
 //----------------------------------------------------
