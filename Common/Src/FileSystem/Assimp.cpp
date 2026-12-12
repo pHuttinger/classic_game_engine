@@ -23,7 +23,7 @@ TResult CAssimp::LoadActorFromFile(const std::filesystem::path& filename, TActor
   const aiScene* pScene = importer.ReadFile(filename.string(), importFlags);
   if (pScene == nullptr)
   {
-    return TResult::Error("scene is NULL");
+    return TResult::Error("assimp: scene is nullptr");
   }
 
   for (size_t i = 0; i < pScene->mNumMeshes; i++)
@@ -111,7 +111,6 @@ void CAssimp::ExtractMaterial(const aiScene* pScene, aiMesh* pMesh, TMeshModel& 
   const aiMaterial* pMaterial = pScene->mMaterials[pMesh->mMaterialIndex];
   TMaterial& material = model.m_material;
 
-  // BaseColor: erst PBR, dann klassisches Diffuse, sonst Weiß
   aiColor4D baseColor;
   if (pMaterial->Get(AI_MATKEY_BASE_COLOR, baseColor) != AI_SUCCESS)
   {
@@ -119,11 +118,9 @@ void CAssimp::ExtractMaterial(const aiScene* pScene, aiMesh* pMesh, TMeshModel& 
   }
   material.m_baseColor = glm::vec4(baseColor.r, baseColor.g, baseColor.b, baseColor.a);
 
-  // Bleiben auf den Struct-Defaults, falls der Key fehlt
   pMaterial->Get(AI_MATKEY_ROUGHNESS_FACTOR, material.m_roughness);
   pMaterial->Get(AI_MATKEY_METALLIC_FACTOR, material.m_metallic);
 
-  // Emissive: Farbe auf einen Skalar reduzieren
   aiColor3D emissive(0.0f, 0.0f, 0.0f);
   pMaterial->Get(AI_MATKEY_COLOR_EMISSIVE, emissive);
 

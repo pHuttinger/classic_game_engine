@@ -70,17 +70,32 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
 
   //--------------------------------------------------
 
+  cge::TActorModel ball;
+  if (cge::TResult result = assimp.LoadActorFromFile("models/ball/ball.glb", ball); result.IsError())
+  {
+    return result;
+  }
+  cge::CActor* pBall = nullptr;
+  if (cge::TResult result = assetManager.CreateActor(ball, pBall); result.IsError())
+  {
+    return result;
+  }
+  pBall->GetTransform().SetPosition(glm::vec3(3.0f, 2.0f, 5.0f));
+
+  //--------------------------------------------------
+
   cge::CScene* pScene = sceneManager.CreateScene("TestScene");
   pScene->AddActor(m_pMan);
   pScene->AddActor(m_pMonkey);
   pScene->AddActor(m_pMonkeyMetallic);
   pScene->AddActor(pPlane);
+  pScene->AddActor(pBall);
 
   std::vector<TPointLight> pointLights;
 
   pointLights.push_back(
   {
-    .m_position  = glm::vec3(5.0f, 4.0f, 10.0f),
+    .m_position  = pBall->GetTransform().GetPosition(),
     .m_radius    = 20.0f,
     .m_color     = glm::vec3(0.0f, 0.0f, 1.0f),
     .m_intensity = 15.0f,
@@ -88,7 +103,7 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
 
   pointLights.push_back(
   {
-    .m_position  = glm::vec3(-5.0f, 4.0f, 4.0f),
+    .m_position  = m_pMonkey->GetTransform().GetPosition(),
     .m_radius    = 20.0f,
     .m_color     = glm::vec3(1.0f, 0.0f, 0.0f),
     .m_intensity = 15.0f,
