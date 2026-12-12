@@ -30,11 +30,8 @@ TResult CAssimp::LoadActorFromFile(const std::filesystem::path& filename, TActor
   {
     aiMesh* pMesh = pScene->mMeshes[i];
 
-    TMeshModel meshModel = ExtractMeshModel(filename.parent_path(), pScene, pMesh);
-    if (pMesh->HasBones())
-    {
-      meshModel.m_meshType = EMeshType::Skinned;
-    }
+    TMeshModel meshModel;
+    CGE_TRY(ExtractMeshModel(filename.parent_path(), pScene, pMesh, meshModel));
 
     model.m_meshModels.push_back(meshModel);
   }
@@ -42,17 +39,14 @@ TResult CAssimp::LoadActorFromFile(const std::filesystem::path& filename, TActor
   return TResult::Okay();
 }
 
-TMeshModel CAssimp::ExtractMeshModel(const std::filesystem::path& modelPath, const aiScene* pScene, aiMesh* pMesh) const
+TResult CAssimp::ExtractMeshModel(const std::filesystem::path& modelPath, const aiScene* pScene, aiMesh* pMesh, TMeshModel& model) const
 {
-  TMeshModel model
-  {
-    .m_pAnimationContext = std::make_shared<TAnimationContext>()
-  };
+  model.m_pAnimationContext = std::make_shared<TAnimationContext>();
 
   ExtractGeometry(pMesh, model);
   ExtractWeights(pMesh, model);
   ExtractMaterial(pScene, pMesh, model);
-  ExtractTextures(modelPath, pScene, pMesh, model);
+  CGE_TRY(ExtractTextures(modelPath, pScene, pMesh, model));
 
   TAnimationContext ctx
   {
@@ -63,7 +57,12 @@ TMeshModel CAssimp::ExtractMeshModel(const std::filesystem::path& modelPath, con
   ProcessNode(pScene, pScene->mRootNode, model.m_pAnimationContext->m_pRootBone, glm::mat4(1.0f), model);
   ExtractAnimations(pScene, pMesh, model);
 
-  return model;
+  if (pMesh->HasBones())
+  {
+    model.m_meshType = EMeshType::Skinned;
+  }
+
+  return TResult::Okay();
 }
 
 void CAssimp::ExtractGeometry(aiMesh* pMesh, TMeshModel& model) const
@@ -113,7 +112,7 @@ void CAssimp::ExtractMaterial(const aiScene* pScene, aiMesh* pMesh, TMeshModel& 
   TMaterial& material = model.m_material;
 
   // BaseColor: erst PBR, dann klassisches Diffuse, sonst Weiß
-  aiColor4D baseColor(0.0f, 0.0f, 0.0f, 0.0f);
+  aiColor4D baseColor;
   if (pMaterial->Get(AI_MATKEY_BASE_COLOR, baseColor) != AI_SUCCESS)
   {
     pMaterial->Get(AI_MATKEY_COLOR_DIFFUSE, baseColor);
@@ -134,36 +133,52 @@ void CAssimp::ExtractMaterial(const aiScene* pScene, aiMesh* pMesh, TMeshModel& 
   material.m_emissive = std::max({ emissive.r, emissive.g, emissive.b }) * intensity;
 }
 
-void CAssimp::ExtractTextures(const std::filesystem::path& modelPath, const aiScene* pScene, aiMesh* pMesh, TMeshModel& model) const
+TResult CAssimp::ExtractTextures(const std::filesystem::path& modelPath, const aiScene* pScene, aiMesh* pMesh, TMeshModel& model) const
 {
   if (!pMesh || pMesh->mMaterialIndex >= pScene->mNumMaterials)
-    return;
+  {
+    return TResult::Okay();
+  }
 
   const aiMaterial* pMaterial = pScene->mMaterials[pMesh->mMaterialIndex];
-  filesystem::CImageLoader imageLoader;
 
   aiString path;
   if (pMaterial->GetTexture(aiTextureType_BASE_COLOR, 0, &path) != AI_SUCCESS)
-    return;
+  {
+    return TResult::Okay();
+  }
 
-  // Eingebettete Texturen liegen nicht im Filesystem (siehe unten)
-  if (pScene->GetEmbeddedTexture(path.C_Str()))
-    return;
-
-  std::filesystem::path texturePath = modelPath / path.C_Str();
-
+  filesystem::CImageLoader imageLoader;
   filesystem::TImageData imageData;
-  TResult result = imageLoader.Load(texturePath.string(), imageData);
-  if (result.IsError())
-    return;
+  std::string textureName;
+  if (const aiTexture* aiTex = pScene->GetEmbeddedTexture(path.C_Str()))
+  {
+    TMemoryImageInfo info
+    {
+      .m_pData = aiTex->pcData,
+      .m_width = aiTex->mWidth,
+    };
+
+    textureName = modelPath.string() + ":" + path.C_Str();
+    CGE_TRY(imageLoader.Load(info, imageData));
+  }
+  else
+  {
+    std::filesystem::path texturePath = modelPath / path.C_Str();
+    textureName = texturePath.string();
+    CGE_TRY(imageLoader.Load(texturePath.string(), imageData));
+  }
 
   TTexture texture
   {
-    .m_textureName = texturePath.string(),
-    .m_data = imageData,
+    .m_textureName = textureName,
+    .m_data        = imageData,
   };
 
+  model.m_material.m_baseColor.a = 0.0f;
   model.m_textures.push_back(texture);
+
+  return TResult::Okay();
 }
 
 TVertexModel CAssimp::ExtractVertex(aiMesh* pMesh, const size_t vertexIndex) const

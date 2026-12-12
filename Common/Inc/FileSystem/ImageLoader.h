@@ -23,6 +23,15 @@ struct TImageData final
 };
 
 //----------------------------------------------------
+// TMemoryImageInfo
+//----------------------------------------------------
+struct TMemoryImageInfo final
+{
+  void*    m_pData  = nullptr;
+  uint32_t m_width  = 0;
+};
+
+//----------------------------------------------------
 // CImageLoader
 //----------------------------------------------------
 class CImageLoader final
@@ -30,5 +39,6 @@ class CImageLoader final
 public:
 
   TResult Load(const std::filesystem::path& filename, TImageData& imageData) const;
+  TResult Load(const TMemoryImageInfo& filename, TImageData& imageData) const;
 };
 }

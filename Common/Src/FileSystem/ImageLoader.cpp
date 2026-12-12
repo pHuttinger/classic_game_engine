@@ -35,4 +35,23 @@ TResult CImageLoader::Load(const std::filesystem::path& filename, TImageData& im
 
   return TResult::Okay();
 }
+
+TResult CImageLoader::Load(const TMemoryImageInfo& info, TImageData& imageData) const
+{
+  imageData.m_data = stbi_load_from_memory(
+     reinterpret_cast<const stbi_uc*>(info.m_pData),
+     static_cast<int>(info.m_width),
+     &imageData.m_width,
+     &imageData.m_height,
+     &imageData.m_channels,
+     STBI_rgb_alpha
+  );
+
+  if (imageData.m_data == nullptr)
+  {
+    return TResult::Error("Failed to load Texture/Image from memory");
+  }
+
+  return TResult::Okay();
+}
 }
