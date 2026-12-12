@@ -26,6 +26,7 @@ struct TSkinnedMeshCreateInfo final
   std::vector<uint32_t>              m_indices;
   std::vector<std::string>           m_textureNames;
   std::shared_ptr<TAnimationContext> m_pAnimationContext;
+  TMaterial                          m_material;
 };
 
 //----------------------------------------------------
@@ -41,6 +42,7 @@ public:
 
   TResult Initialize(render::CRenderer& renderer, const render::TDrawItemCreateInfo& createInfo);
   TResult SetRasterizerState(const ERasterizerState state);
+  void SetMaterial(const TMaterial& material);
   void SetAnimationContext(std::shared_ptr<TAnimationContext> pContext);
   void SetDefaultPose();
   void SetBoneTransform(const size_t boneIndex, const glm::mat4& transform);

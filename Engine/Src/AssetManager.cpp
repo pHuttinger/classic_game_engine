@@ -78,6 +78,8 @@ TResult CAssetManager::CreateStaticMesh(TStaticMeshCreateInfo& createInfo, CStat
   auto staticMesh = std::make_unique<CStaticMesh>();
   CGE_TRY(staticMesh->Initialize(m_instance.GetRenderProxy().GetRenderer(), drawItem));
 
+  staticMesh->SetMaterial(createInfo.m_material);
+
   pStaticMesh = staticMesh.get();
   m_assetStore.m_staticMeshes.push_back(std::move(staticMesh));
 
@@ -141,6 +143,7 @@ TResult CAssetManager::CreateSkinnedMesh(TSkinnedMeshCreateInfo& createInfo, CSk
   auto skinnedMesh = std::make_unique<CSkinnedMesh>();
   CGE_TRY(skinnedMesh->Initialize(m_instance.GetRenderProxy().GetRenderer(), drawItem));
 
+  skinnedMesh->SetMaterial(createInfo.m_material);
   skinnedMesh->SetAnimationContext(createInfo.m_pAnimationContext);
   skinnedMesh->SetDefaultPose();
 
@@ -210,6 +213,7 @@ TStaticMeshCreateInfo CAssetManager::StaticMeshCreateInfoFromMeshModel(TMeshMode
   {
     .m_indices      = meshModel.m_indices,
     .m_textureNames = meshModel.m_textureNames,
+    .m_material     = meshModel.m_material,
   };
 
   for (auto& vertexModel : meshModel.m_vertices)
@@ -234,6 +238,7 @@ TSkinnedMeshCreateInfo CAssetManager::SkinnedMeshCreateInfoFromMeshModel(TMeshMo
     .m_indices           = meshModel.m_indices,
     .m_textureNames      = meshModel.m_textureNames,
     .m_pAnimationContext = meshModel.m_pAnimationContext,
+    .m_material          = meshModel.m_material,
   };
 
   for (auto& vertexModel : meshModel.m_vertices)

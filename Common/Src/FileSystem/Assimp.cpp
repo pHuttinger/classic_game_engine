@@ -54,6 +54,7 @@ TMeshModel CAssimp::ExtractMeshModel(const aiScene* pScene, aiMesh* pMesh) const
 
   ExtractGeometry(pMesh, model);
   ExtractWeights(pMesh, model);
+  ExtractMaterial(pScene, pMesh, model);
 
   TAnimationContext ctx
   {
@@ -103,6 +104,36 @@ void CAssimp::ExtractBones(aiMesh* pMesh, TMeshModel& model) const
     std::string nodeName = pBone->mName.C_Str();
     model.m_pAnimationContext->m_boneMap[nodeName] = boneModel;
   }
+}
+
+void CAssimp::ExtractMaterial(const aiScene* pScene, aiMesh* pMesh, TMeshModel& model) const
+{
+  if (pMesh->mMaterialIndex >= pScene->mNumMaterials)
+    return;
+
+  const aiMaterial* pMaterial = pScene->mMaterials[pMesh->mMaterialIndex];
+  TMaterial& material = model.m_material;
+
+  // BaseColor: erst PBR, dann klassisches Diffuse, sonst Weiß
+  aiColor4D baseColor(0.0f, 0.0f, 0.0f, 0.0f);
+  if (pMaterial->Get(AI_MATKEY_BASE_COLOR, baseColor) != AI_SUCCESS)
+  {
+    pMaterial->Get(AI_MATKEY_COLOR_DIFFUSE, baseColor);
+  }
+  material.m_baseColor = glm::vec4(baseColor.r, baseColor.g, baseColor.b, baseColor.a);
+
+  // Bleiben auf den Struct-Defaults, falls der Key fehlt
+  pMaterial->Get(AI_MATKEY_ROUGHNESS_FACTOR, material.m_roughness);
+  pMaterial->Get(AI_MATKEY_METALLIC_FACTOR, material.m_metallic);
+
+  // Emissive: Farbe auf einen Skalar reduzieren
+  aiColor3D emissive(0.0f, 0.0f, 0.0f);
+  pMaterial->Get(AI_MATKEY_COLOR_EMISSIVE, emissive);
+
+  float intensity = 1.0f;
+  pMaterial->Get(AI_MATKEY_EMISSIVE_INTENSITY, intensity);
+
+  material.m_emissive = std::max({ emissive.r, emissive.g, emissive.b }) * intensity;
 }
 
 TVertexModel CAssimp::ExtractVertex(aiMesh* pMesh, const size_t vertexIndex) const

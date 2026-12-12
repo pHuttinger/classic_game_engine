@@ -30,13 +30,14 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
   cge::filesystem::CAssimp assimp;
 
   cge::TActorModel manModel;
-  assimp.LoadActorFromFile("models/running_smooth/running.glb", manModel);
+  assimp.LoadActorFromFile("models/monkey/monkey.glb", manModel);
   if (cge::TResult result = assetManager.CreateActor(manModel, m_pMan); result.IsError())
   {
     return result;
   }
 
-  m_pMan->GetTransform().GetScale() *= 0.5f;
+  //m_pMan->GetTransform().GetScale() *= 0.5f;
+  m_pMan->GetTransform().GetPosition() = glm::vec3( 0.0f, 2.0f, 0.0f);
   m_pBox->GetTransform().GetPosition() = glm::vec3(-4.0f, 2.0f, 5.0f);
 
   cge::CScene* pScene = sceneManager.CreateScene("TestScene");

@@ -110,11 +110,23 @@ struct TAnimationContext final
 };
 
 //----------------------------------------------------
+// TMaterial
+//----------------------------------------------------
+struct TMaterial final
+{
+  glm::vec4 m_baseColor = glm::vec4(0.0f);
+  float     m_roughness = 0.5f;
+  float     m_metallic  = 0.5f;
+  float     m_emissive  = 0.5f;
+};
+
+//----------------------------------------------------
 // TMeshModel
 //----------------------------------------------------
 struct TMeshModel final
 {
   EMeshType                          m_meshType = EMeshType::Static;
+  TMaterial                          m_material;
   std::vector<TVertexModel>          m_vertices;
   std::vector<uint32_t>              m_indices;
   std::vector<std::string>           m_textureNames;

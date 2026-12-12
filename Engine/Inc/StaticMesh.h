@@ -5,6 +5,7 @@
 #pragma once
 
 #include <Renderer/Inc/Renderer.h>
+#include <Common/Inc/ImportModel.h>
 #include "Camera.h"
 #include "Transform.h"
 #include <Renderer/Shader/StaticMesh/StaticMeshSharedResources.h>
@@ -23,6 +24,7 @@ struct TStaticMeshCreateInfo final
   std::vector<TVertexStaticMesh> m_vertices;
   std::vector<uint32_t>          m_indices;
   std::vector<std::string>       m_textureNames;
+  TMaterial                      m_material;
 };
 
 //----------------------------------------------------
@@ -38,6 +40,7 @@ public:
 
   TResult Initialize(render::CRenderer& renderer, const render::TDrawItemCreateInfo& createInfo);
   TResult SetRasterizerState(const ERasterizerState state);
+  void SetMaterial(const TMaterial& material);
 
 private:
 

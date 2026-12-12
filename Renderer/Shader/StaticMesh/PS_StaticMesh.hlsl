@@ -14,7 +14,7 @@ PS_OUTPUT PSMain(PS_INPUT input)
   PS_OUTPUT output;
   
 	float4 tex    = texture1.Sample(samplerState, input.texcoord);
-	float4 albedo = lerp(tex, material.m_diffuseColor, material.m_diffuseColor.a);
+	float4 albedo = lerp(tex, material.m_baseColor, material.m_baseColor.a);
   clip(albedo.a - 0.5f); // Alpha-Test: Deferred kann kein Alpha-Blending
 
   output.albedo   = float4(albedo.rgb, 1.0f);

@@ -86,4 +86,12 @@ TResult CStaticMesh::SetRasterizerState(const ERasterizerState state)
 {
   return m_pDrawItem->SetRasterizerState(state);
 }
+
+void CStaticMesh::SetMaterial(const TMaterial& material)
+{
+  m_materialPixelShaderData.m_baseColor = material.m_baseColor;
+  m_materialPixelShaderData.m_roughness = material.m_roughness;
+  m_materialPixelShaderData.m_metallic  = material.m_metallic;
+  m_materialPixelShaderData.m_emissive  = material.m_emissive;
+}
 }

@@ -27,6 +27,7 @@ private:
   TMeshModel ExtractMeshModel(const aiScene* pScene, aiMesh* pMesh) const;
   void ExtractGeometry(aiMesh* pMesh, TMeshModel& model) const;
   void ExtractBones(aiMesh* pMesh, TMeshModel& model) const;
+  void ExtractMaterial(const aiScene* pScene, aiMesh* pMesh, TMeshModel& model) const;
   TVertexModel ExtractVertex(aiMesh* pMesh, const size_t vertexIndex) const;
   void ExtractWeights(aiMesh* pMesh, TMeshModel& model) const;
   void ExtractAnimations(const aiScene* pScene, const aiMesh* pMesh, TMeshModel& model) const;

@@ -8,8 +8,6 @@ namespace cge
 {
 TResult CSkinnedMesh::Initialize(render::CRenderer& renderer, const render::TDrawItemCreateInfo& createInfo)
 {
-  m_materialPixelShaderData.m_emissive = 1.0f;
-  m_materialPixelShaderData.m_diffuseColor = glm::vec4(1.0f, 0.0f, 0.0f, 1.0f);
   CGE_TRY(renderer.GetDrawItemFactory().CreateDrawItem(createInfo, m_pDrawItem));
   return TResult::Okay();
 }
@@ -131,6 +129,14 @@ void CSkinnedMesh::UpdateMaterialPixelShaderData(render::CShaderData* pShaderDat
 TResult CSkinnedMesh::SetRasterizerState(const ERasterizerState state)
 {
   return m_pDrawItem->SetRasterizerState(state);
+}
+
+void CSkinnedMesh::SetMaterial(const TMaterial& material)
+{
+  m_materialPixelShaderData.m_baseColor = material.m_baseColor;
+  m_materialPixelShaderData.m_roughness = material.m_roughness;
+  m_materialPixelShaderData.m_metallic  = material.m_metallic;
+  m_materialPixelShaderData.m_emissive  = material.m_emissive;
 }
 
 void CSkinnedMesh::SetAnimationContext(std::shared_ptr<TAnimationContext> pContext)
