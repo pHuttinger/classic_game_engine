@@ -20,7 +20,7 @@ public:
   void BindRenderTargets(const std::vector<IRenderTarget*>& renderTargets, IDepthBuffer* depthBuffer) override;
   void BindVertexShader(IVertexShader* vertexShader) override;
   void BindPixelShader(IPixelShader* pixelShader) override;
-  void BindPixelShaderResources(const std::vector<IShaderView*>& shaderViews) override;
+  void BindPixelShaderResources(size_t startSlot, const std::vector<IShaderView*>& shaderViews) override;
   void BindPixelShaderResources(size_t slot, IBuffer* pBuffer) override;
   void BindVertexShaderResources(size_t slot, IBuffer* pBuffer) override;
   void BindSampler(ISampler* sampler) override;
@@ -29,7 +29,7 @@ public:
   void BindIndexBuffer(IBuffer* indexBuffer) override;
   void UpdateBuffer(IBuffer* buffer, const TBufferUpdateInfo& updateInfo) override;
   void BindRasterizerState(IRasterizerState* rasterizerState) override;
-  void BindTextures(const std::vector<ITexture*> textures) override;
+  void BindTextures(size_t startSlot, const std::vector<ITexture*> textures) override;
   void DrawIndexed(uint32_t indexCount) override;
 
 private:

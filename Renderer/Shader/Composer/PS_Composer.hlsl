@@ -5,16 +5,19 @@
 #include "Composer.hlsl"
 #include "../Common/GBuffer.hlsl"
 
-Texture2D textureAlbedo   : register(t0);
-Texture2D textureNormal   : register(t1);
-Texture2D textureMaterial : register(t2);
-Texture2D textureDepth    : register(t3);
+SamplerState samplerEnv      : register(s0);
+
+Texture2D textureAlbedo      : register(t0);
+Texture2D textureNormal      : register(t1);
+Texture2D textureMaterial    : register(t2);
+Texture2D textureDepth       : register(t3);
+Texture2D textureEnvironment : register(t4);
 
 static const float PI = 3.14159265f;
 
 struct TSurface
 {
-  float3 albedo;    // linear
+  float3 albedo;
   float  metallic;
   float  roughness;
 	float  emissive;
@@ -76,6 +79,26 @@ float3 Shade(TSurface surface, float3 L, float3 radiance)
   return (diffuse + specular) * radiance * NdotL;
 }
 
+float FogFactor(float dist, float density)
+{
+	float f = dist * density;
+	return 1.0f - exp(-f * f);
+}
+
+// Environment Mapping
+float3 SampleEnvironment(float3 dir, float roughness)
+{
+	float2 uv = float2(atan2(dir.z, dir.x) / (2.0f * PI) + 0.5f,
+                     acos(clamp(dir.y, -1.0f, 1.0f)) / PI);
+
+	uint width, height, mips;
+	textureEnvironment.GetDimensions(0, width, height, mips);
+
+  // Rauer = kleinere Mip = unschärfer
+	float3 color = textureEnvironment.SampleLevel(samplerEnv, uv, roughness * (mips - 1)).rgb;
+	return pow(color, 2.2f);
+}
+
 float4 PSMain(PS_INPUT input) : SV_TARGET
 {
   int3 pixel = int3(input.position.xy, 0);
@@ -95,7 +118,15 @@ float4 PSMain(PS_INPUT input) : SV_TARGET
   surface.V         = normalize(data.m_cameraPosition - position);
 
   // Ambient (einfacher Ersatz fuer Image Based Lighting)
-  float3 color = surface.albedo * data.m_ambient;
+	float NdotV = saturate(dot(surface.N, surface.V));
+	float3 F0 = lerp(float3(0.04f, 0.04f, 0.04f), surface.albedo, surface.metallic);
+	float3 F = F0 + (max(1.0f - surface.roughness, F0) - F0) * pow(1.0f - NdotV, 5.0f);
+
+	float3 R = reflect(-surface.V, surface.N);
+	float3 reflection = SampleEnvironment(R, surface.roughness) * F;
+	float3 ambient = surface.albedo * (1.0f - surface.metallic) * data.m_ambient;
+
+	float3 color = ambient + reflection;
 
   // Directional Light
   color += Shade(surface, normalize(data.m_lightDirection), data.m_lightColor);
@@ -121,6 +152,10 @@ float4 PSMain(PS_INPUT input) : SV_TARGET
 	color += surface.albedo * surface.emissive;
   color = color / (color + 1.0f);   // Tone Mapping (Reinhard)
   color = pow(color, 1.0f / 2.2f);  // linear -> sRGB
+  
+  // Fog nach Tone Mapping, damit m_fogColor exakt so erscheint
+	float viewDistance = length(data.m_cameraPosition - position);
+	color = lerp(color, data.m_fogColor, FogFactor(viewDistance, data.m_fogDensity));
 
   return float4(color, 1.0f);
 }

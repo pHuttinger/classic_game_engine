@@ -39,7 +39,7 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
   {
     return result;
   }
-  m_pMonkey->GetTransform().SetPosition(glm::vec3(-5.0f, 4.0f, 4.0f));
+  m_pMonkey->GetTransform().SetPosition(glm::vec3(2.0f, 3.0f, 5.0f));
 
   //--------------------------------------------------
 
@@ -52,7 +52,7 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
   {
     return result;
   }
-  m_pMonkeyMetallic->GetTransform().SetPosition(glm::vec3(-2.0f, 3.0f, 6.0f));
+  m_pMonkeyMetallic->GetTransform().SetPosition(glm::vec3(-4.0f, 4.0f, 2.0f));
 
   //--------------------------------------------------
 
@@ -80,7 +80,7 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
   {
     return result;
   }
-  pBall->GetTransform().SetPosition(glm::vec3(3.0f, 2.0f, 5.0f));
+  pBall->GetTransform().SetPosition(glm::vec3(3.0f, 2.0f, 1.0f));
 
   //--------------------------------------------------
 

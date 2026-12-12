@@ -64,14 +64,14 @@ void CPipeline::BindPixelShader(IPixelShader* pixelShader)
   m_instance.GetDeviceContext()->PSSetShader(pPixelShader->GetPixelShader(), nullptr, 0);
 }
 
-void CPipeline::BindPixelShaderResources(const std::vector<IShaderView*>& shaderViews)
+void CPipeline::BindPixelShaderResources(size_t startSlot, const std::vector<IShaderView*>& shaderViews)
 {
   std::vector<ID3D11ShaderResourceView*> shaderResourceViews;
   for (IShaderView* shaderView : shaderViews)
   {
     shaderResourceViews.push_back(static_cast<CShaderView*>(shaderView)->GetShaderResourceView());
   }
-  m_instance.GetDeviceContext()->PSSetShaderResources(0U, shaderResourceViews.size(), shaderResourceViews.data());
+  m_instance.GetDeviceContext()->PSSetShaderResources(startSlot, shaderResourceViews.size(), shaderResourceViews.data());
 }
 
 void CPipeline::BindPixelShaderResources(size_t slot, IBuffer* pBuffer)
@@ -126,14 +126,14 @@ void CPipeline::BindRasterizerState(IRasterizerState* rasterizerState)
   m_instance.GetDeviceContext()->RSSetState(pRasterizerState->GetRasterizerState());
 }
 
-void CPipeline::BindTextures(const std::vector<ITexture*> textures)
+void CPipeline::BindTextures(size_t startSlot, const std::vector<ITexture*> textures)
 {
   std::vector<ID3D11ShaderResourceView*> shaderResourceViews;
   for (auto& pTexture : textures)
   {
     shaderResourceViews.push_back(static_cast<CTexture*>(pTexture)->GetShaderResourceView());
   }
-  m_instance.GetDeviceContext()->PSSetShaderResources(0U, shaderResourceViews.size(), shaderResourceViews.data());
+  m_instance.GetDeviceContext()->PSSetShaderResources(startSlot, shaderResourceViews.size(), shaderResourceViews.data());
 }
 
 void CPipeline::DrawIndexed(uint32_t indexCount)

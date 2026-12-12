@@ -17,7 +17,7 @@ TResult CRenderProxy::Initialize(const rhi::TCreateInfo& createInfo)
   return TResult::Okay();
 }
 
-void CRenderProxy::RenderFrame(const float engineTime)
+void CRenderProxy::RenderFrame(const float /*engineTime*/)
 {
   m_renderer.RenderFrame(m_frameInput);
   m_frameInput.Reset();

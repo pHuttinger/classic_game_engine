@@ -23,6 +23,7 @@ struct TComposerRenderResources final
   std::unique_ptr<rhi::ISampler>          m_pSampler;
   std::unique_ptr<rhi::IRasterizerState>  m_pRasterizerState;
   std::unique_ptr<rhi::IBuffer>           m_pPixelShaderBuffer;
+  std::unique_ptr<rhi::ITexture>          m_pTextureEnvironment;
 };
 
 //----------------------------------------------------
@@ -66,6 +67,7 @@ private:
   TResult CreateSampler();
   TResult CreateRasterizerState();
   TResult CreatePixelShaderBuffer();
+  TResult CreateTextureEnvironment();
 
   void UpdatePixelShaderData(const TComposerPixelShaderData& data);
 

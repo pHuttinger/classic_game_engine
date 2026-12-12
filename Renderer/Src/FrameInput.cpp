@@ -20,6 +20,8 @@ CFrameInput::CFrameInput()
     .m_lightDirection = glm::normalize(DEFAULT_LIGHT_DIRECTION),
     .m_ambient        = DEFAULT_AMBIENT,
     .m_lightColor     = DEFAULT_LIGHT_COLOR,
+    .m_fogDensity     = 0.025f,
+    .m_fogColor       = m_clearColor,
   };
 }
 

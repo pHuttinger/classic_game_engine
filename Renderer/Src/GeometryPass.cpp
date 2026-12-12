@@ -7,6 +7,7 @@
 namespace cge::render
 {
 constexpr glm::vec4 CLEAR_COLOR_TRANSPARENT = glm::vec4(0.0f, 0.0f, 0.0f, 0.0f);
+constexpr size_t MESH_TEXTURES_SLOT = 0U;
 
 CGeometryPass::CGeometryPass(CRenderer& renderer)
   : m_renderer(renderer)
@@ -94,7 +95,7 @@ void CGeometryPass::Draw(const TDrawCall& drawCall)
   pipeline.BindVertexShader    (drawCall.m_pDrawItem->GetSharedMeshResources().m_pVertexShader.get());
   pipeline.BindPixelShader     (drawCall.m_pDrawItem->GetSharedMeshResources().m_pPixelShader.get());
   pipeline.BindSampler         (drawCall.m_pDrawItem->GetSharedMeshResources().m_pSampler.get());
-  pipeline.BindTextures        (drawCall.m_pDrawItem->GetTextures());
+  pipeline.BindTextures        (MESH_TEXTURES_SLOT, drawCall.m_pDrawItem->GetTextures());
   pipeline.BindRasterizerState (drawCall.m_pDrawItem->GetSharedMeshResources().m_pRasterizerState.get());
 
   pipeline.DrawIndexed(drawCall.m_pDrawItem->GetCreateInfo().m_indexCount);

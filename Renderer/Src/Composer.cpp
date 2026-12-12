@@ -7,7 +7,9 @@
 namespace cge::render
 {
 constexpr const size_t PLANE_INDEX_COUNT = 6U;
-constexpr const uint16_t PS_CBUFFER_SLOT = 0U;
+constexpr const size_t PS_CBUFFER_SLOT = 0U;
+constexpr const size_t PS_CHANNELS_SLOT = 0U;
+constexpr const size_t PS_TEXTURE_ENVIRONMENT_SLOT = 4U;
 constexpr const char* COMPOSER_VERTEX_SHADER_NAME = "VS_Composer";
 constexpr const char* COMPOSER_PIXEL_SHADER_NAME = "PS_Composer";
 
@@ -26,6 +28,7 @@ TResult CComposer::Initialize()
   CGE_TRY(CreateVertexDescriptor());
   CGE_TRY(CreateRasterizerState());
   CGE_TRY(CreatePixelShaderBuffer());
+  CGE_TRY(CreateTextureEnvironment());
 
   return TResult::Okay();
 }
@@ -34,7 +37,7 @@ void CComposer::ComposeFrame(const TComposerInput& input)
 {
   m_backend.GetSurface().SetAsRenderTarget();
 
-  m_backend.GetPipeline().BindPixelShaderResources (input.m_channels);
+  m_backend.GetPipeline().BindPixelShaderResources (PS_CHANNELS_SLOT, input.m_channels);
   m_backend.GetPipeline().BindSampler              (m_renderResources.m_pSampler.get());
   m_backend.GetPipeline().BindVertexDescriptor     (m_renderResources.m_pVertexDescriptor.get());
   m_backend.GetPipeline().BindVertexBuffer         (m_renderResources.m_pVertexBuffer.get());
@@ -43,6 +46,7 @@ void CComposer::ComposeFrame(const TComposerInput& input)
   m_backend.GetPipeline().BindPixelShader          (m_renderResources.m_pPixelShader.get());
   m_backend.GetPipeline().BindRasterizerState      (m_renderResources.m_pRasterizerState.get());
   m_backend.GetPipeline().BindPixelShaderResources (PS_CBUFFER_SLOT, m_renderResources.m_pPixelShaderBuffer.get());
+  m_backend.GetPipeline().BindTextures             (PS_TEXTURE_ENVIRONMENT_SLOT, { m_renderResources.m_pTextureEnvironment.get() });
 
   UpdatePixelShaderData(*input.m_pPixelShaderData);
 
@@ -139,7 +143,7 @@ TResult CComposer::CreateSampler()
 {
   rhi::TSamplerCreateInfo createInfo
   {
-    .m_filter = rhi::ESamplerFilter::Point
+    .m_filter = rhi::ESamplerFilter::Anisotropic
   };
 
   CGE_TRY(m_backend.GetInstance().CreateSampler(createInfo, m_renderResources.m_pSampler));
@@ -171,6 +175,25 @@ TResult CComposer::CreatePixelShaderBuffer()
   };
 
   CGE_TRY(m_backend.GetInstance().CreateBuffer(createInfo, m_renderResources.m_pPixelShaderBuffer));
+
+  return TResult::Okay();
+}
+
+TResult CComposer::CreateTextureEnvironment()
+{
+  const std::string textureName = "./environment.jpg";
+
+  filesystem::CImageLoader imageLoader;
+  filesystem::TImageData imageData;
+  imageLoader.Load(textureName, imageData);
+
+  rhi::TTextureCreateInfo createInfo
+  {
+    .m_textureName = textureName,
+    .m_imageData   = imageData,
+  };
+
+  CGE_TRY(m_backend.GetInstance().CreateTexture(createInfo, m_renderResources.m_pTextureEnvironment));
 
   return TResult::Okay();
 }
