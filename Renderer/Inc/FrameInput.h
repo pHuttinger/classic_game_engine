@@ -35,6 +35,7 @@ public:
   void AddDrawCall(const TDrawCall& drawCall);
   void SetCameraPosition(const glm::vec3& position);
   void SetInvertedViewProjection(const glm::mat4& invViewProjection);
+  void SetPointLights(const std::vector<TPointLight>& lights);
 
 private:
 

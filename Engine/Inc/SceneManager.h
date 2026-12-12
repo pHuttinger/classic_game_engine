@@ -18,6 +18,7 @@ public:
 
   CScene* CreateScene(const std::string& name);
   void SetCurrentScene(const std::string& name);
+  void RefreshCurrentScene();
 
 private:
 
@@ -25,6 +26,7 @@ private:
   void EvaluateActor(CCamera& camera, CActor* pActor, const glm::mat4& parentMatrix);
   void EvaluateStaticMesh(CCamera& camera, const glm::mat4& model, const TStaticMeshInstance& staticMeshInstance);
   void EvaluateSkinnedMesh(CCamera& camera, const glm::mat4& model, const TSkinnedMeshInstance& skinnedMeshInstance);
+  void OnSceneChange();
 
   CInstance& m_instance;
   std::unordered_map<std::string, std::unique_ptr<CScene>> m_scenes;

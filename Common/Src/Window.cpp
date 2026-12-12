@@ -22,8 +22,8 @@ TResult CWindow::Create(const TWindowCreateInfo& createInfo)
   m_windowData.m_hinstance = GetModuleHandle(nullptr);
 
   LPCTSTR wndClassName = TEXT("cge_window_class");
-  WNDCLASSEX wc{};
 
+  WNDCLASSEX wc{};
   wc.cbSize        = sizeof(WNDCLASSEX);
   wc.style         = CS_HREDRAW | CS_VREDRAW;
   wc.lpfnWndProc   = WndProc;
@@ -107,7 +107,7 @@ LRESULT CALLBACK CWindow::WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPa
   {
     case WM_KEYDOWN:
     {
-      if (IsDebugging() && wParam == VK_ESCAPE)
+      if (/*IsDebugging() && */wParam == VK_ESCAPE)
       {
         ExitApplication();
         return 0;

@@ -17,5 +17,4 @@ private:
   cge::CActor*    m_pMonkey         = nullptr;
   cge::CActor*    m_pMonkeyMetallic = nullptr;
   cge::CActor*    m_pMan            = nullptr;
-  cge::CActor*    m_pLumberjack     = nullptr;
 };

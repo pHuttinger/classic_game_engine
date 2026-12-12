@@ -29,7 +29,7 @@ CScene* CSceneManager::CreateScene(const std::string& name)
 
   if (m_pCurrentScene == nullptr)
   {
-    m_pCurrentScene = m_scenes[name].get();
+    SetCurrentScene(name);
   }
 
   return m_scenes[name].get();
@@ -37,10 +37,19 @@ CScene* CSceneManager::CreateScene(const std::string& name)
 
 void CSceneManager::SetCurrentScene(const std::string& name)
 {
-  if (m_scenes.find(name) != m_scenes.end())
+  if (m_scenes.find(name) == m_scenes.end())
   {
-    m_pCurrentScene = m_scenes[name].get();
+    return;
   }
+
+  m_pCurrentScene = m_scenes[name].get();
+
+  OnSceneChange();
+}
+
+void CSceneManager::RefreshCurrentScene()
+{
+  OnSceneChange();
 }
 
 void CSceneManager::EvaluateCurrentScene()
@@ -116,5 +125,11 @@ void CSceneManager::EvaluateSkinnedMesh(CCamera& camera, const glm::mat4& model,
   };
 
   m_instance.GetRenderProxy().GetFrameInput().AddDrawCall(drawCall);
+}
+
+void CSceneManager::OnSceneChange()
+{
+  render::CFrameInput& frameInput = m_instance.GetRenderProxy().GetFrameInput();
+  frameInput.SetPointLights(m_pCurrentScene->GetPointLights());
 }
 }

@@ -11,12 +11,17 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
   cge::CSceneManager& sceneManager = instance.GetSceneManager();
   cge::CAssetManager& assetManager = instance.GetAssetManager();
 
+  //--------------------------------------------------
+
   cge::filesystem::CAssimp assimp;
 
   //--------------------------------------------------
 
   cge::TActorModel man;
-  assimp.LoadActorFromFile("models/running/running.glb", man);
+  if (cge::TResult result = assimp.LoadActorFromFile("models/running/running.glb", man); result.IsError())
+  {
+    return result;
+  }
   if (cge::TResult result = assetManager.CreateActor(man, m_pMan); result.IsError())
   {
     return result;
@@ -26,17 +31,23 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
   //--------------------------------------------------
 
   cge::TActorModel monkey;
-  assimp.LoadActorFromFile("models/monkey/monkey.glb", monkey);
+  if (cge::TResult result = assimp.LoadActorFromFile("models/monkey/monkey.glb", monkey); result.IsError())
+  {
+    return result;
+  }
   if (cge::TResult result = assetManager.CreateActor(monkey, m_pMonkey); result.IsError())
   {
     return result;
   }
-  m_pMonkey->GetTransform().SetPosition(glm::vec3(-3.0f, 1.0f, 2.0f));
+  m_pMonkey->GetTransform().SetPosition(glm::vec3(-5.0f, 4.0f, 4.0f));
 
   //--------------------------------------------------
 
   cge::TActorModel monkeyMetallic;
-  assimp.LoadActorFromFile("models/monkey/monkey_metallic.glb", monkeyMetallic);
+  if (cge::TResult result = assimp.LoadActorFromFile("models/monkey/monkey_metallic.glb", monkeyMetallic); result.IsError())
+  {
+    return result;
+  }
   if (cge::TResult result = assetManager.CreateActor(monkeyMetallic, m_pMonkeyMetallic); result.IsError())
   {
     return result;
@@ -45,13 +56,62 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
 
   //--------------------------------------------------
 
+  cge::TActorModel plane;
+  if (cge::TResult result = assimp.LoadActorFromFile("models/plane/plane.glb", plane); result.IsError())
+  {
+    return result;
+  }
+  cge::CActor* pPlane = nullptr;
+  if (cge::TResult result = assetManager.CreateActor(plane, pPlane); result.IsError())
+  {
+    return result;
+  }
+  pPlane->GetTransform().SetPosition(glm::vec3(0.0f, 0.0f, 10.0f));
+
+  //--------------------------------------------------
+
   cge::CScene* pScene = sceneManager.CreateScene("TestScene");
   pScene->AddActor(m_pMan);
   pScene->AddActor(m_pMonkey);
   pScene->AddActor(m_pMonkeyMetallic);
+  pScene->AddActor(pPlane);
+
+  std::vector<TPointLight> pointLights;
+
+  pointLights.push_back(
+  {
+    .m_position  = glm::vec3(5.0f, 4.0f, 10.0f),
+    .m_radius    = 20.0f,
+    .m_color     = glm::vec3(0.0f, 0.0f, 1.0f),
+    .m_intensity = 15.0f,
+  });
+
+  pointLights.push_back(
+  {
+    .m_position  = glm::vec3(-5.0f, 4.0f, 4.0f),
+    .m_radius    = 20.0f,
+    .m_color     = glm::vec3(1.0f, 0.0f, 0.0f),
+    .m_intensity = 15.0f,
+  });
+
+  pointLights.push_back(
+  {
+    .m_position  = glm::vec3(0.0f, 3.0f, -3.0f),
+    .m_radius    = 10.0f,
+    .m_color     = glm::vec3(1.0f, 1.0f, 1.0),
+    .m_intensity = 1.0f,
+  });
+
+  pScene->SetPointLights(pointLights);
+  sceneManager.RefreshCurrentScene();
+
+  //--------------------------------------------------
 
   cge::CCamera& camera = pScene->GetCurrentCamera();
-  camera.GetTransform().GetPosition() = glm::vec3(0.0f, 2.0f, -5.0f);
+  camera.GetTransform().GetPosition() = glm::vec3(0.0f, 4.0f, -5.0f);
+  camera.GetTransform().GetRotation() = glm::rotate(camera.GetTransform().GetRotation(), glm::radians(15.0f), glm::vec3(1.0f, 0.0f, 0.0f));
+
+  //--------------------------------------------------
 
   return cge::TResult::Okay();
 }
@@ -66,6 +126,9 @@ void CTestGame::OnTick(const float deltaTime)
   {
     m_pMan->StopAnimation(0U);
   }
+  m_pMan->Play(0U, deltaTime);
+
+  //--------------------------------------------------
 
   static float manSpeed = 4.0f;
   if (cge::CKeyboard::IsKeyDown('W'))
@@ -74,6 +137,8 @@ void CTestGame::OnTick(const float deltaTime)
     const glm::vec3 forward = transform.GetRotation() * glm::vec3(0.0f, 0.0f, 1.0f);
     transform.GetPosition() += forward * manSpeed * deltaTime;
   }
+
+  //--------------------------------------------------
 
   static float manRot = 200.0f;
   if (cge::CKeyboard::IsKeyDown('A'))
@@ -84,8 +149,6 @@ void CTestGame::OnTick(const float deltaTime)
   {
     m_pMan->GetTransform().GetRotation() = glm::rotate(m_pMan->GetTransform().GetRotation(), glm::radians(manRot * deltaTime * -1.0f), glm::vec3(0.0f, 1.0f, 0.0f));
   }
-
-  m_pMan->Play(0U, deltaTime);
 
   //--------------------------------------------------
 
