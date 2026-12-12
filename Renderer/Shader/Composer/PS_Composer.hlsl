@@ -140,12 +140,14 @@ float4 PSMain(PS_INPUT input) : SV_TARGET
     float3 toLight = light.m_position - position;
     float dist = length(toLight);
     if (dist >= light.m_radius)
-      continue;
+		{
+			continue;
+		}
 
-    float attenuation = 1.0f - dist / light.m_radius;
-    attenuation *= attenuation;
+		float attenuation = 1.0f - dist / light.m_radius;
+		attenuation *= attenuation;
 
-    float3 L = toLight / max(dist, 0.0001f);
+		float3 L = toLight / max(dist, 0.0001f);
 		color += Shade(surface, L, light.m_color * light.m_intensity * attenuation);
 	}
 

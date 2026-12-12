@@ -52,7 +52,7 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
   {
     return result;
   }
-  m_pMonkeyMetallic->GetTransform().SetPosition(glm::vec3(-4.0f, 4.0f, 2.0f));
+  m_pMonkeyMetallic->GetTransform().SetPosition(glm::vec3(-3.5f, 4.0f, 2.0f));
 
   //--------------------------------------------------
 
