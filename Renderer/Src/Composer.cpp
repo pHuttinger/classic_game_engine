@@ -195,6 +195,7 @@ TResult CComposer::CreateTextureEnvironment()
 
   CGE_TRY(m_backend.GetInstance().CreateTexture(createInfo, m_renderResources.m_pTextureEnvironment));
 
+  imageData.Release();
   return TResult::Okay();
 }
 

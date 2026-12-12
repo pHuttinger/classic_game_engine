@@ -48,7 +48,6 @@ TResult CTexture::Initialize(const TTextureCreateInfo& createInfo)
   CGE_HRESULT_CHECK(hr, "Failed to create ShaderResouceView");
 
   texture->Release();
-  createInfo.m_imageData.Release();
 
   m_instance.GetDeviceContext()->GenerateMips(m_pShaderResourceView.Get());
 

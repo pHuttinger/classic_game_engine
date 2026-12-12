@@ -12,15 +12,7 @@ TResult CAssimp::LoadActorFromFile(const std::filesystem::path& filename, TActor
 
   importer.SetPropertyInteger(AI_CONFIG_PP_LBW_MAX_WEIGHTS, 4);
 
-  uint32_t importFlags =
-    aiProcess_Triangulate      |
-    aiProcess_GenNormals       |
-    aiProcess_CalcTangentSpace |
-    aiProcess_FlipUVs          |
-    aiProcess_LimitBoneWeights |
-    aiProcess_GlobalScale;
-
-  const aiScene* pScene = importer.ReadFile(filename.string(), importFlags);
+  const aiScene* pScene = importer.ReadFile(filename.string(), GetImportFlags());
   if (pScene == nullptr)
   {
     return TResult::Error("assimp: scene is nullptr");
@@ -37,6 +29,16 @@ TResult CAssimp::LoadActorFromFile(const std::filesystem::path& filename, TActor
   }
 
   return TResult::Okay();
+}
+
+uint32_t CAssimp::GetImportFlags() const
+{
+  return aiProcess_Triangulate      |
+         aiProcess_GenNormals       |
+         aiProcess_CalcTangentSpace |
+         aiProcess_FlipUVs          |
+         aiProcess_LimitBoneWeights |
+         aiProcess_GlobalScale      ;
 }
 
 TResult CAssimp::ExtractMeshModel(const std::filesystem::path& modelPath, const aiScene* pScene, aiMesh* pMesh, TMeshModel& model) const
@@ -116,7 +118,9 @@ void CAssimp::ExtractMaterial(const aiScene* pScene, aiMesh* pMesh, TMeshModel& 
   {
     pMaterial->Get(AI_MATKEY_COLOR_DIFFUSE, baseColor);
   }
-  material.m_baseColor = glm::vec4(baseColor.r, baseColor.g, baseColor.b, baseColor.a);
+
+  const glm::vec3 srgb = glm::pow(glm::vec3(baseColor.r, baseColor.g, baseColor.b), glm::vec3(1.0f / 2.2f));
+  material.m_baseColor = glm::vec4(srgb, baseColor.a); // Alpha bleibt linear
 
   pMaterial->Get(AI_MATKEY_ROUGHNESS_FACTOR, material.m_roughness);
   pMaterial->Get(AI_MATKEY_METALLIC_FACTOR, material.m_metallic);

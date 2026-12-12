@@ -114,6 +114,7 @@ TResult CResourceManager::GetTexture(const rhi::TTextureCreateInfo createInfo, s
       return result;
     }
 
+    createInfo.m_imageData.Release();
     m_textures[key] = std::move(pTexture);
   }
 

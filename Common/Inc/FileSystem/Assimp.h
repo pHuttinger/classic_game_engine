@@ -24,6 +24,7 @@ public:
 
 private:
 
+  uint32_t GetImportFlags() const;
   TResult ExtractMeshModel(const std::filesystem::path& modelPath, const aiScene* pScene, aiMesh* pMesh, TMeshModel& model) const;
   void ExtractGeometry(aiMesh* pMesh, TMeshModel& model) const;
   void ExtractBones(aiMesh* pMesh, TMeshModel& model) const;
