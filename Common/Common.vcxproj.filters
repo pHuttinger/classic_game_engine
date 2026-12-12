@@ -13,6 +13,12 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
+    <Filter Include="Header Files\FileSystem">
+      <UniqueIdentifier>{5f51a98b-8acb-4758-bb23-e2d7d05e012a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\FileSystem">
+      <UniqueIdentifier>{8209a66d-c1e9-4868-9edd-d34129401cf6}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Inc\Common.h">
@@ -27,12 +33,6 @@
     <ClInclude Include="Inc\Window.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Inc\FileSystem\BinaryFileReader.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Inc\FileSystem\ImageLoader.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="Inc\CgeCommon.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -42,11 +42,17 @@
     <ClInclude Include="Inc\ImportModel.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Inc\FileSystem\Assimp.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="Inc\FileSystem\ImageLoader.h">
+      <Filter>Header Files\FileSystem</Filter>
     </ClInclude>
     <ClInclude Include="Inc\FileSystem\IniFile.h">
-      <Filter>Header Files</Filter>
+      <Filter>Header Files\FileSystem</Filter>
+    </ClInclude>
+    <ClInclude Include="Inc\FileSystem\BinaryFileReader.h">
+      <Filter>Header Files\FileSystem</Filter>
+    </ClInclude>
+    <ClInclude Include="Inc\FileSystem\Assimp.h">
+      <Filter>Header Files\FileSystem</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -59,23 +65,23 @@
     <ClCompile Include="Src\Window.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Src\FileSystem\BinaryFileReader.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Src\FileSystem\ImageLoader.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="Src\Keyboard.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Src\ImportModel.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Src\FileSystem\Assimp.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="Src\FileSystem\BinaryFileReader.cpp">
+      <Filter>Source Files\FileSystem</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\FileSystem\ImageLoader.cpp">
+      <Filter>Source Files\FileSystem</Filter>
     </ClCompile>
     <ClCompile Include="Src\FileSystem\IniFile.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\FileSystem</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\FileSystem\Assimp.cpp">
+      <Filter>Source Files\FileSystem</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

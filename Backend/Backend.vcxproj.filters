@@ -13,45 +13,27 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
+    <Filter Include="Header Files\DX11">
+      <UniqueIdentifier>{3cd7d1d0-7ebf-4859-b65e-84d29664a442}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\DX11">
+      <UniqueIdentifier>{2f56059a-100a-4ffa-87bf-e0e12f83b7e1}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Inc\Instance.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Inc\DX11\DX11.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Inc\DX11\DX11Instance.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="Inc\Pipeline.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Inc\DX11\DX11Pipeline.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Inc\DX11\DX11Surface.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Inc\RenderTarget.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Inc\DX11\DX11RenderTarget.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="Inc\DepthBuffer.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Inc\DX11\DX11DepthBuffer.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="Inc\PixelShader.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Inc\DX11\DX11PixelShader.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Inc\DX11\DX11VertexShader.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Inc\VertexShader.h">
@@ -60,82 +42,106 @@
     <ClInclude Include="Inc\Sampler.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Inc\DX11\DX11Sampler.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="Inc\Buffer.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Inc\DX11\DX11Buffer.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Inc\VertexDescriptor.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Inc\DX11\DX11VertexDescriptor.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="Inc\Texture.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Inc\DX11\DX11Texture.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Inc\RasterizerState.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Inc\DX11\DX11RasterizerState.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="Inc\ShaderView.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="Inc\DX11\DX11.h">
+      <Filter>Header Files\DX11</Filter>
+    </ClInclude>
+    <ClInclude Include="Inc\DX11\DX11Buffer.h">
+      <Filter>Header Files\DX11</Filter>
+    </ClInclude>
+    <ClInclude Include="Inc\DX11\DX11DepthBuffer.h">
+      <Filter>Header Files\DX11</Filter>
+    </ClInclude>
+    <ClInclude Include="Inc\DX11\DX11Instance.h">
+      <Filter>Header Files\DX11</Filter>
+    </ClInclude>
+    <ClInclude Include="Inc\DX11\DX11Pipeline.h">
+      <Filter>Header Files\DX11</Filter>
+    </ClInclude>
+    <ClInclude Include="Inc\DX11\DX11PixelShader.h">
+      <Filter>Header Files\DX11</Filter>
+    </ClInclude>
+    <ClInclude Include="Inc\DX11\DX11RasterizerState.h">
+      <Filter>Header Files\DX11</Filter>
+    </ClInclude>
+    <ClInclude Include="Inc\DX11\DX11RenderTarget.h">
+      <Filter>Header Files\DX11</Filter>
+    </ClInclude>
+    <ClInclude Include="Inc\DX11\DX11Sampler.h">
+      <Filter>Header Files\DX11</Filter>
+    </ClInclude>
     <ClInclude Include="Inc\DX11\DX11ShaderView.h">
-      <Filter>Header Files</Filter>
+      <Filter>Header Files\DX11</Filter>
+    </ClInclude>
+    <ClInclude Include="Inc\DX11\DX11Surface.h">
+      <Filter>Header Files\DX11</Filter>
+    </ClInclude>
+    <ClInclude Include="Inc\DX11\DX11Texture.h">
+      <Filter>Header Files\DX11</Filter>
+    </ClInclude>
+    <ClInclude Include="Inc\DX11\DX11VertexDescriptor.h">
+      <Filter>Header Files\DX11</Filter>
+    </ClInclude>
+    <ClInclude Include="Inc\DX11\DX11VertexShader.h">
+      <Filter>Header Files\DX11</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Src\DX11\DX11Instance.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="Src\Instance.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Src\DX11\DX11Pipeline.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Inc\Surface.h">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Src\DX11\DX11Surface.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Src\DX11\DX11RenderTarget.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="Src\DX11\DX11Buffer.cpp">
+      <Filter>Source Files\DX11</Filter>
     </ClCompile>
     <ClCompile Include="Src\DX11\DX11DepthBuffer.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\DX11</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\DX11\DX11Instance.cpp">
+      <Filter>Source Files\DX11</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\DX11\DX11Pipeline.cpp">
+      <Filter>Source Files\DX11</Filter>
     </ClCompile>
     <ClCompile Include="Src\DX11\DX11PixelShader.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Src\DX11\DX11VertexShader.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Src\DX11\DX11Sampler.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Src\DX11\DX11Buffer.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Src\DX11\DX11VertexDescriptor.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Src\DX11\DX11Texture.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\DX11</Filter>
     </ClCompile>
     <ClCompile Include="Src\DX11\DX11RasterizerState.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\DX11</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\DX11\DX11RenderTarget.cpp">
+      <Filter>Source Files\DX11</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\DX11\DX11Sampler.cpp">
+      <Filter>Source Files\DX11</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\DX11\DX11Surface.cpp">
+      <Filter>Source Files\DX11</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\DX11\DX11Texture.cpp">
+      <Filter>Source Files\DX11</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\DX11\DX11VertexDescriptor.cpp">
+      <Filter>Source Files\DX11</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\DX11\DX11VertexShader.cpp">
+      <Filter>Source Files\DX11</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>
