@@ -18,7 +18,7 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
   //--------------------------------------------------
 
   cge::TActorModel man;
-  if (cge::TResult result = assimp.LoadActorFromFile("models/running/running.glb", man); result.IsError())
+  if (cge::TResult result = assimp.LoadActorFromFile("models/lumberjack/lumberjack.glb", man); result.IsError())
   {
     return result;
   }
@@ -26,7 +26,7 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
   {
     return result;
   }
-  m_pMan->GetTransform().GetScale() *= 0.5f;
+  m_pMan->GetTransform().GetScale() *= 2.0f;
 
   //--------------------------------------------------
 
@@ -80,7 +80,7 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
   {
     return result;
   }
-  pBall->GetTransform().SetPosition(glm::vec3(3.0f, 2.0f, 1.0f));
+  pBall->GetTransform().SetPosition(glm::vec3(3.0f, 0.5f, 1.0f));
 
   //--------------------------------------------------
 
@@ -135,7 +135,7 @@ void CTestGame::OnTick(const float deltaTime)
 {
   if (cge::CKeyboard::IsKeyPressed('W'))
   {
-    m_pMan->SetAnimation(0U, "ArmatureAction");
+    m_pMan->SetAnimation(0U, "Walk");
   }
   else if (cge::CKeyboard::IsKeyReleased('W'))
   {

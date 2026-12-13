@@ -11,7 +11,8 @@ namespace cge::render
 {
 class CRenderer;
 
-using ESamplerType = rhi::ESamplerFilter;
+//TODO: overthink this
+using TSamplerInfo = rhi::TSamplerCreateInfo;
 
 //----------------------------------------------------
 // TDrawItemCreateInfo
@@ -26,7 +27,7 @@ struct TDrawItemCreateInfo final
   size_t                        m_indexCount      = 0U;
   size_t                        m_stride          = 0U;
   ERasterizerState              m_rasterizerState = ERasterizerState::Solid;
-  ESamplerType                  m_samplerType     = ESamplerType::Anisotropic;
+  TSamplerInfo                  m_samplerInfo;
   std::vector<TTexture>         m_textures;
 };
 
