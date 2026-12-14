@@ -31,6 +31,26 @@ enum class EVertexTopology
 };
 
 //----------------------------------------------------
+// TPipelineBindCache
+//----------------------------------------------------
+struct TPipelineBindCache final
+{
+  IVertexShader*         m_pVertexShader           = nullptr;
+  IPixelShader*          m_pPixelShader            = nullptr;
+  IBuffer*               m_pVertexShaderBuffer     = nullptr;
+  size_t                 m_vertexShaderBufferSlot  = 0U;
+  IBuffer*               m_pPixelShaderBuffer      = nullptr;
+  size_t                 m_pixelShaderBufferSlot   = 0U;
+  ISampler*              m_pSampler                = nullptr;
+  IVertexDescriptor*     m_pVertexDescriptor       = nullptr;
+  IBuffer*               m_pVertexBuffer           = nullptr;
+  IBuffer*               m_pIndexBuffer            = nullptr;
+  IRasterizerState*      m_pRasterizerState        = nullptr;
+  std::vector<ITexture*> m_textures;
+  size_t                 m_texturesSlot            = 0U;
+};
+
+//----------------------------------------------------
 // IPipeline
 //----------------------------------------------------
 class IPipeline

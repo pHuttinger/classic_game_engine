@@ -54,14 +54,26 @@ void CPipeline::BindRenderTargets(const std::vector<IRenderTarget*>& renderTarge
 
 void CPipeline::BindVertexShader(IVertexShader* vertexShader)
 {
+  if (m_bindCache.m_pVertexShader == vertexShader)
+  {
+    return;
+  }
+
   CVertexShader* pVertexShader = static_cast<CVertexShader*>(vertexShader);
   m_instance.GetDeviceContext()->VSSetShader(pVertexShader->GetVertexShader(), nullptr, 0);
+  m_bindCache.m_pVertexShader = vertexShader;
 }
 
 void CPipeline::BindPixelShader(IPixelShader* pixelShader)
 {
+  if (m_bindCache.m_pPixelShader == pixelShader)
+  {
+    return;
+  }
+
   CPixelShader* pPixelShader = static_cast<CPixelShader*>(pixelShader);
   m_instance.GetDeviceContext()->PSSetShader(pPixelShader->GetPixelShader(), nullptr, 0);
+  m_bindCache.m_pPixelShader = pixelShader;
 }
 
 void CPipeline::BindPixelShaderResources(size_t startSlot, const std::vector<IShaderView*>& shaderViews)
@@ -76,42 +88,80 @@ void CPipeline::BindPixelShaderResources(size_t startSlot, const std::vector<ISh
 
 void CPipeline::BindPixelShaderResources(size_t slot, IBuffer* pBuffer)
 {
+  if (m_bindCache.m_pixelShaderBufferSlot == slot && m_bindCache.m_pPixelShaderBuffer == pBuffer)
+  {
+    return;
+  }
+
   ID3D11Buffer* buffer = static_cast<CBuffer*>(pBuffer)->GetBuffer();
   m_instance.GetDeviceContext()->PSSetConstantBuffers(slot, 1U, &buffer);
+  m_bindCache.m_pixelShaderBufferSlot = slot;
+  m_bindCache.m_pPixelShaderBuffer = pBuffer;
 }
 
 void CPipeline::BindVertexShaderResources(size_t slot, IBuffer* pBuffer)
 {
+  if (m_bindCache.m_vertexShaderBufferSlot == slot && m_bindCache.m_pVertexShaderBuffer == pBuffer)
+  {
+    return;
+  }
+
   ID3D11Buffer* buffer = static_cast<CBuffer*>(pBuffer)->GetBuffer();
   m_instance.GetDeviceContext()->VSSetConstantBuffers(slot, 1U, &buffer);
+  m_bindCache.m_vertexShaderBufferSlot = slot;
+  m_bindCache.m_pVertexShaderBuffer = pBuffer;
 }
 
 void CPipeline::BindSampler(ISampler* sampler)
 {
+  if (m_bindCache.m_pSampler == sampler)
+  {
+    return;
+  }
+
   CSampler* pSampler = static_cast<CSampler*>(sampler);
   ID3D11SamplerState* samplers[] = { pSampler->GetSamplerState() };
   m_instance.GetDeviceContext()->PSSetSamplers(0U, 1U, samplers);
+  m_bindCache.m_pSampler = sampler;
 }
 
 void CPipeline::BindVertexDescriptor(IVertexDescriptor* vertexDescriptor)
 {
+  if (m_bindCache.m_pVertexDescriptor == vertexDescriptor)
+  {
+    return;
+  }
+
   CVertexDescriptor* pVertexDescriptor = static_cast<CVertexDescriptor*>(vertexDescriptor);
   m_instance.GetDeviceContext()->IASetInputLayout(pVertexDescriptor->GetInputLayout());
+  m_bindCache.m_pVertexDescriptor = vertexDescriptor;
 }
 
 void CPipeline::BindVertexBuffer(IBuffer* vertexBuffer)
 {
+  if (m_bindCache.m_pVertexBuffer == vertexBuffer)
+  {
+    return;
+  }
+
   CBuffer* pBuffer = static_cast<CBuffer*>(vertexBuffer);
   UINT stride = pBuffer->GetCreateInfo().m_stride;
   UINT offset = 0;
   ID3D11Buffer* buffers[] = { pBuffer->GetBuffer() };
   m_instance.GetDeviceContext()->IASetVertexBuffers(0U, 1U, buffers, &stride, &offset);
+  m_bindCache.m_pVertexBuffer = vertexBuffer;
 }
 
 void CPipeline::BindIndexBuffer(IBuffer* indexBuffer)
 {
+  if (m_bindCache.m_pIndexBuffer == indexBuffer)
+  {
+    return;
+  }
+
   CBuffer* pBuffer = static_cast<CBuffer*>(indexBuffer);
   m_instance.GetDeviceContext()->IASetIndexBuffer(pBuffer->GetBuffer(), DXGI_FORMAT_R32_UINT, 0);
+  m_bindCache.m_pIndexBuffer = indexBuffer;
 }
 
 void CPipeline::UpdateBuffer(IBuffer* buffer, const TBufferUpdateInfo& updateInfo)
@@ -122,18 +172,31 @@ void CPipeline::UpdateBuffer(IBuffer* buffer, const TBufferUpdateInfo& updateInf
 
 void CPipeline::BindRasterizerState(IRasterizerState* rasterizerState)
 {
+  if (m_bindCache.m_pRasterizerState == rasterizerState)
+  {
+    return;
+  }
+
   CRasterizerState* pRasterizerState = static_cast<CRasterizerState*>(rasterizerState);
   m_instance.GetDeviceContext()->RSSetState(pRasterizerState->GetRasterizerState());
+  m_bindCache.m_pRasterizerState = rasterizerState;
 }
 
 void CPipeline::BindTextures(size_t startSlot, const std::vector<ITexture*> textures)
 {
+  if (m_bindCache.m_texturesSlot == startSlot && m_bindCache.m_textures == textures)
+  {
+    return;
+  }
+
   std::vector<ID3D11ShaderResourceView*> shaderResourceViews;
   for (auto& pTexture : textures)
   {
     shaderResourceViews.push_back(static_cast<CTexture*>(pTexture)->GetShaderResourceView());
   }
   m_instance.GetDeviceContext()->PSSetShaderResources(startSlot, shaderResourceViews.size(), shaderResourceViews.data());
+  m_bindCache.m_texturesSlot = startSlot;
+  m_bindCache.m_textures = textures;
 }
 
 void CPipeline::DrawIndexed(uint32_t indexCount)
