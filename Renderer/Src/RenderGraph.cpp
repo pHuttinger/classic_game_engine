@@ -25,7 +25,7 @@ std::vector<rhi::IShaderView*> CRenderGraph::Execute(const CFrameInput& input) c
 
   for (auto& renderPass : m_renderPasses)
   {
-    std::vector<rhi::IShaderView*> renderPassOutput = renderPass->Execute(input);
+    std::span<rhi::IShaderView*> renderPassOutput = renderPass->Execute(input);
     output.insert(output.end(), renderPassOutput.begin(), renderPassOutput.end());
   }
 

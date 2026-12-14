@@ -17,17 +17,14 @@ CGeometryPass::CGeometryPass(CRenderer& renderer)
 TResult CGeometryPass::Initialize()
 {
   CGE_TRY(CreateDepthBuffer());
-
   CGE_TRY(CreateRenderTarget(m_pRenderTarget_Albedo));
   CGE_TRY(CreateRenderTarget(m_pRenderTarget_Normal));
   CGE_TRY(CreateRenderTarget(m_pRenderTarget_Material));
 
-  CreateShaderViewFromDepthBuffer();
-
   return TResult::Okay();
 }
 
-std::vector<rhi::IShaderView*> CGeometryPass::Execute(const CFrameInput& input)
+std::span<rhi::IShaderView*> CGeometryPass::Execute(const CFrameInput& input)
 {
   m_pDepthBuffer->Clear();
 
@@ -74,14 +71,18 @@ TResult CGeometryPass::CreateDepthBuffer()
     .m_height = surfaceCreateInfo.m_height
   };
 
-  return backend.GetInstance().CreateDepthBuffer(createInfo, m_pDepthBuffer);
+  CGE_TRY(backend.GetInstance().CreateDepthBuffer(createInfo, m_pDepthBuffer));
+
+  CreateShaderViewFromDepthBuffer();
+
+  return TResult::Okay();
 }
 
 void CGeometryPass::CreateShaderViewFromDepthBuffer()
 {
   m_shaderViewsStorage.push_back(m_pDepthBuffer->CreateShaderView());
   m_shaderViewsOutput.push_back(m_shaderViewsStorage.back().get());
-} 
+}
 
 void CGeometryPass::Draw(const TDrawCall& drawCall)
 {

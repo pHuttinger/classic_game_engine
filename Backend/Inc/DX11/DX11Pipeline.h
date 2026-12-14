@@ -9,6 +9,7 @@
 
 namespace cge::rhi::dx11
 {
+//TODO: cache bindings and dont bind if still cached
 class CPipeline final : public IPipeline
 {
 public:

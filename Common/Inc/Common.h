@@ -12,6 +12,7 @@
 #include <memory>
 #include <string>
 #include <vector>
+#include <span>
 #include <map>
 #include <fstream>
 #include <filesystem>

@@ -32,7 +32,7 @@ struct TComposerPixelShaderData FINAL
   float3   m_cameraPosition;
   uint     m_pointLightCount;
   float3   m_fogColor;
-  PADDING(0)
+  float    m_lightIntensity;
 
   TPointLight m_pointLights[CGE_MAX_POINT_LIGHTS];
 };

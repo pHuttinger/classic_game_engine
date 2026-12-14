@@ -84,12 +84,28 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
 
   //--------------------------------------------------
 
+  cge::TActorModel tree;
+  if (cge::TResult result = assimp.LoadActorFromFile("models/tree/old_tree.glb", tree); result.IsError())
+  {
+    return result;
+  }
+  cge::CActor* pTree = nullptr;
+  if (cge::TResult result = assetManager.CreateActor(tree, pTree); result.IsError())
+  {
+    return result;
+  }
+  pTree->GetTransform().SetPosition(glm::vec3(-4.0f, 0.5f, 7.5f));
+  pTree->GetTransform().GetScale() *= 5.0f;
+
+  //--------------------------------------------------
+
   cge::CScene* pScene = sceneManager.CreateScene("TestScene");
   pScene->AddActor(m_pMan);
   pScene->AddActor(m_pMonkey);
   pScene->AddActor(m_pMonkeyMetallic);
   pScene->AddActor(pPlane);
   pScene->AddActor(pBall);
+  pScene->AddActor(pTree);
 
   std::vector<TPointLight> pointLights;
 
@@ -138,6 +154,14 @@ void CTestGame::OnTick(const float deltaTime)
     m_pMan->SetAnimation(0U, "Walk");
   }
   else if (cge::CKeyboard::IsKeyReleased('W'))
+  {
+    m_pMan->StopAnimation(0U);
+  }
+  if (cge::CKeyboard::IsKeyPressed('E'))
+  {
+    m_pMan->SetAnimation(0U, "Chop");
+  }
+  else if (cge::CKeyboard::IsKeyReleased('E'))
   {
     m_pMan->StopAnimation(0U);
   }

@@ -7,10 +7,10 @@
 
 SamplerState samplerEnv      : register(s0);
 
-Texture2D textureAlbedo      : register(t0);
-Texture2D textureNormal      : register(t1);
-Texture2D textureMaterial    : register(t2);
-Texture2D textureDepth       : register(t3);
+Texture2D textureDepth       : register(t0);
+Texture2D textureAlbedo      : register(t1);
+Texture2D textureNormal      : register(t2);
+Texture2D textureMaterial    : register(t3);
 Texture2D textureEnvironment : register(t4);
 
 static const float PI = 3.14159265f;
@@ -129,7 +129,7 @@ float4 PSMain(PS_INPUT input) : SV_TARGET
 	float3 color = ambient + reflection;
 
   // Directional Light
-  color += Shade(surface, normalize(data.m_lightDirection), data.m_lightColor);
+  color += Shade(surface, normalize(data.m_lightDirection), data.m_lightColor * data.m_lightIntensity);
 
   // Point Lights
   uint count = min(data.m_pointLightCount, CGE_MAX_POINT_LIGHTS);
