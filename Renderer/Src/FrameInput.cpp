@@ -4,7 +4,7 @@
 
 #include "../Inc/FrameInput.h"
 
-constexpr glm::vec4 DEFAULT_CLEAR_COLOR     = glm::vec4(0.45f, 0.65f, 0.90f, 1.0f);
+constexpr glm::vec4 DEFAULT_CLEAR_COLOR     = glm::vec4(0.2f, 0.25f, 0.3f, 1.0f);
 constexpr glm::vec3 DEFAULT_LIGHT_DIRECTION = glm::vec3(0.5f, 0.25f, 1.0f);
 constexpr glm::vec3 DEFAULT_LIGHT_COLOR     = glm::vec3(1.0f, 0.78f, 1.0f);
 constexpr float     DEFAULT_LIGHT_INTENSITY = 5.0f;

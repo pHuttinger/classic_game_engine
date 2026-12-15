@@ -98,13 +98,13 @@ std::vector<TVertexAttribute> CSkinnedMesh::GetVertexAttributes()
   };
 }
 
-void CSkinnedMesh::UpdateVertexShaderData(render::CShaderData* pShaderData, const CCamera& camera, const glm::mat4& modelMatrix)
+void CSkinnedMesh::UpdateVertexShaderData(render::CShaderData* pShaderData, const CCamera& camera, const glm::mat4& model)
 {
   glm::mat4 projectionMatrix = camera.GetProjectionMatrix();
   glm::mat4 viewMatrix       = camera.GetViewMatrix();
 
-  m_vertexShaderData.m_mvp   = glm::transpose(projectionMatrix * viewMatrix * modelMatrix);
-  m_vertexShaderData.m_model = glm::transpose(modelMatrix);
+  m_vertexShaderData.m_mvp   = glm::transpose(projectionMatrix * viewMatrix * model);
+  m_vertexShaderData.m_model = glm::transpose(model);
 
   TDataHandle dataHandle
   {

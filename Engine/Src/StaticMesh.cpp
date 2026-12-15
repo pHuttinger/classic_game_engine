@@ -53,14 +53,14 @@ std::vector<TVertexAttribute> CStaticMesh::GetVertexAttributes()
   };
 }
 
-void CStaticMesh::UpdateVertexShaderData(render::CShaderData* pShaderData, const CCamera& camera, const glm::mat4& modelMatrix)
+void CStaticMesh::UpdateVertexShaderData(render::CShaderData* pShaderData, const CCamera& camera, const glm::mat4& model)
 {
   glm::mat4 projectionMatrix = camera.GetProjectionMatrix();
   glm::mat4 viewMatrix       = camera.GetViewMatrix();
 
   TStaticMeshVertexShaderData vertexShaderData{};
-  vertexShaderData.m_mvp   = glm::transpose(projectionMatrix * viewMatrix * modelMatrix);
-  vertexShaderData.m_model = glm::transpose(modelMatrix);
+  vertexShaderData.m_mvp   = glm::transpose(projectionMatrix * viewMatrix * model);
+  vertexShaderData.m_model = glm::transpose(model);
 
   TDataHandle dataHandle
   {
