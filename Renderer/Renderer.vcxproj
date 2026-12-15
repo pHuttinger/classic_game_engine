@@ -167,6 +167,12 @@
     <ClInclude Include="Inc\ShaderData.h" />
     <ClInclude Include="Shader\Common\BeginSharedResources.h" />
     <ClInclude Include="Shader\Common\MaterialSharedResources.h" />
+    <ClInclude Include="Shader\Common\SceneSharedResources.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </ClInclude>
     <ClInclude Include="Shader\Composer\ComposerSharedResources.h" />
     <ClInclude Include="Shader\Common\EndSharedResources.h" />
     <ClInclude Include="Shader\SkinnedMesh\SkinnedMeshSharedResources.h" />
@@ -190,7 +196,7 @@
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </FxCompile>
-    <FxCompile Include="Shader\Common\Material.hlsl">
+    <FxCompile Include="Shader\Common\PS_Common.hlsl">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>

@@ -4,9 +4,15 @@
 
 #pragma once
 
+#include "SceneSharedResources.h"
 #include "MaterialSharedResources.h"
 
-cbuffer PS_CBUFFER
+cbuffer CBUFFER_SCENE : register(b0)
+{
+	TScenePixelShaderData sceneData;
+};
+
+cbuffer CBUFFER_OBJECT : register(b1)
 {
   TMaterialPixelShaderData material;
 };

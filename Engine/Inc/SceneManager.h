@@ -16,7 +16,7 @@ public:
 
   CSceneManager(CInstance& instance);
 
-  CScene* CreateScene(const std::string& name);
+  TResult CreateScene(const TSceneCreateInfo& createInfo, CScene*& pScene);
   void SetCurrentScene(const std::string& name);
   void RefreshCurrentScene();
 

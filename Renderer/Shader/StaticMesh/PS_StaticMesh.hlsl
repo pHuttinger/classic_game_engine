@@ -3,7 +3,7 @@
 //////////////////////////////////////////////////////
 
 #include "StaticMesh.hlsl"
-#include "../Common/Material.hlsl"
+#include "../Common/PS_Common.hlsl"
 
 SamplerState samplerState : register(s0);
 

@@ -5,7 +5,7 @@
 // G-Buffer Layout (nur HLSL)
 //   RT0   : Albedo.rgb
 //   RT1   : Weltraum-Normale, von [-1,1] nach [0,1] gepackt
-//   RT2   : R = Metallic, G = Roughness
+//   RT2   : R = Metallic, G = Roughness, B = Emissive
 //   Depth : Tiefenpuffer, daraus wird die Weltposition rekonstruiert
 
 #pragma once
