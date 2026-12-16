@@ -12,27 +12,26 @@ CSceneManager::CSceneManager(CInstance& instance)
 {
 }
 
-CScene* CSceneManager::CreateScene(const std::string& name)
+TResult CSceneManager::CreateScene(const TSceneCreateInfo& createInfo, CScene*& pScene)
 {
+  const std::string& name = createInfo.m_name;
   if (m_scenes.find(name) != m_scenes.end())
   {
-    return m_scenes[name].get();
+    pScene = m_scenes[name].get();
+    return TResult::Okay();
   }
 
-  const glm::vec2& viewportSize
-  {
-    m_instance.m_window.GetWindowCreateInfo().m_width,
-    m_instance.m_window.GetWindowCreateInfo().m_height,
-  };
-
-  m_scenes.emplace(name, std::make_unique<CScene>(viewportSize));
+  auto scene = std::make_unique<CScene>();
+  CGE_TRY(scene->Create(createInfo));
+  m_scenes.emplace(name, std::move(scene));
 
   if (m_pCurrentScene == nullptr)
   {
     SetCurrentScene(name);
   }
 
-  return m_scenes[name].get();
+  pScene = m_scenes[name].get();
+  return TResult::Okay();
 }
 
 void CSceneManager::SetCurrentScene(const std::string& name)
@@ -43,7 +42,6 @@ void CSceneManager::SetCurrentScene(const std::string& name)
   }
 
   m_pCurrentScene = m_scenes[name].get();
-
   OnSceneChange();
 }
 
@@ -54,12 +52,12 @@ void CSceneManager::RefreshCurrentScene()
 
 void CSceneManager::EvaluateCurrentScene()
 {
-  if (m_pCurrentScene == nullptr)
+  if (m_pCurrentScene == nullptr || m_pCurrentScene->GetCurrentCamera() == nullptr)
   {
     return;
   }
 
-  CCamera& camera = m_pCurrentScene->GetCurrentCamera();
+  CCamera& camera = *m_pCurrentScene->GetCurrentCamera();
   render::CFrameInput& frameInput = m_instance.GetRenderProxy().GetFrameInput();
 
   frameInput.SetCameraPosition(camera.GetTransform().GetPosition());

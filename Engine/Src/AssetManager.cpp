@@ -13,6 +13,39 @@ CAssetManager::CAssetManager(CInstance& instance)
 {
 }
 
+CCamera* CAssetManager::CreateCamera()
+{
+  const glm::vec2& viewportSize
+  {
+    m_instance.m_window.GetWindowCreateInfo().m_width,
+    m_instance.m_window.GetWindowCreateInfo().m_height,
+  };
+
+  m_assetStore.m_cameras.push_back(std::make_unique<CCamera>(viewportSize));
+  return m_assetStore.m_cameras.back().get();
+}
+
+void CAssetManager::DestroyCamera(CCamera* pCamera)
+{
+  auto removeCondition = [pCamera](const std::unique_ptr<CCamera>& c)
+  {
+    return c.get() == pCamera;
+  };
+
+  auto removeIter = std::remove_if
+  (
+    m_assetStore.m_cameras.begin(),
+    m_assetStore.m_cameras.end(),
+    removeCondition
+  );
+
+  m_assetStore.m_cameras.erase
+  (
+    removeIter,
+    m_assetStore.m_cameras.end()
+  );
+}
+
 CActor* CAssetManager::CreateEmptyActor()
 {
   m_assetStore.m_actors.push_back(std::make_unique<CActor>(m_instance));

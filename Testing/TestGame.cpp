@@ -84,7 +84,21 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
 
   //--------------------------------------------------
 
-  cge::CScene* pScene = sceneManager.CreateScene("TestScene");
+  cge::CCamera* pCamera = assetManager.CreateCamera();
+
+  cge::TSceneCreateInfo sceneCreateInfo
+  {
+    .m_name        = "TestScene",
+    .m_sunPosition = glm::vec3(100.0f, 50.0f, 30.0f),
+    .m_pCamera     = pCamera
+  };
+
+  cge::CScene* pScene = nullptr;
+  if (cge::TResult result = sceneManager.CreateScene(sceneCreateInfo, pScene); result.IsError())
+  {
+    return result;
+  }
+
   pScene->AddActor(m_pMan);
   pScene->AddActor(m_pMonkey);
   pScene->AddActor(m_pMonkeyMetallic);
@@ -122,9 +136,8 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
 
   //--------------------------------------------------
 
-  cge::CCamera& camera = pScene->GetCurrentCamera();
-  camera.GetTransform().GetPosition() = glm::vec3(0.0f, 4.0f, -5.0f);
-  camera.GetTransform().GetRotation() = glm::rotate(camera.GetTransform().GetRotation(), glm::radians(15.0f), glm::vec3(1.0f, 0.0f, 0.0f));
+  pCamera->GetTransform().GetPosition() = glm::vec3(0.0f, 4.0f, -5.0f);
+  pCamera->GetTransform().GetRotation() = glm::rotate(pCamera->GetTransform().GetRotation(), glm::radians(15.0f), glm::vec3(1.0f, 0.0f, 0.0f));
 
   //--------------------------------------------------
 

@@ -6,9 +6,15 @@
 
 namespace cge
 {
-CScene::CScene(const glm::vec2& viewportSize)
-  : m_camera(viewportSize)
+TResult CScene::Create(const TSceneCreateInfo& createInfo)
 {
+  if (createInfo.m_pCamera == nullptr)
+  {
+    return TResult::Error("can't create scene without camera");
+  }
+
+  m_pCamera = createInfo.m_pCamera;
+  return TResult::Okay();
 }
 
 void CScene::AddActor(CActor* pActor)

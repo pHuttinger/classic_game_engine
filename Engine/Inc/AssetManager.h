@@ -5,6 +5,7 @@
 #pragma once
 
 #include "Actor.h"
+#include "Camera.h"
 #include <Common/Inc/ImportModel.h>
 
 namespace cge
@@ -16,9 +17,10 @@ class CInstance;
 //----------------------------------------------------
 struct TAssetStore final
 {
+  std::vector<std::unique_ptr<CCamera>>      m_cameras;
+  std::vector<std::unique_ptr<CActor>>       m_actors;
   std::vector<std::unique_ptr<CStaticMesh>>  m_staticMeshes;
   std::vector<std::unique_ptr<CSkinnedMesh>> m_skinnedMeshes;
-  std::vector<std::unique_ptr<CActor>>       m_actors;
 };
 
 //----------------------------------------------------
@@ -29,6 +31,10 @@ class CAssetManager final
 public:
 
   CAssetManager(CInstance& instance);
+
+  //Camera
+  CCamera* CreateCamera();
+  void DestroyCamera(CCamera* pCamera);
 
   //Actor
   CActor* CreateEmptyActor();
