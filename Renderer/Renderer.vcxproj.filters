@@ -78,9 +78,6 @@
     <ClInclude Include="Shader\Common\MaterialSharedResources.h">
       <Filter>Shader\Common</Filter>
     </ClInclude>
-    <ClInclude Include="Shader\Common\SceneSharedResources.h">
-      <Filter>Shader\Common</Filter>
-    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Src\Renderer.cpp">
@@ -139,7 +136,7 @@
     <FxCompile Include="Shader\Common\GBuffer.hlsl">
       <Filter>Shader\Common</Filter>
     </FxCompile>
-    <FxCompile Include="Shader\Common\PS_Common.hlsl">
+    <FxCompile Include="Shader\Common\Material.hlsl">
       <Filter>Shader\Common</Filter>
     </FxCompile>
     <FxCompile Include="Shader\SkinnedMesh\SkinnedMesh.hlsl">

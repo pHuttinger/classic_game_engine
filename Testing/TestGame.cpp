@@ -84,18 +84,7 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
 
   //--------------------------------------------------
 
-  cge::TSceneCreateInfo sceneCreateInfo
-  {
-    .m_name        = "TestScene",
-    .m_sunPosition = glm::vec3(30.0f, 50.0f, -40.0f)
-  };
-
-  cge::CScene* pScene = nullptr;
-  if (cge::TResult result = sceneManager.CreateScene(sceneCreateInfo, pScene); result.IsError())
-  {
-    return result;
-  }
-
+  cge::CScene* pScene = sceneManager.CreateScene("TestScene");
   pScene->AddActor(m_pMan);
   pScene->AddActor(m_pMonkey);
   pScene->AddActor(m_pMonkeyMetallic);
