@@ -4,10 +4,16 @@
 
 #include "SkinnedMeshSharedResources.h"
 #include "../Common/GBuffer.hlsl"
+#include "../Common/MaterialSharedResources.h"
 
-cbuffer VS_CBUFFER
+cbuffer VS_CBUFFER : register(b0)
 {
 	TSkinnedMeshVertexShaderData data;
+};
+
+cbuffer PS_CBUFFER : register(b0)
+{
+	TMaterialPixelShaderData material;
 };
 
 struct VS_INPUT

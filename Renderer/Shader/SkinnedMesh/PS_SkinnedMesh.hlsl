@@ -3,7 +3,6 @@
 //////////////////////////////////////////////////////
 
 #include "SkinnedMesh.hlsl"
-#include "../Common/Material.hlsl"
 
 SamplerState samplerState : register(s0);
 

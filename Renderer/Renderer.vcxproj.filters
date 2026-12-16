@@ -136,9 +136,6 @@
     <FxCompile Include="Shader\Common\GBuffer.hlsl">
       <Filter>Shader\Common</Filter>
     </FxCompile>
-    <FxCompile Include="Shader\Common\Material.hlsl">
-      <Filter>Shader\Common</Filter>
-    </FxCompile>
     <FxCompile Include="Shader\SkinnedMesh\SkinnedMesh.hlsl">
       <Filter>Shader\SkinnedMesh</Filter>
     </FxCompile>
