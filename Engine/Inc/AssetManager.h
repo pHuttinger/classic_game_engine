@@ -33,7 +33,7 @@ public:
   CAssetManager(CInstance& instance);
 
   //Camera
-  CCamera* CreateCamera();
+  CCamera* CreateCamera(const TCameraCreateInfo& createInfo);
   void DestroyCamera(CCamera* pCamera);
 
   //Actor

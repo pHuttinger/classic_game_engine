@@ -55,8 +55,8 @@ public:
   void Show() const;
   void StartLoop();
 
-  const TWindowData& GetWindowData() { return m_windowData; }
-  const TWindowCreateInfo& GetWindowCreateInfo() { return m_createInfo; }
+  const TWindowData& GetWindowData() const { return m_windowData; }
+  const TWindowCreateInfo& GetWindowCreateInfo() const { return m_createInfo; }
 
 private:
 

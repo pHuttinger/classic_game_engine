@@ -42,6 +42,15 @@ void CInstance::Run()
   m_window.StartLoop();
 }
 
+glm::vec2 CInstance::GetViewportSize() const
+{
+  return
+  {
+    m_window.GetWindowCreateInfo().m_width,
+    m_window.GetWindowCreateInfo().m_height,
+  };
+}
+
 TResult CInstance::CreateRenderProxy(const TInstanceCreateInfo& createInfo)
 {
   const TWindowData& windowData = m_window.GetWindowData();

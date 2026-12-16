@@ -66,10 +66,10 @@ friend class CActor;
 public:
 
   CInstance();
-  ~CInstance() = default;
 
   TResult Create(TInstanceCreateInfo& createInfo);
   void Run();
+  glm::vec2 GetViewportSize() const;
 
   CSceneManager& GetSceneManager() { return m_sceneManager; }
   CAssetManager& GetAssetManager() { return m_assetManager; }

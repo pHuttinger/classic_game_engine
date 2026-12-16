@@ -16,7 +16,7 @@ constexpr float DEFAULT_FRUSTUM_CULLING_RADIUS = 10.0f;
 struct TFrustumPlane final
 {
   glm::vec3 m_normal;
-  float m_distance;
+  float     m_distance = 0.0f;
 };
 
 //------------------------------------------------
@@ -28,14 +28,23 @@ struct TFrustum final
 };
 
 //------------------------------------------------
+// TCameraCreateInfo
+//------------------------------------------------
+struct TCameraCreateInfo final
+{
+  glm::vec2 m_viewportSize = glm::vec2(0.0f);
+  glm::vec3 m_position     = glm::vec3(0.0f);
+  glm::quat m_rotation     = glm::quat(1.0f, 0.0f, 0.0f, 0.0f);
+};
+
+//------------------------------------------------
 // CCamera
 //------------------------------------------------
-class CCamera
+class CCamera final
 {
 public:
 
-  CCamera(const glm::vec2& viewportSize);
-  virtual ~CCamera() = default;
+  CCamera(const TCameraCreateInfo& createInfo);
 
   CTransform& GetTransform();
 

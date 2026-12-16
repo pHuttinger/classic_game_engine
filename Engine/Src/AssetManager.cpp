@@ -13,15 +13,9 @@ CAssetManager::CAssetManager(CInstance& instance)
 {
 }
 
-CCamera* CAssetManager::CreateCamera()
+CCamera* CAssetManager::CreateCamera(const TCameraCreateInfo& createInfo)
 {
-  const glm::vec2& viewportSize
-  {
-    m_instance.m_window.GetWindowCreateInfo().m_width,
-    m_instance.m_window.GetWindowCreateInfo().m_height,
-  };
-
-  m_assetStore.m_cameras.push_back(std::make_unique<CCamera>(viewportSize));
+  m_assetStore.m_cameras.push_back(std::make_unique<CCamera>(createInfo));
   return m_assetStore.m_cameras.back().get();
 }
 

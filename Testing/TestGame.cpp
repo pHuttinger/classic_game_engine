@@ -83,8 +83,17 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
   pBall->GetTransform().SetPosition(glm::vec3(3.0f, 0.5f, 1.0f));
 
   //--------------------------------------------------
+  
+  cge::TCameraCreateInfo cameraCreateInfo
+  {
+    .m_viewportSize = instance.GetViewportSize(),
+    .m_position     = glm::vec3(0.0f, 4.0f, -5.0f),
+    .m_rotation     = glm::rotate(glm::quat(1.0f, 0.0f, 0.0f, 0.0f), glm::radians(15.0f), glm::vec3(1.0f, 0.0f, 0.0f)),
+  };
 
-  cge::CCamera* pCamera = assetManager.CreateCamera();
+  cge::CCamera* pCamera = assetManager.CreateCamera(cameraCreateInfo);
+
+  //--------------------------------------------------
 
   cge::TSceneCreateInfo sceneCreateInfo
   {
@@ -99,11 +108,15 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
     return result;
   }
 
+  //--------------------------------------------------
+
   pScene->AddActor(m_pMan);
   pScene->AddActor(m_pMonkey);
   pScene->AddActor(m_pMonkeyMetallic);
   pScene->AddActor(pPlane);
   pScene->AddActor(pBall);
+
+  //--------------------------------------------------
 
   std::vector<TPointLight> pointLights;
 
@@ -133,11 +146,6 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
 
   pScene->SetPointLights(pointLights);
   sceneManager.RefreshCurrentScene();
-
-  //--------------------------------------------------
-
-  pCamera->GetTransform().GetPosition() = glm::vec3(0.0f, 4.0f, -5.0f);
-  pCamera->GetTransform().GetRotation() = glm::rotate(pCamera->GetTransform().GetRotation(), glm::radians(15.0f), glm::vec3(1.0f, 0.0f, 0.0f));
 
   //--------------------------------------------------
 

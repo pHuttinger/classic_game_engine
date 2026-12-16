@@ -10,9 +10,11 @@ constexpr const float FAR_PLANE  = 1000.0f;
 
 namespace cge
 {
-CCamera::CCamera(const glm::vec2& viewportSize)
-  : m_viewportSize(viewportSize)
+CCamera::CCamera(const TCameraCreateInfo& createInfo)
+  : m_viewportSize(createInfo.m_viewportSize)
 {
+  m_transform.SetPosition(createInfo.m_position);
+  m_transform.SetRotation(createInfo.m_rotation);
 }
 
 CTransform& CCamera::GetTransform()
