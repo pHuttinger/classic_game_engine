@@ -118,31 +118,27 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
 
   //--------------------------------------------------
 
-  std::vector<TPointLight> pointLights;
-
-  pointLights.push_back(
+  std::vector<TPointLight> pointLights =
   {
-    .m_position  = pBall->GetTransform().GetPosition(),
-    .m_radius    = 20.0f,
-    .m_color     = glm::vec3(0.0f, 0.0f, 1.0f),
-    .m_intensity = 15.0f,
-  });
-
-  pointLights.push_back(
-  {
-    .m_position  = m_pMonkey->GetTransform().GetPosition(),
-    .m_radius    = 20.0f,
-    .m_color     = glm::vec3(1.0f, 0.0f, 0.0f),
-    .m_intensity = 15.0f,
-  });
-
-  pointLights.push_back(
-  {
-    .m_position  = glm::vec3(0.0f, 3.0f, -3.0f),
-    .m_radius    = 10.0f,
-    .m_color     = glm::vec3(1.0f, 1.0f, 1.0),
-    .m_intensity = 1.0f,
-  });
+    {
+      .m_position  = pBall->GetTransform().GetPosition(),
+      .m_radius    = 20.0f,
+      .m_color     = glm::vec3(0.0f, 0.0f, 1.0f),
+      .m_intensity = 15.0f,
+    },
+    {
+      .m_position  = m_pMonkey->GetTransform().GetPosition(),
+      .m_radius    = 20.0f,
+      .m_color     = glm::vec3(1.0f, 0.0f, 0.0f),
+      .m_intensity = 15.0f,
+    },
+    {
+      .m_position  = glm::vec3(0.0f, 3.0f, -3.0f),
+      .m_radius    = 10.0f,
+      .m_color     = glm::vec3(1.0f, 1.0f, 1.0),
+      .m_intensity = 1.0f,
+    }
+  };
 
   pScene->SetPointLights(pointLights);
   sceneManager.RefreshCurrentScene();
@@ -190,16 +186,16 @@ void CTestGame::OnTick(const float deltaTime)
   static float manRot = 200.0f;
   if (cge::CKeyboard::IsKeyDown('A'))
   {
-    m_pMan->GetTransform().GetRotation() = glm::rotate(m_pMan->GetTransform().GetRotation(), glm::radians(manRot * deltaTime), glm::vec3(0.0f, 1.0f, 0.0f));
+    m_pMan->GetTransform().Rotate(manRot * deltaTime, glm::vec3(0.0f, 1.0f, 0.0f));
   }
   else if (cge::CKeyboard::IsKeyDown('D'))
   {
-    m_pMan->GetTransform().GetRotation() = glm::rotate(m_pMan->GetTransform().GetRotation(), glm::radians(manRot * deltaTime * -1.0f), glm::vec3(0.0f, 1.0f, 0.0f));
+    m_pMan->GetTransform().Rotate(manRot * deltaTime * -1.0f, glm::vec3(0.0f, 1.0f, 0.0f));
   }
 
   //--------------------------------------------------
 
   static float monkeyRot = 100.0f;
-  m_pMonkey->GetTransform().GetRotation() = glm::rotate(m_pMonkey->GetTransform().GetRotation(), glm::radians(monkeyRot * deltaTime), glm::vec3(0.0f, 1.0f, 0.0f));
-  m_pMonkeyMetallic->GetTransform().GetRotation() = glm::rotate(m_pMonkeyMetallic->GetTransform().GetRotation(), glm::radians(monkeyRot * deltaTime), glm::vec3(0.0f, 1.0f, 0.0f));
+  m_pMonkey        ->GetTransform().Rotate(monkeyRot * deltaTime, glm::vec3(0.0f, 1.0f, 0.0f));
+  m_pMonkeyMetallic->GetTransform().Rotate(monkeyRot * deltaTime, glm::vec3(0.0f, 1.0f, 0.0f));
 }

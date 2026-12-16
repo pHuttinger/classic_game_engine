@@ -20,6 +20,11 @@ void CTransform::Set(const glm::vec3& position, const glm::quat& rotation, const
   m_scale    = scale;
 }
 
+void CTransform::Rotate(const float degrees, const glm::vec3& angle)
+{
+  m_rotation = glm::rotate(m_rotation, glm::radians(degrees), angle);
+}
+
 glm::mat4 CTransform::GetModelMatrix()
 {
   glm::mat4 rotationMatrix    = glm::mat4_cast(GetRotation());

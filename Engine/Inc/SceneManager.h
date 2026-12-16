@@ -31,7 +31,6 @@ private:
   void EvaluateActor(CCamera& camera, CActor* pActor, const glm::mat4& parentMatrix);
   void EvaluateStaticMesh(CCamera& camera, const glm::mat4& model, const TStaticMeshInstance& staticMeshInstance);
   void EvaluateSkinnedMesh(CCamera& camera, const glm::mat4& model, const TSkinnedMeshInstance& skinnedMeshInstance);
-  void OnSceneChange();
 
   CInstance&   m_instance;
   TSceneMap    m_scenes;

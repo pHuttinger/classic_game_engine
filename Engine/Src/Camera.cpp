@@ -4,14 +4,10 @@
 
 #include "../Inc/Camera.h"
 
-constexpr const float FOV        = 60.0f;
-constexpr const float NEAR_PLANE = 0.1f;
-constexpr const float FAR_PLANE  = 1000.0f;
-
 namespace cge
 {
 CCamera::CCamera(const TCameraCreateInfo& createInfo)
-  : m_viewportSize(createInfo.m_viewportSize)
+  : m_createInfo(createInfo)
 {
   m_transform.SetPosition(createInfo.m_position);
   m_transform.SetRotation(createInfo.m_rotation);
@@ -36,7 +32,21 @@ const glm::mat4 CCamera::GetViewMatrix() const
 
 const glm::mat4 CCamera::GetProjectionMatrix() const
 {
-  return glm::perspectiveRH_ZO(glm::radians(FOV), m_viewportSize.x / m_viewportSize.y, NEAR_PLANE, FAR_PLANE);
+  float aspect    = m_createInfo.m_viewportSize.x / m_createInfo.m_viewportSize.y;
+  float fov       = glm::radians(m_createInfo.m_fov);
+  float nearPlane = m_createInfo.m_nearPlane;
+  float farPlane  = m_createInfo.m_farPlane;
+
+  return glm::perspectiveRH_ZO(fov, aspect, nearPlane, farPlane);
+}
+
+const glm::mat4 CCamera::GetOrthoProjectionMatrix() const
+{
+  float aspect = m_createInfo.m_viewportSize.x / m_createInfo.m_viewportSize.y;
+  float h      = m_createInfo.m_orthoSize;
+  float w      = h * aspect;
+
+  return glm::orthoRH_ZO(-w, w, -h, h, m_createInfo.m_nearPlane, m_createInfo.m_farPlane);
 }
 
 const glm::mat4 CCamera::GetInvertedViewProjection() const

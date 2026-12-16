@@ -42,12 +42,13 @@ void CSceneManager::SetCurrentScene(const std::string& name)
   }
 
   m_pCurrentScene = m_scenes[name].get();
-  OnSceneChange();
+  RefreshCurrentScene();
 }
 
 void CSceneManager::RefreshCurrentScene()
 {
-  OnSceneChange();
+  render::CFrameInput& frameInput = m_instance.GetRenderProxy().GetFrameInput();
+  frameInput.SetPointLights(m_pCurrentScene->GetPointLights());
 }
 
 void CSceneManager::EvaluateCurrentScene()
@@ -121,11 +122,5 @@ void CSceneManager::EvaluateSkinnedMesh(CCamera& camera, const glm::mat4& model,
   };
 
   m_instance.GetRenderProxy().GetFrameInput().AddDrawCall(drawCall);
-}
-
-void CSceneManager::OnSceneChange()
-{
-  render::CFrameInput& frameInput = m_instance.GetRenderProxy().GetFrameInput();
-  frameInput.SetPointLights(m_pCurrentScene->GetPointLights());
 }
 }

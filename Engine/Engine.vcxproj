@@ -167,6 +167,7 @@
     <ClInclude Include="Inc\SceneManager.h" />
     <ClInclude Include="Inc\Transform.h" />
     <ClInclude Include="Inc\SkinnedMesh.h" />
+    <ClInclude Include="Inc\Sun.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Src\Animator.cpp" />
@@ -181,6 +182,7 @@
     <ClCompile Include="Src\Instance.cpp" />
     <ClCompile Include="Src\StaticMesh.cpp" />
     <ClCompile Include="Src\Transform.cpp" />
+    <ClCompile Include="Src\Sun.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

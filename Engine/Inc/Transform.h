@@ -27,6 +27,7 @@ public:
   void SetScale   (const glm::vec3& scale)    { m_scale    = scale;    };
 
   void Set(const glm::vec3& position, const glm::quat& rotation, const glm::vec3& scale);
+  void Rotate(const float degrees, const glm::vec3& angle);
   glm::mat4 GetModelMatrix();
 
 private:
