@@ -4,7 +4,7 @@
 
 #include "StaticMeshSharedResources.h"
 #include "../Common/GBuffer.hlsl"
-#include "../Common/MaterialSharedResources.h"
+#include "../Common/CommonSharedResources.h"
 
 cbuffer VS_CBUFFER : register(b0)
 {

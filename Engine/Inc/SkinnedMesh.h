@@ -9,8 +9,8 @@
 #include "Camera.h"
 #include "Transform.h"
 #include "Animator.h"
+#include <Renderer/Shader/Common/CommonSharedResources.h>
 #include <Renderer/Shader/SkinnedMesh/SkinnedMeshSharedResources.h>
-#include <Renderer/Shader/Common/MaterialSharedResources.h>
 
 namespace cge
 {

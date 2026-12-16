@@ -8,8 +8,8 @@
 #include <Common/Inc/ImportModel.h>
 #include "Camera.h"
 #include "Transform.h"
+#include <Renderer/Shader/Common/CommonSharedResources.h>
 #include <Renderer/Shader/StaticMesh/StaticMeshSharedResources.h>
-#include <Renderer/Shader/Common/MaterialSharedResources.h>
 
 namespace cge
 {

@@ -7,6 +7,14 @@
 #include "../Common/BeginSharedResources.h"
 
 //----------------------------------------------------
+// TSceneVertexShaderData
+//----------------------------------------------------
+struct TSceneVertexShaderData FINAL
+{
+  float4x4 m_viewProjection;
+};
+
+//----------------------------------------------------
 // TStaticMeshVertexShaderData
 //----------------------------------------------------
 struct TStaticMeshVertexShaderData FINAL

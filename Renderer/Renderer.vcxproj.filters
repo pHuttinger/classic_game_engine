@@ -75,7 +75,7 @@
     <ClInclude Include="Shader\Common\EndSharedResources.h">
       <Filter>Shader\Common</Filter>
     </ClInclude>
-    <ClInclude Include="Shader\Common\MaterialSharedResources.h">
+    <ClInclude Include="Shader\Common\CommonSharedResources.h">
       <Filter>Shader\Common</Filter>
     </ClInclude>
   </ItemGroup>
