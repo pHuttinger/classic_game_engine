@@ -8,15 +8,21 @@
 
 #define CGE_MAX_POINT_LIGHTS 16U
 
+CPP_ONLY(constexpr float3 DEFAULT_LIGHT_DIRECTION = glm::vec3(0.5f, 0.25f, 1.0f);)
+CPP_ONLY(constexpr float3 DEFAULT_LIGHT_COLOR     = glm::vec3(1.0f, 0.78f, 1.0f);)
+CPP_ONLY(constexpr float  DEFAULT_LIGHT_INTENSITY = 5.0f;                        )
+CPP_ONLY(constexpr float  DEFAULT_AMBIENT         = 0.25f;                       )
+CPP_ONLY(constexpr float  DEFAULT_FOG_DENSITY     = 0.025f;                      )
+
 //----------------------------------------------------
 // TPointLight
 //----------------------------------------------------
 struct TPointLight FINAL
 {
-  float3 m_position;
-  float  m_radius;
-  float3 m_color;
-  float  m_intensity;
+  float3 m_position  CPP_ONLY(= float3(0.0f));
+  float  m_radius    CPP_ONLY(= 0.0f);
+  float3 m_color     CPP_ONLY(= float3(0.0f));
+  float  m_intensity CPP_ONLY(= 0.0f);
 };
 
 //----------------------------------------------------
@@ -24,15 +30,15 @@ struct TPointLight FINAL
 //----------------------------------------------------
 struct TComposerPixelShaderData FINAL
 {
-  float4x4 m_invViewProj;
-  float3   m_lightDirection;
-  float    m_ambient;
-  float3   m_lightColor;
-  float    m_fogDensity;
-  float3   m_cameraPosition;
-  uint     m_pointLightCount;
-  float3   m_fogColor;
-  float    m_lightIntensity;
+  float4x4 m_invViewProj     CPP_ONLY(= float4x4(1.0f));
+  float3   m_lightDirection  CPP_ONLY(= DEFAULT_LIGHT_DIRECTION);
+  float    m_ambient         CPP_ONLY(= DEFAULT_AMBIENT);
+  float3   m_lightColor      CPP_ONLY(= DEFAULT_LIGHT_COLOR);
+  float    m_fogDensity      CPP_ONLY(= DEFAULT_FOG_DENSITY);
+  float3   m_cameraPosition  CPP_ONLY(= float3(0.0f));
+  uint     m_pointLightCount CPP_ONLY(= 0U);
+  float3   m_fogColor        CPP_ONLY(= float3(1.0f));
+  float    m_lightIntensity  CPP_ONLY(= DEFAULT_LIGHT_INTENSITY);
 
   TPointLight m_pointLights[CGE_MAX_POINT_LIGHTS];
 };
