@@ -39,7 +39,7 @@ void CComposer::ComposeFrame(const TComposerInput& input)
   m_backend.GetSurface().SetDefaultViewport();
 
   m_backend.GetPipeline().BindPixelShaderResources (PS_CHANNELS_SLOT, input.m_channels);
-  m_backend.GetPipeline().BindSampler              (m_renderResources.m_pSampler.get());
+  m_backend.GetPipeline().BindSampler              (m_renderResources.m_pEnvironmentSampler.get());
   m_backend.GetPipeline().BindVertexDescriptor     (m_renderResources.m_pVertexDescriptor.get());
   m_backend.GetPipeline().BindVertexBuffer         (m_renderResources.m_pVertexBuffer.get());
   m_backend.GetPipeline().BindIndexBuffer          (m_renderResources.m_pIndexBuffer.get());
@@ -147,7 +147,7 @@ TResult CComposer::CreateSampler()
     .m_filter = rhi::ESamplerFilter::Anisotropic
   };
 
-  CGE_TRY(m_backend.GetInstance().CreateSampler(createInfo, m_renderResources.m_pSampler));
+  CGE_TRY(m_backend.GetInstance().CreateSampler(createInfo, m_renderResources.m_pEnvironmentSampler));
 
   return TResult::Okay();
 }

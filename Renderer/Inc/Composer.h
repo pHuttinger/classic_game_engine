@@ -20,7 +20,7 @@ struct TComposerRenderResources final
   std::unique_ptr<rhi::IVertexDescriptor> m_pVertexDescriptor;
   std::unique_ptr<rhi::IBuffer>           m_pVertexBuffer;
   std::unique_ptr<rhi::IBuffer>           m_pIndexBuffer;
-  std::unique_ptr<rhi::ISampler>          m_pSampler;
+  std::unique_ptr<rhi::ISampler>          m_pEnvironmentSampler;
   std::unique_ptr<rhi::IRasterizerState>  m_pRasterizerState;
   std::unique_ptr<rhi::IBuffer>           m_pPixelShaderBuffer;
   std::unique_ptr<rhi::ITexture>          m_pTextureEnvironment;
@@ -54,7 +54,6 @@ public:
   CComposer(CBackend& backend);
 
   TResult Initialize();
-
   void ComposeFrame(const TComposerInput& input);
 
 private:

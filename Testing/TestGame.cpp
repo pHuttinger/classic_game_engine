@@ -39,7 +39,7 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
   {
     return result;
   }
-  m_pMonkey->GetTransform().SetPosition(glm::vec3(2.0f, 3.0f, 5.0f));
+  m_pMonkey->GetTransform().SetPosition(glm::vec3(2.0f, 3.0f, 10.0f));
 
   //--------------------------------------------------
 
@@ -52,7 +52,7 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
   {
     return result;
   }
-  m_pMonkeyMetallic->GetTransform().SetPosition(glm::vec3(-3.5f, 4.0f, 2.0f));
+  m_pMonkeyMetallic->GetTransform().SetPosition(glm::vec3(-3.5f, 4.0f, 4.0f));
 
   //--------------------------------------------------
 
@@ -97,9 +97,9 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
 
   cge::TCameraCreateInfo sunCreateInfo
   {
-    .m_viewportSize = glm::vec2(800, 800),
-    .m_position     = glm::vec3(0.0f, 20.0f, 15.0f),
-    .m_rotation     = glm::rotate(glm::quat(1.0f, 0.0f, 0.0f, 0.0f), glm::radians(-30.0f), glm::vec3(1.0f, 0.0f, 0.0f)),
+    .m_viewportSize = glm::vec2(instance.GetViewportSize().x / 2),
+    .m_position     = glm::vec3(0.0f, 40.0f, 40.0f),
+    .m_rotation     = glm::rotate(glm::quat(1.0f, 0.0f, 0.0f, 0.0f), glm::radians(-50.0f), glm::vec3(1.0f, 0.0f, 0.0f)),
   };
 
   sunCreateInfo.m_rotation = glm::rotate(sunCreateInfo.m_rotation, glm::radians(180.0f), glm::vec3(0.0f, 1.0f, 0.0f));
