@@ -15,7 +15,17 @@ enum class ESamplerFilter : uint32_t
 {
   Point,
   Linear,
-  Anisotropic
+  Anisotropic,
+  Comparison,
+};
+
+//----------------------------------------------------
+// EComparison
+//----------------------------------------------------
+enum class EComparison : uint32_t
+{
+  Always,
+  LessEqual
 };
 
 //----------------------------------------------------
@@ -23,7 +33,8 @@ enum class ESamplerFilter : uint32_t
 //----------------------------------------------------
 struct TSamplerCreateInfo final
 {
-  ESamplerFilter m_filter = ESamplerFilter::Point;
+  ESamplerFilter  m_filter     = ESamplerFilter::Point;
+  EComparison     m_comparison = EComparison::Always;
 };
 
 //----------------------------------------------------

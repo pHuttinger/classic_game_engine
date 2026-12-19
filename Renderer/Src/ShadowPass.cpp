@@ -117,7 +117,6 @@ void CShadowPass::Draw(const TDrawCall& drawCall)
   pipeline.BindVertexBuffer    (drawCall.m_pDrawItem->GetGeometryBuffer().m_pVertexBuffer.get());
   pipeline.BindIndexBuffer     (drawCall.m_pDrawItem->GetGeometryBuffer().m_pIndexBuffer.get());
   pipeline.BindVertexShader    (drawCall.m_pDrawItem->GetSharedMeshResources().m_pShadowPassVertexShader.get());
-  pipeline.BindSampler         (drawCall.m_pDrawItem->GetSharedMeshResources().m_pSampler.get());
   pipeline.BindRasterizerState (drawCall.m_pDrawItem->GetSharedMeshResources().m_pRasterizerState.get());
 
   pipeline.DrawIndexed(drawCall.m_pDrawItem->GetCreateInfo().m_indexCount);

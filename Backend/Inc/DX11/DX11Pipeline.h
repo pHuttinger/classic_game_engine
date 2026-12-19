@@ -28,6 +28,7 @@ public:
   void BindPixelShaderResources(size_t slot, IBuffer* pBuffer) override;
   void BindVertexShaderResources(size_t slot, IBuffer* pBuffer) override;
   void BindSampler(ISampler* sampler) override;
+  void BindSamplers(const std::vector<ISampler*>& samplers) override;
   void BindVertexDescriptor(IVertexDescriptor* vertexDescriptor) override;
   void BindVertexBuffer(IBuffer* vertexBuffer) override;
   void BindIndexBuffer(IBuffer* indexBuffer) override;

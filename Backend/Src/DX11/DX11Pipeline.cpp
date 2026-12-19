@@ -144,6 +144,19 @@ void CPipeline::BindSampler(ISampler* sampler)
   m_bindCache.m_pSampler = sampler;
 }
 
+void CPipeline::BindSamplers(const std::vector<ISampler*>& samplers)
+{
+  std::vector<ID3D11SamplerState*> dx11Samplers;
+  dx11Samplers.reserve(samplers.size());
+  for (auto* pSampler : samplers)
+  {
+    dx11Samplers.push_back(static_cast<CSampler*>(pSampler)->GetSamplerState());
+  }
+  m_instance.GetDeviceContext()->PSSetSamplers(0U, dx11Samplers.size(), dx11Samplers.data());
+
+  m_bindCache.m_pSampler = nullptr;
+}
+
 void CPipeline::BindVertexDescriptor(IVertexDescriptor* vertexDescriptor)
 {
   if (m_bindCache.m_pVertexDescriptor == vertexDescriptor)

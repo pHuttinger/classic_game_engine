@@ -203,7 +203,9 @@ std::string CResourceManager::GetShaderDataCreateInfoKey(const TShaderDataCreate
 
 std::string CResourceManager::GetSamplerKey(const rhi::TSamplerCreateInfo& createInfo) const
 {
-  return std::to_string(static_cast<uint32_t>(createInfo.m_filter));
+  std::string filterStr = std::to_string(static_cast<uint32_t>(createInfo.m_filter));
+  std::string comparStr = std::to_string(static_cast<uint32_t>(createInfo.m_comparison));
+  return filterStr + ":" + comparStr;
 }
 
 std::string CResourceManager::GetTextureKey(const rhi::TTextureCreateInfo createInfo) const

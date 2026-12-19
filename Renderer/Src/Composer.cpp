@@ -20,7 +20,8 @@ CComposer::CComposer(CBackend& backend)
 
 TResult CComposer::Initialize()
 {
-  CGE_TRY(CreateSampler());
+  CGE_TRY(CreateSamplerEnvironment());
+  CGE_TRY(CreateSamplerShadowPass());
   CGE_TRY(CreateVertexBuffer());
   CGE_TRY(CreateIndexBuffer());
   CGE_TRY(CreateVertexShader());
@@ -39,7 +40,7 @@ void CComposer::ComposeFrame(const TComposerInput& input)
   m_backend.GetSurface().SetDefaultViewport();
 
   m_backend.GetPipeline().BindPixelShaderResources (PS_CHANNELS_SLOT, input.m_channels);
-  m_backend.GetPipeline().BindSampler              (m_renderResources.m_pEnvironmentSampler.get());
+  m_backend.GetPipeline().BindSamplers             (m_renderResources.m_samplers);
   m_backend.GetPipeline().BindVertexDescriptor     (m_renderResources.m_pVertexDescriptor.get());
   m_backend.GetPipeline().BindVertexBuffer         (m_renderResources.m_pVertexBuffer.get());
   m_backend.GetPipeline().BindIndexBuffer          (m_renderResources.m_pIndexBuffer.get());
@@ -62,7 +63,6 @@ TResult CComposer::CreateVertexShader()
   };
 
   CGE_TRY(m_backend.GetInstance().CreateVertexShader(createInfo, m_renderResources.m_pVertexShader));
-
   return TResult::Okay();
 }
 
@@ -74,7 +74,6 @@ TResult CComposer::CreatePixelShader()
   };
 
   CGE_TRY(m_backend.GetInstance().CreatePixelShader(createInfo, m_renderResources.m_pPixelShader));
-
   return TResult::Okay();
 }
 
@@ -91,7 +90,6 @@ TResult CComposer::CreateVertexDescriptor()
   };
 
   CGE_TRY(m_backend.GetInstance().CreateVertexDescriptor(createInfo, m_renderResources.m_pVertexDescriptor));
-
   return TResult::Okay();
 }
 
@@ -115,7 +113,6 @@ TResult CComposer::CreateVertexBuffer()
   };
 
   CGE_TRY(m_backend.GetInstance().CreateBuffer(createInfo, m_renderResources.m_pVertexBuffer));
-
   return TResult::Okay();
 }
 
@@ -136,19 +133,31 @@ TResult CComposer::CreateIndexBuffer()
   };
 
   CGE_TRY(m_backend.GetInstance().CreateBuffer(indexBufferCreateInfo, m_renderResources.m_pIndexBuffer));
-
   return TResult::Okay();
 }
 
-TResult CComposer::CreateSampler()
+TResult CComposer::CreateSamplerEnvironment()
 {
   rhi::TSamplerCreateInfo createInfo
   {
     .m_filter = rhi::ESamplerFilter::Anisotropic
   };
 
-  CGE_TRY(m_backend.GetInstance().CreateSampler(createInfo, m_renderResources.m_pEnvironmentSampler));
+  CGE_TRY(m_backend.GetInstance().CreateSampler(createInfo, m_renderResources.m_pSamplerEnvironment));
+  m_renderResources.m_samplers.push_back(m_renderResources.m_pSamplerEnvironment.get());
+  return TResult::Okay();
+}
 
+TResult CComposer::CreateSamplerShadowPass()
+{
+  rhi::TSamplerCreateInfo createInfo
+  {
+    .m_filter     = rhi::ESamplerFilter::Comparison,
+    .m_comparison = rhi::EComparison::LessEqual,
+  };
+
+  CGE_TRY(m_backend.GetInstance().CreateSampler(createInfo, m_renderResources.m_pSamplerShadowPass));
+  m_renderResources.m_samplers.push_back(m_renderResources.m_pSamplerShadowPass.get());
   return TResult::Okay();
 }
 
@@ -162,7 +171,6 @@ TResult CComposer::CreateRasterizerState()
   };
 
   CGE_TRY(m_backend.GetInstance().CreateRasterizerState(createInfo, m_renderResources.m_pRasterizerState));
-
   return TResult::Okay();
 }
 
@@ -176,7 +184,6 @@ TResult CComposer::CreatePixelShaderBuffer()
   };
 
   CGE_TRY(m_backend.GetInstance().CreateBuffer(createInfo, m_renderResources.m_pPixelShaderBuffer));
-
   return TResult::Okay();
 }
 
@@ -195,7 +202,6 @@ TResult CComposer::CreateTextureEnvironment()
   };
 
   CGE_TRY(m_backend.GetInstance().CreateTexture(createInfo, m_renderResources.m_pTextureEnvironment));
-
   imageData.Release();
   return TResult::Okay();
 }

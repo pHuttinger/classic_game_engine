@@ -10,9 +10,11 @@
 
 CPP_ONLY(constexpr float3 DEFAULT_LIGHT_DIRECTION = glm::vec3(0.5f, 0.25f, 1.0f);)
 CPP_ONLY(constexpr float3 DEFAULT_LIGHT_COLOR     = glm::vec3(1.0f, 0.78f, 1.0f);)
-CPP_ONLY(constexpr float  DEFAULT_LIGHT_INTENSITY = 5.0f;                        )
-CPP_ONLY(constexpr float  DEFAULT_AMBIENT         = 0.25f;                       )
-CPP_ONLY(constexpr float  DEFAULT_FOG_DENSITY     = 0.025f;                      )
+CPP_ONLY(constexpr float  DEFAULT_LIGHT_INTENSITY = 5.0f;)
+CPP_ONLY(constexpr float  DEFAULT_AMBIENT         = 0.25f;)
+CPP_ONLY(constexpr float  DEFAULT_FOG_DENSITY     = 0.025f;)
+CPP_ONLY(constexpr float  DEFAULT_SHADOW_BIAS     = 0.0005f;)
+CPP_ONLY(constexpr float  DEFAULT_SHADOW_STRENGTH = 1.0f;)
 
 //----------------------------------------------------
 // TPointLight
@@ -40,6 +42,10 @@ struct TComposerPixelShaderData FINAL
   uint     m_pointLightCount CPP_ONLY(= 0U);
   float3   m_fogColor        CPP_ONLY(= float3(1.0f));
   float    m_lightIntensity  CPP_ONLY(= DEFAULT_LIGHT_INTENSITY);
+  float    m_shadowBias      CPP_ONLY(= DEFAULT_SHADOW_BIAS);
+  uint     m_shadowTexelSize CPP_ONLY(= 540U);
+  float    m_shadowStrength  CPP_ONLY(= DEFAULT_SHADOW_STRENGTH);
+  PADDING(0)
 
   TPointLight m_pointLights[CGE_MAX_POINT_LIGHTS];
 };

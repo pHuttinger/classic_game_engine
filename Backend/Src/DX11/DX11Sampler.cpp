@@ -19,7 +19,7 @@ TResult CSampler::Initialize(const TSamplerCreateInfo& createInfo)
   desc.AddressV       = D3D11_TEXTURE_ADDRESS_WRAP;
   desc.AddressW       = D3D11_TEXTURE_ADDRESS_WRAP;
   desc.MaxAnisotropy  = 16;
-  desc.ComparisonFunc = D3D11_COMPARISON_ALWAYS;
+  desc.ComparisonFunc = GetDX11ComparisonFunc(createInfo.m_comparison);
   desc.MinLOD         = 0;
   desc.MaxLOD         = D3D11_FLOAT32_MAX;
 
@@ -29,15 +29,26 @@ TResult CSampler::Initialize(const TSamplerCreateInfo& createInfo)
   return TResult::Okay();
 }
 
-D3D11_FILTER CSampler::GetDX11Filter(const ESamplerFilter filter)
+D3D11_FILTER CSampler::GetDX11Filter(const ESamplerFilter filter) const
 {
   switch (filter)
   {
     case ESamplerFilter::Point      : return D3D11_FILTER_MIN_MAG_MIP_POINT;
     case ESamplerFilter::Anisotropic: return D3D11_FILTER_ANISOTROPIC;
     case ESamplerFilter::Linear     : return D3D11_FILTER_MIN_MAG_MIP_LINEAR;
+    case ESamplerFilter::Comparison : return D3D11_FILTER_COMPARISON_MIN_MAG_LINEAR_MIP_POINT;
   }
 
   return D3D11_FILTER_MIN_MAG_MIP_POINT;
+}
+
+D3D11_COMPARISON_FUNC CSampler::GetDX11ComparisonFunc(const EComparison func) const
+{
+  if (func == EComparison::LessEqual)
+  {
+    return D3D11_COMPARISON_LESS_EQUAL;
+  }
+
+  return D3D11_COMPARISON_ALWAYS;
 }
 }

@@ -21,7 +21,8 @@ public:
 
 private:
 
-  D3D11_FILTER GetDX11Filter(const ESamplerFilter filter);
+  D3D11_FILTER GetDX11Filter(const ESamplerFilter filter) const;
+  D3D11_COMPARISON_FUNC GetDX11ComparisonFunc(const EComparison func) const;
 
   CInstance& m_instance;
 

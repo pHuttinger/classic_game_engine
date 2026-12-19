@@ -5,17 +5,32 @@
 #include "Composer.hlsl"
 #include "../Common/GeometryPass.hlsl"
 
-SamplerState samplerEnv      : register(s0);
+SamplerState           samplerEnvironment : register(s0);
+SamplerComparisonState samplerShadow      : register(s1);
 
+//----------------------------------------------------
+// GeometryPass
+//----------------------------------------------------
 Texture2D textureDepth       : register(t0);
 Texture2D textureAlbedo      : register(t1);
 Texture2D textureNormal      : register(t2);
 Texture2D textureMaterial    : register(t3);
+//----------------------------------------------------
+// GeometryPass
+//----------------------------------------------------
 Texture2D textureShadowPass  : register(t4);
+//----------------------------------------------------
+// Composer (LightningPass)
+//----------------------------------------------------
 Texture2D textureEnvironment : register(t5);
+
+//----------------------------------------------------
 
 static const float PI = 3.14159265f;
 
+//----------------------------------------------------
+// TSurface
+//----------------------------------------------------
 struct TSurface
 {
   float3 albedo;
@@ -26,6 +41,9 @@ struct TSurface
   float3 V;
 };
 
+//----------------------------------------------------
+// ReconstructWorldPosition
+//----------------------------------------------------
 float3 ReconstructWorldPosition(float2 texcoord, float depth)
 {
   float2 ndc = texcoord * float2(2.0f, -2.0f) + float2(-1.0f, 1.0f);
@@ -33,7 +51,11 @@ float3 ReconstructWorldPosition(float2 texcoord, float depth)
   return world.xyz / world.w;
 }
 
+//----------------------------------------------------
+// DistributionGGX
+//----------------------------------------------------
 // GGX: Verteilung der Mikrofacetten
+//----------------------------------------------------
 float DistributionGGX(float NdotH, float roughness)
 {
   float a = roughness * roughness;
@@ -42,7 +64,11 @@ float DistributionGGX(float NdotH, float roughness)
   return a2 / (PI * d * d);
 }
 
+//----------------------------------------------------
+// GeometrySmith
+//----------------------------------------------------
 // Smith / Schlick-GGX: Selbstverschattung der Mikrofacetten
+//----------------------------------------------------
 float GeometrySmith(float NdotV, float NdotL, float roughness)
 {
   float k = (roughness + 1.0f) * (roughness + 1.0f) / 8.0f;
@@ -51,13 +77,21 @@ float GeometrySmith(float NdotV, float NdotL, float roughness)
   return gv * gl;
 }
 
+//----------------------------------------------------
+// FresnelSchlick
+//----------------------------------------------------
 // Schlick: Reflexion nimmt bei flachem Blickwinkel zu
+//----------------------------------------------------
 float3 FresnelSchlick(float VdotH, float3 F0)
 {
   return F0 + (1.0f - F0) * pow(1.0f - VdotH, 5.0f);
 }
 
+//----------------------------------------------------
+// Shade
+//----------------------------------------------------
 // Cook-Torrance BRDF fuer eine Lichtquelle
+//----------------------------------------------------
 float3 Shade(TSurface surface, float3 L, float3 radiance)
 {
   float3 H = normalize(L + surface.V);
@@ -80,13 +114,20 @@ float3 Shade(TSurface surface, float3 L, float3 radiance)
   return (diffuse + specular) * radiance * NdotL;
 }
 
+//----------------------------------------------------
+// FogFactor
+//----------------------------------------------------
 float FogFactor(float dist, float density)
 {
 	float f = dist * density;
 	return 1.0f - exp(-f * f);
 }
 
+//----------------------------------------------------
+// SampleEnvironment
+//----------------------------------------------------
 // Environment Mapping
+//----------------------------------------------------
 float3 SampleEnvironment(float3 dir, float roughness)
 {
 	float2 uv = float2(atan2(dir.z, dir.x) / (2.0f * PI) + 0.5f,
@@ -96,11 +137,15 @@ float3 SampleEnvironment(float3 dir, float roughness)
 	textureEnvironment.GetDimensions(0, width, height, mips);
 
   // Rauer = kleinere Mip = unschärfer
-	float3 color = textureEnvironment.SampleLevel(samplerEnv, uv, roughness * (mips - 1)).rgb;
+	float3 color = textureEnvironment.SampleLevel(samplerEnvironment, uv, roughness * (mips - 1)).rgb;
 	return pow(color, 2.2f);
 }
 
+//----------------------------------------------------
+// SampleShadow
+//----------------------------------------------------
 // Liefert 1.0 = voll beleuchtet, 0.0 = im Schatten
+//----------------------------------------------------
 float SampleShadow(float3 worldPos)
 {
 	float4 lightPos = mul(float4(worldPos, 1.0f), data.m_lightViewProj);
@@ -108,7 +153,7 @@ float SampleShadow(float3 worldPos)
 
   // NDC -> Texturkoordinaten (y ist in D3D umgedreht)
 	float2 uv = proj.xy * float2(0.5f, -0.5f) + 0.5f;
-	float depth = proj.z - 0.0005f; //TODO: data.m_shadowBias;
+	float depth = proj.z - data.m_shadowBias;
 
   // ausserhalb der Shadow Map: kein Schatten
 	if (any(uv < 0.0f) || any(uv > 1.0f) || proj.z > 1.0f)
@@ -120,16 +165,17 @@ float SampleShadow(float3 worldPos)
 	{
 		for (int x = -1; x <= 1; ++x)
 		{
-			float2 offset = float2(x, y) * 1.0f / 800.0f; //TODO: data.m_shadowTexelSize;
-			//TODO: lit += textureShadowPass.SampleCmpLevelZero(samplerEnv, uv + offset, depth);
-			float stored = textureShadowPass.Sample(samplerEnv, uv).r;
-			lit += depth <= stored ? 1.0f : 0.0f;
+			float2 offset = float2(x, y) * 1.0f / data.m_shadowTexelSize;
+			lit += textureShadowPass.SampleCmpLevelZero(samplerShadow, uv + offset, depth);
 		}
 	}
 
-	return lerp(1.0f, lit / 9.0f, 1.0f);//TODO: data.m_shadowStrength);
+	return lerp(1.0f, lit / 9.0f, data.m_shadowStrength);
 }
 
+//----------------------------------------------------
+// PSMain
+//----------------------------------------------------
 float4 PSMain(PS_INPUT input) : SV_TARGET
 {
   int3 pixel = int3(input.position.xy, 0);

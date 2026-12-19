@@ -78,6 +78,7 @@ public:
   virtual void BindPixelShaderResources(size_t slot, IBuffer* pBuffer) = 0;
   virtual void BindVertexShaderResources(size_t slot, IBuffer* pBuffer) = 0;
   virtual void BindSampler(ISampler* sampler) = 0;
+  virtual void BindSamplers(const std::vector<ISampler*>& samplers) = 0;
   virtual void BindVertexDescriptor(IVertexDescriptor* vertexDescriptor) = 0;
   virtual void BindVertexBuffer(IBuffer* vertexBuffer) = 0;
   virtual void BindIndexBuffer(IBuffer* indexBuffer) = 0;
