@@ -9,11 +9,11 @@ namespace cge::render
 {
 constexpr size_t FRAME_VS_BUFFER_START_SLOT = 0U;
 constexpr size_t ITEM_VS_BUFFER_START_SLOT  = 1U;
-constexpr size_t VIEW_SIZE                  = 800U;
 
 CShadowPass::CShadowPass(CRenderer& renderer)
   : m_renderer(renderer)
 {
+  m_viewSize = m_renderer.GetBackend().GetSurface().GetCreateInfo().m_height / 2;
 }
 
 TResult CShadowPass::Initialize()
@@ -45,8 +45,8 @@ TResult CShadowPass::CreateDepthBuffer()
   CBackend& backend = m_renderer.GetBackend();
   rhi::TDepthBufferCreateInfo createInfo
   {
-    .m_width  = VIEW_SIZE,
-    .m_height = VIEW_SIZE,
+    .m_width  = m_viewSize,
+    .m_height = m_viewSize,
   };
 
   CGE_TRY(backend.GetInstance().CreateDepthBuffer(createInfo, m_pDepthBuffer));
@@ -89,7 +89,7 @@ void CShadowPass::SetViewport()
   rhi::IPipeline& pipeline = m_renderer.GetBackend().GetPipeline();
   rhi::TViewport viewport
   {
-    .m_size = glm::vec2(VIEW_SIZE),
+    .m_size = glm::vec2(m_viewSize),
   };
   pipeline.SetViewport(viewport);
 }
@@ -114,11 +114,11 @@ void CShadowPass::Draw(const TDrawCall& drawCall)
   BindShaderData(drawCall.m_shaderData);
 
   pipeline.BindVertexDescriptor(drawCall.m_pDrawItem->GetSharedMeshResources().m_pVertexDescriptor.get());
-  pipeline.BindVertexBuffer(drawCall.m_pDrawItem->GetGeometryBuffer().m_pVertexBuffer.get());
-  pipeline.BindIndexBuffer(drawCall.m_pDrawItem->GetGeometryBuffer().m_pIndexBuffer.get());
-  pipeline.BindVertexShader(drawCall.m_pDrawItem->GetSharedMeshResources().m_pShadowPassVertexShader.get());
-  pipeline.BindSampler(drawCall.m_pDrawItem->GetSharedMeshResources().m_pSampler.get());
-  pipeline.BindRasterizerState(drawCall.m_pDrawItem->GetSharedMeshResources().m_pRasterizerState.get());
+  pipeline.BindVertexBuffer    (drawCall.m_pDrawItem->GetGeometryBuffer().m_pVertexBuffer.get());
+  pipeline.BindIndexBuffer     (drawCall.m_pDrawItem->GetGeometryBuffer().m_pIndexBuffer.get());
+  pipeline.BindVertexShader    (drawCall.m_pDrawItem->GetSharedMeshResources().m_pShadowPassVertexShader.get());
+  pipeline.BindSampler         (drawCall.m_pDrawItem->GetSharedMeshResources().m_pSampler.get());
+  pipeline.BindRasterizerState (drawCall.m_pDrawItem->GetSharedMeshResources().m_pRasterizerState.get());
 
   pipeline.DrawIndexed(drawCall.m_pDrawItem->GetCreateInfo().m_indexCount);
 }

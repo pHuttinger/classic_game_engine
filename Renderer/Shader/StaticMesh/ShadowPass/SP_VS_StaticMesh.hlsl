@@ -7,24 +7,22 @@
 
 cbuffer VS_CBUFFER_FRAME : register(b0)
 {
-	float4x4 viewProjection;
+	TShadowPassVertexShaderData frameData;
 };
 
 cbuffer VS_CBUFFER_ITEM : register(b1)
 {
-	float4x4 model;
+	TStaticMeshVertexShaderData itemData;
 };
 
 struct VS_INPUT
 {
-	float3 position    : POSITION;
-	float3 normal      : NORMAL;
-	float2 texcoord    : TEXCOORD;
-	uint4  boneIndices : BLENDINDICES;
-	float4 boneWeights : BLENDWEIGHT;
+	float3 position : POSITION;
+	float3 normal   : NORMAL;
+	float2 texcoord : TEXCOORD;
 };
 
 float4 VSMain(VS_INPUT input) : SV_POSITION
 {
-	return mul(mul(float4(input.position, 1.0f), model), viewProjection);
+	return mul(mul(float4(input.position, 1.0f), itemData.m_model), frameData.m_viewProjection);
 }

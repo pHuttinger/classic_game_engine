@@ -97,12 +97,14 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
 
   cge::TCameraCreateInfo sunCreateInfo
   {
-    .m_viewportSize = instance.GetViewportSize(),
+    .m_viewportSize = glm::vec2(800, 800),
     .m_position     = glm::vec3(0.0f, 20.0f, 15.0f),
     .m_rotation     = glm::rotate(glm::quat(1.0f, 0.0f, 0.0f, 0.0f), glm::radians(-30.0f), glm::vec3(1.0f, 0.0f, 0.0f)),
   };
 
   sunCreateInfo.m_rotation = glm::rotate(sunCreateInfo.m_rotation, glm::radians(180.0f), glm::vec3(0.0f, 1.0f, 0.0f));
+
+  //--------------------------------------------------
 
   cge::TSceneCreateInfo sceneCreateInfo
   {

@@ -23,8 +23,13 @@ public:
 
 private:
 
-  TResult CreateGeometryPass();
-  TResult CreateShadowPass();
+  template <typename PASSTYPE> TResult CreatePass()
+  {
+    auto renderPass = std::make_unique<PASSTYPE>(m_renderer);
+    CGE_TRY(renderPass->Initialize());
+    m_renderPasses.push_back(std::move(renderPass));
+    return TResult::Okay();
+  }
 
   CRenderer& m_renderer;
   std::vector<std::unique_ptr<IRenderPass>> m_renderPasses;

@@ -12,8 +12,7 @@ cbuffer VS_CBUFFER_FRAME : register(b0)
 
 cbuffer VS_CBUFFER_ITEM : register(b1)
 {
-	float4x4 model;
-	float4x4 bones[96];
+	TSkinnedMeshVertexShaderData itemData;
 };
 
 struct VS_INPUT
@@ -28,11 +27,11 @@ struct VS_INPUT
 float4 VSMain(VS_INPUT input) : SV_POSITION
 {
 	float4x4 skin =
-  bones[input.boneIndices.x] * input.boneWeights.x +
-  bones[input.boneIndices.y] * input.boneWeights.y +
-  bones[input.boneIndices.z] * input.boneWeights.z +
-  bones[input.boneIndices.w] * input.boneWeights.w ;
+  itemData.m_bones[input.boneIndices.x] * input.boneWeights.x +
+  itemData.m_bones[input.boneIndices.y] * input.boneWeights.y +
+  itemData.m_bones[input.boneIndices.z] * input.boneWeights.z +
+  itemData.m_bones[input.boneIndices.w] * input.boneWeights.w;
 
-	float4 worldPos = mul(mul(float4(input.position, 1.0f), skin), model);
+	float4 worldPos = mul(mul(float4(input.position, 1.0f), skin), itemData.m_model);
 	return mul(worldPos, viewProjection);
 }

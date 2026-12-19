@@ -15,8 +15,8 @@ CRenderGraph::CRenderGraph(CRenderer& renderer)
 
 TResult CRenderGraph::Initialize()
 {
-  CGE_TRY(CreateGeometryPass());
-  CGE_TRY(CreateShadowPass());
+  CGE_TRY(CreatePass<CGeometryPass>());
+  CGE_TRY(CreatePass<CShadowPass>());
 
   return TResult::Okay();
 }
@@ -24,7 +24,6 @@ TResult CRenderGraph::Initialize()
 std::vector<rhi::IShaderView*> CRenderGraph::Execute(const CFrameInput& input) const
 {
   std::vector<rhi::IShaderView*> output;
-
   for (auto& renderPass : m_renderPasses)
   {
     std::span<rhi::IShaderView*> renderPassOutput = renderPass->Execute(input);
@@ -32,27 +31,5 @@ std::vector<rhi::IShaderView*> CRenderGraph::Execute(const CFrameInput& input) c
   }
 
   return output;
-}
-
-TResult CRenderGraph::CreateGeometryPass()
-{
-  auto geometryPass = std::make_unique<CGeometryPass>(m_renderer);
-
-  CGE_TRY(geometryPass->Initialize());
-
-  m_renderPasses.push_back(std::move(geometryPass));
-
-  return TResult::Okay();
-}
-
-TResult CRenderGraph::CreateShadowPass()
-{
-  auto shadowPass = std::make_unique<CShadowPass>(m_renderer);
-
-  CGE_TRY(shadowPass->Initialize());
-
-  m_renderPasses.push_back(std::move(shadowPass));
-
-  return TResult::Okay();
 }
 }
