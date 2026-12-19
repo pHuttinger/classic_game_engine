@@ -28,6 +28,12 @@
     <Filter Include="Shader\Common">
       <UniqueIdentifier>{228d3607-d1ce-42fe-87bc-1236327ddcca}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Shader\StaticMesh\GeometryPass">
+      <UniqueIdentifier>{925c006a-666f-43d7-86c2-d428f0a4c651}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Shader\SkinnedMesh\GeometryPass">
+      <UniqueIdentifier>{5fcb8727-5cea-4014-8a79-d63081cd8379}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Inc\Renderer.h">
@@ -63,12 +69,6 @@
     <ClInclude Include="Shader\Composer\ComposerSharedResources.h">
       <Filter>Shader\Composer</Filter>
     </ClInclude>
-    <ClInclude Include="Shader\SkinnedMesh\SkinnedMeshSharedResources.h">
-      <Filter>Shader\SkinnedMesh</Filter>
-    </ClInclude>
-    <ClInclude Include="Shader\StaticMesh\StaticMeshSharedResources.h">
-      <Filter>Shader\StaticMesh</Filter>
-    </ClInclude>
     <ClInclude Include="Shader\Common\BeginSharedResources.h">
       <Filter>Shader\Common</Filter>
     </ClInclude>
@@ -77,6 +77,12 @@
     </ClInclude>
     <ClInclude Include="Shader\Common\CommonSharedResources.h">
       <Filter>Shader\Common</Filter>
+    </ClInclude>
+    <ClInclude Include="Shader\SkinnedMesh\GeometryPass\SkinnedMeshSharedResources.h">
+      <Filter>Shader\SkinnedMesh\GeometryPass</Filter>
+    </ClInclude>
+    <ClInclude Include="Shader\StaticMesh\GeometryPass\StaticMeshSharedResources.h">
+      <Filter>Shader\StaticMesh\GeometryPass</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -118,26 +124,26 @@
     <FxCompile Include="Shader\Composer\VS_Composer.hlsl">
       <Filter>Shader\Composer</Filter>
     </FxCompile>
-    <FxCompile Include="Shader\SkinnedMesh\PS_SkinnedMesh.hlsl">
-      <Filter>Shader\SkinnedMesh</Filter>
-    </FxCompile>
-    <FxCompile Include="Shader\SkinnedMesh\VS_SkinnedMesh.hlsl">
-      <Filter>Shader\SkinnedMesh</Filter>
-    </FxCompile>
-    <FxCompile Include="Shader\StaticMesh\PS_StaticMesh.hlsl">
-      <Filter>Shader\StaticMesh</Filter>
-    </FxCompile>
-    <FxCompile Include="Shader\StaticMesh\StaticMesh.hlsl">
-      <Filter>Shader\StaticMesh</Filter>
-    </FxCompile>
-    <FxCompile Include="Shader\StaticMesh\VS_StaticMesh.hlsl">
-      <Filter>Shader\StaticMesh</Filter>
-    </FxCompile>
-    <FxCompile Include="Shader\Common\GBuffer.hlsl">
+    <FxCompile Include="Shader\Common\GeometryPass.hlsl">
       <Filter>Shader\Common</Filter>
     </FxCompile>
-    <FxCompile Include="Shader\SkinnedMesh\SkinnedMesh.hlsl">
-      <Filter>Shader\SkinnedMesh</Filter>
+    <FxCompile Include="Shader\StaticMesh\GeometryPass\GP_PS_StaticMesh.hlsl">
+      <Filter>Shader\StaticMesh\GeometryPass</Filter>
+    </FxCompile>
+    <FxCompile Include="Shader\StaticMesh\GeometryPass\GP_StaticMesh.hlsl">
+      <Filter>Shader\StaticMesh\GeometryPass</Filter>
+    </FxCompile>
+    <FxCompile Include="Shader\StaticMesh\GeometryPass\GP_VS_StaticMesh.hlsl">
+      <Filter>Shader\StaticMesh\GeometryPass</Filter>
+    </FxCompile>
+    <FxCompile Include="Shader\SkinnedMesh\GeometryPass\GP_PS_SkinnedMesh.hlsl">
+      <Filter>Shader\SkinnedMesh\GeometryPass</Filter>
+    </FxCompile>
+    <FxCompile Include="Shader\SkinnedMesh\GeometryPass\GP_SkinnedMesh.hlsl">
+      <Filter>Shader\SkinnedMesh\GeometryPass</Filter>
+    </FxCompile>
+    <FxCompile Include="Shader\SkinnedMesh\GeometryPass\GP_VS_SkinnedMesh.hlsl">
+      <Filter>Shader\SkinnedMesh\GeometryPass</Filter>
     </FxCompile>
   </ItemGroup>
 </Project>

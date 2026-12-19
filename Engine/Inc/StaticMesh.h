@@ -9,12 +9,12 @@
 #include "Camera.h"
 #include "Transform.h"
 #include <Renderer/Shader/Common/CommonSharedResources.h>
-#include <Renderer/Shader/StaticMesh/StaticMeshSharedResources.h>
+#include <Renderer/Shader/StaticMesh/GeometryPass/StaticMeshSharedResources.h>
 
 namespace cge
 {
-constexpr const char* STATIC_MESH_VERTEX_SHADER_NAME = "VS_StaticMesh";
-constexpr const char* STATIC_MESH_PIXEL_SHADER_NAME = "PS_StaticMesh";
+constexpr const char* STATIC_MESH_GP_VS_NAME = "GP_VS_StaticMesh";
+constexpr const char* STATIC_MESH_GP_PS_NAME  = "GP_PS_StaticMesh";
 
 //----------------------------------------------------
 // TStaticMeshCreateInfo
@@ -51,8 +51,8 @@ private:
 
   static std::vector<TVertexAttribute> GetVertexAttributes();
 
-  static std::string GetVertexShaderName() { return STATIC_MESH_VERTEX_SHADER_NAME; };
-  static std::string GetPixelShaderName () { return STATIC_MESH_PIXEL_SHADER_NAME;  };
+  static std::string GetGeometryPassVertexShaderName() { return STATIC_MESH_GP_VS_NAME; };
+  static std::string GetGeometryPassPixelShaderName() { return STATIC_MESH_GP_PS_NAME;  };
 
   render::CDrawItem* GetDrawItem() const { return m_pDrawItem.get(); };
 

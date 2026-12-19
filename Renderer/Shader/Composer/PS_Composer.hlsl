@@ -3,7 +3,7 @@
 //////////////////////////////////////////////////////
 
 #include "Composer.hlsl"
-#include "../Common/GBuffer.hlsl"
+#include "../Common/GeometryPass.hlsl"
 
 SamplerState samplerEnv      : register(s0);
 

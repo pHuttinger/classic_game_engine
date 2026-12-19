@@ -2,7 +2,7 @@
 // Copyright (C) P.Huttinger 2026 - CGE game engine //
 //////////////////////////////////////////////////////
 
-#include "StaticMesh.hlsl"
+#include "GP_SkinnedMesh.hlsl"
 
 SamplerState samplerState : register(s0);
 

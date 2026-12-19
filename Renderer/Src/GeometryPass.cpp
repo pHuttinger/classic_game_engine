@@ -128,8 +128,8 @@ void CGeometryPass::Draw(const TDrawCall& drawCall)
   pipeline.BindVertexDescriptor(drawCall.m_pDrawItem->GetSharedMeshResources().m_pVertexDescriptor.get());
   pipeline.BindVertexBuffer    (drawCall.m_pDrawItem->GetGeometryBuffer().m_pVertexBuffer.get());
   pipeline.BindIndexBuffer     (drawCall.m_pDrawItem->GetGeometryBuffer().m_pIndexBuffer.get());
-  pipeline.BindVertexShader    (drawCall.m_pDrawItem->GetSharedMeshResources().m_pVertexShader.get());
-  pipeline.BindPixelShader     (drawCall.m_pDrawItem->GetSharedMeshResources().m_pPixelShader.get());
+  pipeline.BindVertexShader    (drawCall.m_pDrawItem->GetSharedMeshResources().m_pGeometryPassVertexShader.get());
+  pipeline.BindPixelShader     (drawCall.m_pDrawItem->GetSharedMeshResources().m_pGeometryPassPixelShader.get());
   pipeline.BindSampler         (drawCall.m_pDrawItem->GetSharedMeshResources().m_pSampler.get());
   pipeline.BindTextures        (MESH_TEXTURES_SLOT, drawCall.m_pDrawItem->GetTextures());
   pipeline.BindRasterizerState (drawCall.m_pDrawItem->GetSharedMeshResources().m_pRasterizerState.get());

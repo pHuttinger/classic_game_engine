@@ -2,9 +2,9 @@
 // Copyright (C) P.Huttinger 2026 - CGE game engine //
 //////////////////////////////////////////////////////
 
-#include "SkinnedMeshSharedResources.h"
-#include "../Common/GBuffer.hlsl"
-#include "../Common/CommonSharedResources.h"
+#include "StaticMeshSharedResources.h"
+#include "../../Common/GeometryPass.hlsl"
+#include "../../Common/CommonSharedResources.h"
 
 cbuffer VS_CBUFFER_FRAME : register(b0)
 {
@@ -13,7 +13,7 @@ cbuffer VS_CBUFFER_FRAME : register(b0)
 
 cbuffer VS_CBUFFER_ITEM : register(b1)
 {
-	TSkinnedMeshVertexShaderData itemData;
+	TStaticMeshVertexShaderData itemData;
 };
 
 cbuffer PS_CBUFFER : register(b0)
@@ -23,11 +23,9 @@ cbuffer PS_CBUFFER : register(b0)
 
 struct VS_INPUT
 {
-  float3 position    : POSITION;
-  float3 normal      : NORMAL;
-  float2 texcoord    : TEXCOORD;
-	uint4  boneIndices : BLENDINDICES;
-	float4 boneWeights : BLENDWEIGHT;
+  float3 position : POSITION;
+  float3 normal   : NORMAL;
+  float2 texcoord : TEXCOORD;
 };
 
 struct PS_INPUT

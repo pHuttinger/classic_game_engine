@@ -92,14 +92,14 @@ TResult CAssetManager::CreateStaticMesh(TStaticMeshCreateInfo& createInfo, CStat
 
   render::TDrawItemCreateInfo drawItem
   {
-    .m_vertexShaderName = CStaticMesh::GetVertexShaderName(),
-    .m_pixelShaderName  = CStaticMesh::GetPixelShaderName(),
-    .m_vertexAttributes = CStaticMesh::GetVertexAttributes(),
-    .m_vertexData       = vertexData,
-    .m_indexData        = indexData,
-    .m_indexCount       = createInfo.m_indices.size(),
-    .m_stride           = sizeof(TVertexStaticMesh),
-    .m_textures         = createInfo.m_textures,
+    .m_GeometryPassVertexShaderName = CStaticMesh::GetGeometryPassVertexShaderName(),
+    .m_GeometryPassPixelShaderName  = CStaticMesh::GetGeometryPassPixelShaderName(),
+    .m_vertexAttributes             = CStaticMesh::GetVertexAttributes(),
+    .m_vertexData                   = vertexData,
+    .m_indexData                    = indexData,
+    .m_indexCount                   = createInfo.m_indices.size(),
+    .m_stride                       = sizeof(TVertexStaticMesh),
+    .m_textures                     = createInfo.m_textures,
   };
 
   auto staticMesh = std::make_unique<CStaticMesh>();
@@ -157,14 +157,14 @@ TResult CAssetManager::CreateSkinnedMesh(TSkinnedMeshCreateInfo& createInfo, CSk
 
   render::TDrawItemCreateInfo drawItem
   {
-    .m_vertexShaderName = CSkinnedMesh::GetVertexShaderName(),
-    .m_pixelShaderName  = CSkinnedMesh::GetPixelShaderName(),
-    .m_vertexAttributes = CSkinnedMesh::GetVertexAttributes(),
-    .m_vertexData       = vertexData,
-    .m_indexData        = indexData,
-    .m_indexCount       = createInfo.m_indices.size(),
-    .m_stride           = sizeof(TVertexSkinnedMesh),
-    .m_textures         = createInfo.m_textures,
+    .m_GeometryPassVertexShaderName = CSkinnedMesh::GetGeometryPassVertexShaderName(),
+    .m_GeometryPassPixelShaderName  = CSkinnedMesh::GetGeometryPassPixelShaderName(),
+    .m_vertexAttributes             = CSkinnedMesh::GetVertexAttributes(),
+    .m_vertexData                   = vertexData,
+    .m_indexData                    = indexData,
+    .m_indexCount                   = createInfo.m_indices.size(),
+    .m_stride                       = sizeof(TVertexSkinnedMesh),
+    .m_textures                     = createInfo.m_textures,
   };
 
   auto skinnedMesh = std::make_unique<CSkinnedMesh>();

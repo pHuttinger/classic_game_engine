@@ -19,8 +19,8 @@ using TSamplerInfo = rhi::TSamplerCreateInfo;
 //----------------------------------------------------
 struct TDrawItemCreateInfo final
 {
-  std::string                   m_vertexShaderName;
-  std::string                   m_pixelShaderName;
+  std::string                   m_GeometryPassVertexShaderName;
+  std::string                   m_GeometryPassPixelShaderName;
   std::vector<TVertexAttribute> m_vertexAttributes;
   TDataHandle                   m_vertexData;
   TDataHandle                   m_indexData;
@@ -36,8 +36,8 @@ struct TDrawItemCreateInfo final
 //----------------------------------------------------
 struct TSharedDrawResources final
 {
-  std::shared_ptr<rhi::IVertexShader>         m_pVertexShader;
-  std::shared_ptr<rhi::IPixelShader>          m_pPixelShader;
+  std::shared_ptr<rhi::IVertexShader>         m_pGeometryPassVertexShader;
+  std::shared_ptr<rhi::IPixelShader>          m_pGeometryPassPixelShader;
   std::shared_ptr<rhi::IVertexDescriptor>     m_pVertexDescriptor;
   std::shared_ptr<rhi::IRasterizerState>      m_pRasterizerState;
   std::shared_ptr<rhi::ISampler>              m_pSampler;

@@ -4,15 +4,7 @@
 
 #pragma once
 
-#include "../Common/BeginSharedResources.h"
-
-//----------------------------------------------------
-// TSceneVertexShaderData
-//----------------------------------------------------
-struct TSceneVertexShaderData FINAL
-{
-  float4x4 m_viewProjection;
-};
+#include "../../Common/BeginSharedResources.h"
 
 //----------------------------------------------------
 // TStaticMeshVertexShaderData
@@ -22,4 +14,4 @@ struct TStaticMeshVertexShaderData FINAL
   float4x4 m_model;
 };
 
-#include "../Common/EndSharedResources.h"
+#include "../../Common/EndSharedResources.h"
