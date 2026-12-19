@@ -62,40 +62,41 @@ void CSceneManager::EvaluateCurrentScene()
   render::CFrameInput& frameInput = m_instance.GetRenderProxy().GetFrameInput();
 
   frameInput.SetCameraPosition(camera.GetTransform().GetPosition());
+  frameInput.SetViewProjection(camera.GetViewProjection());
   frameInput.SetInvertedViewProjection(camera.GetInvertedViewProjection());
 
   for (CActor* pActor : m_pCurrentScene->GetActors())
   {
-    EvaluateActor(camera, pActor, glm::mat4(1.0f));
+    EvaluateActor(pActor, glm::mat4(1.0f));
   }
 }
 
-void CSceneManager::EvaluateActor(CCamera& camera, CActor* pActor, const glm::mat4& parentMatrix)
+void CSceneManager::EvaluateActor(CActor* pActor, const glm::mat4& parentModel)
 {
-  glm::mat4 model = parentMatrix * pActor->GetTransform().GetModelMatrix();
+  glm::mat4 model = parentModel * pActor->GetTransform().GetModelMatrix();
 
   for (CActor* pChild : pActor->GetChilds())
   {
-    EvaluateActor(camera, pChild, model);
+    EvaluateActor(pChild, model);
   }
 
   for (const TStaticMeshInstance& staticMeshContext : pActor->GetStaticMeshes())
   {
-    EvaluateStaticMesh(camera, model, staticMeshContext);
+    EvaluateStaticMesh(model, staticMeshContext);
   }
 
   for (const TSkinnedMeshInstance& skinnedMeshContext : pActor->GetSkinnedMeshes())
   {
-    EvaluateSkinnedMesh(camera, model, skinnedMeshContext);
+    EvaluateSkinnedMesh(model, skinnedMeshContext);
   }
 }
 
-void CSceneManager::EvaluateStaticMesh(CCamera& camera, const glm::mat4& model, const TStaticMeshInstance& staticMeshInstance)
+void CSceneManager::EvaluateStaticMesh(const glm::mat4& model, const TStaticMeshInstance& staticMeshInstance)
 {
   render::CShaderData* pVertexShaderData = staticMeshInstance.m_pVertexShaderData.get();
   render::CShaderData* pMaterialPixelShaderData = staticMeshInstance.m_pPixelShaderData.get();
 
-  staticMeshInstance.m_pStaticMesh->UpdateVertexShaderData(pVertexShaderData, camera, model);
+  staticMeshInstance.m_pStaticMesh->UpdateVertexShaderData(pVertexShaderData, model);
   staticMeshInstance.m_pStaticMesh->UpdateMaterialPixelShaderData(pMaterialPixelShaderData);
 
   render::TDrawCall drawCall
@@ -107,12 +108,12 @@ void CSceneManager::EvaluateStaticMesh(CCamera& camera, const glm::mat4& model, 
   m_instance.GetRenderProxy().GetFrameInput().AddDrawCall(drawCall);
 }
 
-void CSceneManager::EvaluateSkinnedMesh(CCamera& camera, const glm::mat4& model, const TSkinnedMeshInstance& skinnedMeshInstance)
+void CSceneManager::EvaluateSkinnedMesh(const glm::mat4& model, const TSkinnedMeshInstance& skinnedMeshInstance)
 {
   render::CShaderData* pVertexShaderData = skinnedMeshInstance.m_pVertexShaderData.get();
   render::CShaderData* pMaterialPixelShaderData = skinnedMeshInstance.m_pPixelShaderData.get();
 
-  skinnedMeshInstance.m_pSkinnedMesh->UpdateVertexShaderData(pVertexShaderData, camera, model);
+  skinnedMeshInstance.m_pSkinnedMesh->UpdateVertexShaderData(pVertexShaderData, model);
   skinnedMeshInstance.m_pSkinnedMesh->UpdateMaterialPixelShaderData(pMaterialPixelShaderData);
 
   render::TDrawCall drawCall

@@ -12,6 +12,14 @@ CPP_ONLY(constexpr const float  MATERIAL_DEFAULT_EMISSIVE   = 0.0f;)
 CPP_ONLY(constexpr const float4 MATERIAL_DEFAULT_BASE_COLOR = float4(0.0f);)
 
 //----------------------------------------------------
+// TFrameVertexShaderData
+//----------------------------------------------------
+struct TFrameVertexShaderData FINAL
+{
+  float4x4 m_viewProjection CPP_ONLY(= float4x4(1.0f));
+};
+
+//----------------------------------------------------
 // TMaterialPixelShaderData
 //----------------------------------------------------
 struct TMaterialPixelShaderData FINAL

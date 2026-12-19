@@ -49,9 +49,14 @@ const glm::mat4 CCamera::GetOrthoProjectionMatrix() const
   return glm::orthoRH_ZO(-w, w, -h, h, m_createInfo.m_nearPlane, m_createInfo.m_farPlane);
 }
 
+const glm::mat4 CCamera::GetViewProjection() const
+{
+  return GetProjectionMatrix() * GetViewMatrix();
+}
+
 const glm::mat4 CCamera::GetInvertedViewProjection() const
 {
-  return glm::inverse(GetProjectionMatrix() * GetViewMatrix());
+  return glm::inverse(GetViewProjection());
 }
 
 bool CCamera::SphereInFrustum(const glm::vec3& center, float radius) const
@@ -75,7 +80,7 @@ TFrustum CCamera::ExtractFrustum() const
 {
   TFrustum frustum{};
 
-  const glm::mat4 viewProj = GetProjectionMatrix() * GetViewMatrix();
+  const glm::mat4 viewProj = GetViewProjection();
 
   // Left
   frustum.m_planes[0].m_normal.x = viewProj[0][3] + viewProj[0][0];

@@ -54,7 +54,7 @@ private:
   TResult GetVertexShaderData(render::CRenderer& renderer, std::shared_ptr<render::CShaderData>& pShaderData);
   TResult GetMaterialPixelShaderData(render::CRenderer& renderer, std::shared_ptr<render::CShaderData>& pShaderData);
   void SetBoneTransforms(const std::vector<glm::mat4>& transforms);
-  void UpdateVertexShaderData(render::CShaderData* pShaderData, const CCamera& camera, const glm::mat4& model);
+  void UpdateVertexShaderData(render::CShaderData* pShaderData, const glm::mat4& model);
   void UpdateMaterialPixelShaderData(render::CShaderData* pShaderData);
 
   static std::vector<TVertexAttribute> GetVertexAttributes();

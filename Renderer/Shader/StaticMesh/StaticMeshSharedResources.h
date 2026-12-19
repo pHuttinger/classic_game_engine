@@ -19,7 +19,6 @@ struct TSceneVertexShaderData FINAL
 //----------------------------------------------------
 struct TStaticMeshVertexShaderData FINAL
 {
-  float4x4 m_mvp;
   float4x4 m_model;
 };
 

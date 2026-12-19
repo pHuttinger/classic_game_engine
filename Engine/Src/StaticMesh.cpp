@@ -18,6 +18,7 @@ TResult CStaticMesh::GetVertexShaderData(render::CRenderer& renderer, std::share
 
   render::TShaderDataCreateInfo shaderDataCreateInfo
   {
+    .m_hash        = typeid(TStaticMeshVertexShaderData).hash_code(),
     .m_size        = sizeof(TStaticMeshVertexShaderData),
     .m_destination = render::EShaderDataDestination::Vertex,
   };
@@ -33,6 +34,7 @@ TResult CStaticMesh::GetMaterialPixelShaderData(render::CRenderer& renderer, std
 
   render::TShaderDataCreateInfo shaderDataCreateInfo
   {
+    .m_hash        = typeid(TStaticMeshVertexShaderData).hash_code(),
     .m_size        = sizeof(TMaterialPixelShaderData),
     .m_destination = render::EShaderDataDestination::Pixel,
   };
@@ -53,14 +55,12 @@ std::vector<TVertexAttribute> CStaticMesh::GetVertexAttributes()
   };
 }
 
-void CStaticMesh::UpdateVertexShaderData(render::CShaderData* pShaderData, const CCamera& camera, const glm::mat4& model)
+void CStaticMesh::UpdateVertexShaderData(render::CShaderData* pShaderData, const glm::mat4& model)
 {
-  glm::mat4 projectionMatrix = camera.GetProjectionMatrix();
-  glm::mat4 viewMatrix       = camera.GetViewMatrix();
-
-  TStaticMeshVertexShaderData vertexShaderData{};
-  vertexShaderData.m_mvp   = glm::transpose(projectionMatrix * viewMatrix * model);
-  vertexShaderData.m_model = glm::transpose(model);
+  TStaticMeshVertexShaderData vertexShaderData
+  {
+    .m_model = glm::transpose(model),
+  };
 
   TDataHandle dataHandle
   {

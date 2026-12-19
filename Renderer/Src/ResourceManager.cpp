@@ -195,9 +195,10 @@ rhi::TRasterizerStateCreateInfo CResourceManager::GetRasterizerStateCreateInfo(c
 
 std::string CResourceManager::GetShaderDataCreateInfoKey(const TShaderDataCreateInfo& createInfo) const
 {
+  std::string hashStr = std::to_string(createInfo.m_hash);
   std::string destStr = std::to_string(static_cast<uint32_t>(createInfo.m_destination));
   std::string sizeStr = std::to_string(createInfo.m_size);
-  return destStr + ":" + sizeStr;
+  return hashStr + ":" + destStr + ":" + sizeStr;
 }
 
 std::string CResourceManager::GetSamplerKey(const rhi::TSamplerCreateInfo& createInfo) const

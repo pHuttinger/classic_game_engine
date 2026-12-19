@@ -26,18 +26,21 @@ private:
   TResult CreateRenderTarget(std::unique_ptr<rhi::IRenderTarget>& renderTarget);
   TResult CreateDepthBuffer();
   void CreateShaderViewFromDepthBuffer();
-
+  TResult CreateFrameVertexShaderData();
+  void SetFrameVertexShaderData(const TFrameVertexShaderData& data);
   void Draw(const TDrawCall& drawCall);
   void BindShaderData(const std::vector<CShaderData*>& shaderData);
 
   CRenderer& m_renderer;
 
   std::unique_ptr<rhi::IDepthBuffer>  m_pDepthBuffer;
-  std::vector<rhi::IRenderTarget*>    m_renderTargets;
 
   std::unique_ptr<rhi::IRenderTarget> m_pRenderTarget_Albedo;
   std::unique_ptr<rhi::IRenderTarget> m_pRenderTarget_Normal;
   std::unique_ptr<rhi::IRenderTarget> m_pRenderTarget_Material;
+  std::vector<rhi::IRenderTarget*>    m_renderTargets;
+
+  std::unique_ptr<rhi::IBuffer> m_pFrameVertexShaderData;
 
   std::vector<std::unique_ptr<rhi::IShaderView>> m_shaderViewsStorage;
   std::vector<rhi::IShaderView*>                 m_shaderViewsOutput;

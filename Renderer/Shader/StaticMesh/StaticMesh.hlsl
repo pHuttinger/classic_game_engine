@@ -6,9 +6,14 @@
 #include "../Common/GBuffer.hlsl"
 #include "../Common/CommonSharedResources.h"
 
-cbuffer VS_CBUFFER : register(b0)
+cbuffer VS_CBUFFER_FRAME : register(b0)
 {
-	TStaticMeshVertexShaderData data;
+	TFrameVertexShaderData frameData;
+};
+
+cbuffer VS_CBUFFER_ITEM : register(b1)
+{
+	TStaticMeshVertexShaderData itemData;
 };
 
 cbuffer PS_CBUFFER : register(b0)

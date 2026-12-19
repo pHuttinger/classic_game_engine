@@ -24,6 +24,7 @@ enum class EShaderDataDestination : uint32_t
 //----------------------------------------------------
 struct TShaderDataCreateInfo final
 {
+  size_t                 m_hash        = 0U;
   size_t                 m_size        = 0U;
   EShaderDataDestination m_destination = EShaderDataDestination::Vertex;
 };
@@ -47,9 +48,9 @@ public:
 
 private:
 
-  CRenderer& m_renderer;
-  TShaderDataCreateInfo m_createInfo;
+  CRenderer&                    m_renderer;
+  TShaderDataCreateInfo         m_createInfo;
   std::shared_ptr<rhi::IBuffer> m_pBuffer;
-  std::vector<unsigned char> m_data;
+  std::vector<unsigned char>    m_data;
 };
 }

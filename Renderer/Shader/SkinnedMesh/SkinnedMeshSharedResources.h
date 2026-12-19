@@ -13,7 +13,6 @@
 //----------------------------------------------------
 struct TSkinnedMeshVertexShaderData FINAL
 {
-  float4x4 m_mvp;
   float4x4 m_model;
   float4x4 m_bones[CGE_MAX_BONES];
 };

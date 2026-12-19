@@ -10,19 +10,21 @@ PS_INPUT VSMain(VS_INPUT input)
 
 	float4 pos = float4(input.position, 1.0f);
 
+  // Linear Blend Skinning
 	float4x4 skin =
-	data.m_bones[input.boneIndices.x] * input.boneWeights.x +
-	data.m_bones[input.boneIndices.y] * input.boneWeights.y +
-	data.m_bones[input.boneIndices.z] * input.boneWeights.z +
-	data.m_bones[input.boneIndices.w] * input.boneWeights.w;
+    itemData.m_bones[input.boneIndices.x] * input.boneWeights.x +
+    itemData.m_bones[input.boneIndices.y] * input.boneWeights.y +
+    itemData.m_bones[input.boneIndices.z] * input.boneWeights.z +
+    itemData.m_bones[input.boneIndices.w] * input.boneWeights.w;
 
-	float4 skinnedPos = mul(skin, pos);
+	float4 skinnedPos = mul(pos, skin);
+	float3 skinnedNormal = mul(input.normal, (float3x3) skin);
 
-	output.position = mul(skinnedPos, data.m_mvp);
-	// Gleiche Multiplikationsreihenfolge wie bei der Position: erst skin, dann model
-	float3 skinnedNormal = mul((float3x3) skin, input.normal);
-	output.normal   = mul(skinnedNormal, (float3x3) data.m_model);
+	float4 worldPos = mul(skinnedPos, itemData.m_model);
+
+	output.position = mul(worldPos, frameData.m_viewProjection);
+	output.normal = mul(skinnedNormal, (float3x3) itemData.m_model);
 	output.texcoord = input.texcoord;
-	
+
 	return output;
 }

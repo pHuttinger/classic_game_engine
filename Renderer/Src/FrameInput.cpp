@@ -29,6 +29,11 @@ void CFrameInput::SetCameraPosition(const glm::vec3& position)
   m_composerPixelShaderData.m_cameraPosition = position;
 }
 
+void CFrameInput::SetViewProjection(const glm::mat4& viewProjection)
+{
+  m_frameVertexShaderData.m_viewProjection = glm::transpose(viewProjection);
+}
+
 void CFrameInput::SetInvertedViewProjection(const glm::mat4& invViewProjection)
 {
   m_composerPixelShaderData.m_invViewProj = glm::transpose(invViewProjection);

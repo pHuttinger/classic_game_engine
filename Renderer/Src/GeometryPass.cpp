@@ -3,11 +3,15 @@
 //////////////////////////////////////////////////////
 
 #include "../Inc/GeometryPass.h"
+#include "../Shader/Common/CommonSharedResources.h"
 
 namespace cge::render
 {
-constexpr glm::vec4 CLEAR_COLOR_TRANSPARENT = glm::vec4(0.0f, 0.0f, 0.0f, 0.0f);
-constexpr size_t MESH_TEXTURES_SLOT = 0U;
+constexpr glm::vec4 CLEAR_COLOR_TRANSPARENT    = glm::vec4(0.0f, 0.0f, 0.0f, 0.0f);
+constexpr size_t    MESH_TEXTURES_SLOT         = 0U;
+constexpr size_t    FRAME_VS_BUFFER_START_SLOT = 0U;
+constexpr size_t    ITEM_VS_BUFFER_START_SLOT  = 1U;
+constexpr size_t    ITEM_PS_BUFFER_START_SLOT  = 0U;
 
 CGeometryPass::CGeometryPass(CRenderer& renderer)
   : m_renderer(renderer)
@@ -20,19 +24,22 @@ TResult CGeometryPass::Initialize()
   CGE_TRY(CreateRenderTarget(m_pRenderTarget_Albedo));
   CGE_TRY(CreateRenderTarget(m_pRenderTarget_Normal));
   CGE_TRY(CreateRenderTarget(m_pRenderTarget_Material));
+  CGE_TRY(CreateFrameVertexShaderData());
 
   return TResult::Okay();
 }
 
 std::span<rhi::IShaderView*> CGeometryPass::Execute(const CFrameInput& input)
 {
-  m_pDepthBuffer->Clear();
+  rhi::IPipeline& pipeline = m_renderer.GetBackend().GetPipeline();
 
-  m_pRenderTarget_Albedo->Clear(CLEAR_COLOR_TRANSPARENT);
-  m_pRenderTarget_Normal->Clear(CLEAR_COLOR_TRANSPARENT);
+  m_pDepthBuffer          ->Clear();
+  m_pRenderTarget_Albedo  ->Clear(CLEAR_COLOR_TRANSPARENT);
+  m_pRenderTarget_Normal  ->Clear(CLEAR_COLOR_TRANSPARENT);
   m_pRenderTarget_Material->Clear(CLEAR_COLOR_TRANSPARENT);
 
-  m_renderer.GetBackend().GetPipeline().BindRenderTargets(m_renderTargets, m_pDepthBuffer.get());
+  pipeline.BindRenderTargets(m_renderTargets, m_pDepthBuffer.get());
+  SetFrameVertexShaderData(input.m_frameVertexShaderData);
 
   for (const auto& drawCall : input.m_drawCalls)
   {
@@ -84,6 +91,34 @@ void CGeometryPass::CreateShaderViewFromDepthBuffer()
   m_shaderViewsOutput.push_back(m_shaderViewsStorage.back().get());
 }
 
+TResult CGeometryPass::CreateFrameVertexShaderData()
+{
+  rhi::TBufferCreateInfo createInfo
+  {
+    .m_usage      = rhi::EBufferUsage::Default,
+    .m_bufferType = rhi::EBufferType::ConstantBuffer,
+    .m_size       = sizeof(TFrameVertexShaderData),
+  };
+
+  rhi::IInstance& instance = m_renderer.GetBackend().GetInstance();
+
+  CGE_TRY(instance.CreateBuffer(createInfo, m_pFrameVertexShaderData));
+  return TResult::Okay();
+}
+
+void CGeometryPass::SetFrameVertexShaderData(const TFrameVertexShaderData& data)
+{
+  rhi::IPipeline& pipeline = m_renderer.GetBackend().GetPipeline();
+
+  rhi::TBufferUpdateInfo updateInfo
+  {
+    .m_pData = (void*)&data
+  };
+
+  pipeline.UpdateBuffer(m_pFrameVertexShaderData.get(), updateInfo);
+  pipeline.BindVertexShaderResources(FRAME_VS_BUFFER_START_SLOT, m_pFrameVertexShaderData.get());
+}
+
 void CGeometryPass::Draw(const TDrawCall& drawCall)
 {
   rhi::IPipeline& pipeline = m_renderer.GetBackend().GetPipeline();
@@ -106,20 +141,20 @@ void CGeometryPass::BindShaderData(const std::vector<CShaderData*>& shaderData)
 {
   rhi::IPipeline& pipeline = m_renderer.GetBackend().GetPipeline();
 
-  size_t vertexShaderIndex = 0U, pixelShaderIndex = 0U;
+  size_t vertexShaderIndex = ITEM_VS_BUFFER_START_SLOT;
+  size_t pixelShaderIndex  = ITEM_PS_BUFFER_START_SLOT;
+
   for (auto* data : shaderData)
   {
     data->UpdateBuffer();
 
     if (data->GetCreateInfo().m_destination == EShaderDataDestination::Vertex)
     {
-      pipeline.BindVertexShaderResources(vertexShaderIndex, data->GetBuffer());
-      vertexShaderIndex++;
+      pipeline.BindVertexShaderResources(vertexShaderIndex++, data->GetBuffer());
     }
-    else //if (data->GetCreateInfo().m_destination == EShaderDataDestination::Pixel)
+    else if (data->GetCreateInfo().m_destination == EShaderDataDestination::Pixel)
     {
-      pipeline.BindPixelShaderResources(pixelShaderIndex, data->GetBuffer());
-      pixelShaderIndex++;
+      pipeline.BindPixelShaderResources(pixelShaderIndex++, data->GetBuffer());
     }
   }
 }

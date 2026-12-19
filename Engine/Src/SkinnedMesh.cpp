@@ -18,6 +18,7 @@ TResult CSkinnedMesh::GetVertexShaderData(render::CRenderer& renderer, std::shar
 
   render::TShaderDataCreateInfo shaderDataCreateInfo
   {
+    .m_hash        = typeid(TSkinnedMeshVertexShaderData).hash_code(),
     .m_size        = sizeof(TSkinnedMeshVertexShaderData),
     .m_destination = render::EShaderDataDestination::Vertex,
   };
@@ -33,6 +34,7 @@ TResult CSkinnedMesh::GetMaterialPixelShaderData(render::CRenderer& renderer, st
 
   render::TShaderDataCreateInfo shaderDataCreateInfo
   {
+    .m_hash        = typeid(TMaterialPixelShaderData).hash_code(),
     .m_size        = sizeof(TMaterialPixelShaderData),
     .m_destination = render::EShaderDataDestination::Pixel,
   };
@@ -44,25 +46,19 @@ TResult CSkinnedMesh::GetMaterialPixelShaderData(render::CRenderer& renderer, st
 
 void CSkinnedMesh::SetBoneTransforms(const std::vector<glm::mat4>& transforms)
 {
-  for (size_t i = 0U; i < transforms.size() && i < CGE_MAX_BONES; i++)
+  for (size_t i = 0U; i < CGE_MAX_BONES; i++)
   {
-    m_vertexShaderData.m_bones[i] = transforms[i];
-  }
-
-  if (transforms.size() < CGE_MAX_BONES)
-  {
-    for (size_t i = transforms.size(); i < CGE_MAX_BONES; i++)
-    {
-      m_vertexShaderData.m_bones[i] = glm::mat4(1.0f);
-    }
+    SetBoneTransform(i, i < transforms.size() ? transforms[i] : glm::mat4(1.0f));
   }
 }
 
 void CSkinnedMesh::SetDefaultPose()
 {
-  std::vector<glm::mat4> transforms;
-
   auto& ctx = m_pAnimationContext;
+
+  std::vector<glm::mat4> transforms;
+  transforms.resize(ctx->m_boneMap.size());
+
   for (auto& kv : ctx->m_boneMap)
   {
     glm::mat4 defaultPoseMatrix     =
@@ -71,7 +67,7 @@ void CSkinnedMesh::SetDefaultPose()
       kv.second.m_localTransform    *
       kv.second.m_offsetMatrix      ;
 
-    transforms.push_back(defaultPoseMatrix);
+    transforms[kv.second.m_boneIndex] = defaultPoseMatrix;
   }
 
   SetBoneTransforms(transforms);
@@ -81,7 +77,7 @@ void CSkinnedMesh::SetBoneTransform(const size_t boneIndex, const glm::mat4& tra
 {
   if (boneIndex < CGE_MAX_BONES)
   {
-    m_vertexShaderData.m_bones[boneIndex] = transform;
+    m_vertexShaderData.m_bones[boneIndex] = glm::transpose(transform);
   }
 }
 
@@ -98,12 +94,8 @@ std::vector<TVertexAttribute> CSkinnedMesh::GetVertexAttributes()
   };
 }
 
-void CSkinnedMesh::UpdateVertexShaderData(render::CShaderData* pShaderData, const CCamera& camera, const glm::mat4& model)
+void CSkinnedMesh::UpdateVertexShaderData(render::CShaderData* pShaderData, const glm::mat4& model)
 {
-  glm::mat4 projectionMatrix = camera.GetProjectionMatrix();
-  glm::mat4 viewMatrix       = camera.GetViewMatrix();
-
-  m_vertexShaderData.m_mvp   = glm::transpose(projectionMatrix * viewMatrix * model);
   m_vertexShaderData.m_model = glm::transpose(model);
 
   TDataHandle dataHandle
