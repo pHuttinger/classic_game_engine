@@ -51,6 +51,15 @@ struct TPipelineBindCache final
 };
 
 //----------------------------------------------------
+// TViewport
+//----------------------------------------------------
+struct TViewport final
+{
+  glm::vec2 m_offset = glm::vec2(0.0f);
+  glm::vec2 m_size   = glm::vec2(0.0f);
+};
+
+//----------------------------------------------------
 // IPipeline
 //----------------------------------------------------
 class IPipeline
@@ -61,6 +70,7 @@ public:
 
   virtual void Present() = 0;
   virtual void SetVertexTopology(EVertexTopology topology) = 0;
+  virtual void SetViewport(const TViewport& viewport) = 0;
   virtual void BindRenderTargets(const std::vector<IRenderTarget*>& renderTargets, IDepthBuffer* depthBuffer) = 0;
   virtual void BindVertexShader(IVertexShader* vertexShader) = 0;
   virtual void BindPixelShader(IPixelShader* pixelShader) = 0;

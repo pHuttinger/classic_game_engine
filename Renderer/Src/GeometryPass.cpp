@@ -31,6 +31,7 @@ TResult CGeometryPass::Initialize()
 
 std::span<rhi::IShaderView*> CGeometryPass::Execute(const CFrameInput& input)
 {
+  rhi::ISurface& surface   = m_renderer.GetBackend().GetSurface();
   rhi::IPipeline& pipeline = m_renderer.GetBackend().GetPipeline();
 
   m_pDepthBuffer          ->Clear();
@@ -40,6 +41,7 @@ std::span<rhi::IShaderView*> CGeometryPass::Execute(const CFrameInput& input)
 
   pipeline.BindRenderTargets(m_renderTargets, m_pDepthBuffer.get());
   SetVertexShaderData(input.m_geometryPassVertexShaderData);
+  surface.SetDefaultViewport();
 
   for (const auto& drawCall : input.m_drawCalls)
   {

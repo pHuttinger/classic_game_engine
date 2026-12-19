@@ -9,6 +9,7 @@ namespace cge::render
 {
 constexpr size_t FRAME_VS_BUFFER_START_SLOT = 0U;
 constexpr size_t ITEM_VS_BUFFER_START_SLOT  = 1U;
+constexpr size_t VIEW_SIZE                  = 800U;
 
 CShadowPass::CShadowPass(CRenderer& renderer)
   : m_renderer(renderer)
@@ -25,13 +26,10 @@ TResult CShadowPass::Initialize()
 
 std::span<rhi::IShaderView*> CShadowPass::Execute(const CFrameInput& input)
 {
-  rhi::IPipeline& pipeline = m_renderer.GetBackend().GetPipeline();
-
   m_pDepthBuffer->Clear();
 
-  const std::vector<rhi::IRenderTarget*> noRenderTargets;
-  pipeline.BindRenderTargets(noRenderTargets, m_pDepthBuffer.get());
-
+  SetViewport();
+  BindDepthBuffer();
   SetVertexShaderData(input.m_shadowPassVertexShaderData);
 
   for (const auto& drawCall : input.m_drawCalls)
@@ -45,11 +43,10 @@ std::span<rhi::IShaderView*> CShadowPass::Execute(const CFrameInput& input)
 TResult CShadowPass::CreateDepthBuffer()
 {
   CBackend& backend = m_renderer.GetBackend();
-  rhi::TSurfaceCreateInfo surfaceCreateInfo = backend.GetSurface().GetCreateInfo();
   rhi::TDepthBufferCreateInfo createInfo
   {
-    .m_width  = surfaceCreateInfo.m_width,
-    .m_height = surfaceCreateInfo.m_height,
+    .m_width  = VIEW_SIZE,
+    .m_height = VIEW_SIZE,
   };
 
   CGE_TRY(backend.GetInstance().CreateDepthBuffer(createInfo, m_pDepthBuffer));
@@ -69,15 +66,32 @@ TResult CShadowPass::CreateVertexShaderData()
 {
   rhi::TBufferCreateInfo createInfo
   {
-    .m_usage = rhi::EBufferUsage::Default,
+    .m_usage      = rhi::EBufferUsage::Default,
     .m_bufferType = rhi::EBufferType::ConstantBuffer,
-    .m_size = sizeof(TGeometryPassVertexShaderData),
+    .m_size       = sizeof(TGeometryPassVertexShaderData),
   };
 
   rhi::IInstance& instance = m_renderer.GetBackend().GetInstance();
 
   CGE_TRY(instance.CreateBuffer(createInfo, m_pVertexShaderData));
   return TResult::Okay();
+}
+
+void CShadowPass::BindDepthBuffer()
+{
+  rhi::IPipeline& pipeline = m_renderer.GetBackend().GetPipeline();
+  const std::vector<rhi::IRenderTarget*> noRenderTargets;
+  pipeline.BindRenderTargets(noRenderTargets, m_pDepthBuffer.get());
+}
+
+void CShadowPass::SetViewport()
+{
+  rhi::IPipeline& pipeline = m_renderer.GetBackend().GetPipeline();
+  rhi::TViewport viewport
+  {
+    .m_size = glm::vec2(VIEW_SIZE),
+  };
+  pipeline.SetViewport(viewport);
 }
 
 void CShadowPass::SetVertexShaderData(const TShadowPassVertexShaderData& data)

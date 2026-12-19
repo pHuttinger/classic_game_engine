@@ -41,6 +41,19 @@ void CPipeline::SetVertexTopology(EVertexTopology topology)
   m_instance.GetDeviceContext()->IASetPrimitiveTopology(dx11Topology);
 }
 
+void CPipeline::SetViewport(const TViewport& viewport)
+{
+  D3D11_VIEWPORT dx11Viewport{};
+  dx11Viewport.TopLeftX = viewport.m_offset.x;
+  dx11Viewport.TopLeftY = viewport.m_offset.y;
+  dx11Viewport.Width    = viewport.m_size.x;
+  dx11Viewport.Height   = viewport.m_size.y;
+  dx11Viewport.MinDepth = 0.0f;
+  dx11Viewport.MaxDepth = 1.0f;
+
+  m_instance.GetDeviceContext()->RSSetViewports(1U, &dx11Viewport);
+}
+
 void CPipeline::BindRenderTargets(const std::vector<IRenderTarget*>& renderTargets, IDepthBuffer* depthBuffer)
 {
   CDepthBuffer* pDepthBuffer = static_cast<CDepthBuffer*>(depthBuffer);

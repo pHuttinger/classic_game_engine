@@ -36,6 +36,7 @@ TResult CComposer::Initialize()
 void CComposer::ComposeFrame(const TComposerInput& input)
 {
   m_backend.GetSurface().SetAsRenderTarget();
+  m_backend.GetSurface().SetDefaultViewport();
 
   m_backend.GetPipeline().BindPixelShaderResources (PS_CHANNELS_SLOT, input.m_channels);
   m_backend.GetPipeline().BindSampler              (m_renderResources.m_pSampler.get());

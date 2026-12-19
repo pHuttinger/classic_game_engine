@@ -26,7 +26,9 @@ private:
   TResult CreateDepthBuffer();
   void CreateShaderViewFromDepthBuffer();
   TResult CreateVertexShaderData();
+  void BindDepthBuffer();
   void SetVertexShaderData(const TShadowPassVertexShaderData& data);
+  void SetViewport();
   void Draw(const TDrawCall& drawCall);
   void BindShaderData(const std::vector<CShaderData*>& shaderData);
 

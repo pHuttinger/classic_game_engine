@@ -20,6 +20,7 @@ public:
 
   void Present() override;
   void SetVertexTopology(EVertexTopology topology) override;
+  void SetViewport(const TViewport& viewport) override;
   void BindRenderTargets(const std::vector<IRenderTarget*>& renderTargets, IDepthBuffer* depthBuffer) override;
   void BindVertexShader(IVertexShader* vertexShader) override;
   void BindPixelShader(IPixelShader* pixelShader) override;
