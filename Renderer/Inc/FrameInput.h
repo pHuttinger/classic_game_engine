@@ -6,7 +6,7 @@
 
 #include "DrawItem.h"
 #include "ShaderData.h"
-#include "../Shader/Common/CommonSharedResources.h"
+#include "../Shader/Common/SharedResources.h"
 #include "../Shader/Composer/ComposerSharedResources.h"
 
 namespace cge::render
@@ -27,6 +27,7 @@ class CFrameInput final
 {
 friend class CRenderer;
 friend class CGeometryPass;
+friend class CShadowPass;
 
 public:
 
@@ -36,14 +37,16 @@ public:
   void AddDrawCall(const TDrawCall& drawCall);
   void SetCameraPosition(const glm::vec3& position);
   void SetViewProjection(const glm::mat4& viewProjection);
+  void SetSunViewProjection(const glm::mat4& viewProjection);
   void SetInvertedViewProjection(const glm::mat4& invViewProjection);
   void SetPointLights(const std::vector<TPointLight>& lights);
 
 private:
 
-  glm::vec4                m_clearColor;
-  TFrameVertexShaderData   m_frameVertexShaderData;
-  TComposerPixelShaderData m_composerPixelShaderData;
-  std::vector<TDrawCall>   m_drawCalls;
+  glm::vec4                       m_clearColor;
+  TGeometryPassVertexShaderData   m_geometryPassVertexShaderData;
+  TShadowPassVertexShaderData     m_shadowPassVertexShaderData;
+  TComposerPixelShaderData        m_composerPixelShaderData;
+  std::vector<TDrawCall>          m_drawCalls;
 };
 }

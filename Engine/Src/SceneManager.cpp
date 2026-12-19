@@ -64,6 +64,7 @@ void CSceneManager::EvaluateCurrentScene()
   frameInput.SetCameraPosition(camera.GetTransform().GetPosition());
   frameInput.SetViewProjection(camera.GetViewProjection());
   frameInput.SetInvertedViewProjection(camera.GetInvertedViewProjection());
+  frameInput.SetSunViewProjection(m_pCurrentScene->GetSun().GetViewProjection());
 
   for (CActor* pActor : m_pCurrentScene->GetActors())
   {

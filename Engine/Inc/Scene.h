@@ -6,6 +6,7 @@
 
 #include "Actor.h"
 #include "Camera.h"
+#include "Sun.h"
 
 namespace cge
 {
@@ -14,9 +15,9 @@ namespace cge
 //----------------------------------------------------
 struct TSceneCreateInfo final
 {
-  std::string m_name;
-  glm::vec3   m_sunPosition = glm::vec3(0.0f);
-  CCamera*    m_pCamera     = nullptr;
+  std::string       m_name;
+  TCameraCreateInfo m_sunCreateInfo;
+  CCamera*          m_pCamera = nullptr;
 };
 
 //----------------------------------------------------
@@ -34,6 +35,7 @@ public:
   std::vector<CActor*>& GetActors() { return m_actors; }
   CCamera* GetCurrentCamera() { return m_pCamera; }
   const std::vector<TPointLight>& GetPointLights() { return m_pointLights; }
+  CSun& GetSun() { return *m_pSun; }
 
   void SetPointLights(const std::vector<TPointLight>& lights) { m_pointLights = lights; };
 
@@ -42,5 +44,6 @@ private:
   CCamera*                 m_pCamera = nullptr;
   std::vector<CActor*>     m_actors;
   std::vector<TPointLight> m_pointLights;
+  std::unique_ptr<CSun>    m_pSun;
 };
 }

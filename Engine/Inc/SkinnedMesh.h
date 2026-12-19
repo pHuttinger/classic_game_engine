@@ -9,13 +9,13 @@
 #include "Camera.h"
 #include "Transform.h"
 #include "Animator.h"
-#include <Renderer/Shader/Common/CommonSharedResources.h>
-#include <Renderer/Shader/SkinnedMesh/GeometryPass/SkinnedMeshSharedResources.h>
+#include <Renderer/Shader/Common/SharedResources.h>
 
 namespace cge
 {
 constexpr const char* SKINNED_MESH_GP_VS_NAME = "GP_VS_SkinnedMesh";
-constexpr const char* SKINNED_MESH_GP_PS_NAME  = "GP_PS_SkinnedMesh";
+constexpr const char* SKINNED_MESH_GP_PS_NAME = "GP_PS_SkinnedMesh";
+constexpr const char* SKINNED_MESH_SP_VS_NAME = "SP_VS_SkinnedMesh";
 
 //----------------------------------------------------
 // TSkinnedMeshCreateInfo
@@ -60,7 +60,8 @@ private:
   static std::vector<TVertexAttribute> GetVertexAttributes();
 
   static std::string GetGeometryPassVertexShaderName() { return SKINNED_MESH_GP_VS_NAME; };
-  static std::string GetGeometryPassPixelShaderName() { return SKINNED_MESH_GP_PS_NAME;  };
+  static std::string GetGeometryPassPixelShaderName() { return SKINNED_MESH_GP_PS_NAME; };
+  static std::string GetShadowPassVertexShaderName() { return SKINNED_MESH_SP_VS_NAME; }
 
   render::CDrawItem* GetDrawItem() const { return m_pDrawItem.get(); };
 

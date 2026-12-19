@@ -34,6 +34,12 @@
     <Filter Include="Shader\SkinnedMesh\GeometryPass">
       <UniqueIdentifier>{5fcb8727-5cea-4014-8a79-d63081cd8379}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Shader\SkinnedMesh\ShadowPass">
+      <UniqueIdentifier>{153a26a2-2443-4f8a-9b03-891c567479fb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Shader\StaticMesh\ShadowPass">
+      <UniqueIdentifier>{66534663-6682-4dfe-824a-9e02094a1799}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Inc\Renderer.h">
@@ -75,14 +81,11 @@
     <ClInclude Include="Shader\Common\EndSharedResources.h">
       <Filter>Shader\Common</Filter>
     </ClInclude>
-    <ClInclude Include="Shader\Common\CommonSharedResources.h">
+    <ClInclude Include="Shader\Common\SharedResources.h">
       <Filter>Shader\Common</Filter>
     </ClInclude>
-    <ClInclude Include="Shader\SkinnedMesh\GeometryPass\SkinnedMeshSharedResources.h">
-      <Filter>Shader\SkinnedMesh\GeometryPass</Filter>
-    </ClInclude>
-    <ClInclude Include="Shader\StaticMesh\GeometryPass\StaticMeshSharedResources.h">
-      <Filter>Shader\StaticMesh\GeometryPass</Filter>
+    <ClInclude Include="Inc\ShadowPass.h">
+      <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -111,6 +114,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Src\ShaderData.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\ShadowPass.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -144,6 +150,12 @@
     </FxCompile>
     <FxCompile Include="Shader\SkinnedMesh\GeometryPass\GP_VS_SkinnedMesh.hlsl">
       <Filter>Shader\SkinnedMesh\GeometryPass</Filter>
+    </FxCompile>
+    <FxCompile Include="Shader\SkinnedMesh\ShadowPass\SP_VS_SkinnedMesh.hlsl">
+      <Filter>Shader\SkinnedMesh\ShadowPass</Filter>
+    </FxCompile>
+    <FxCompile Include="Shader\StaticMesh\ShadowPass\SP_VS_StaticMesh.hlsl">
+      <Filter>Shader\StaticMesh\ShadowPass</Filter>
     </FxCompile>
   </ItemGroup>
 </Project>

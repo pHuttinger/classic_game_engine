@@ -31,6 +31,7 @@ struct TPointLight FINAL
 struct TComposerPixelShaderData FINAL
 {
   float4x4 m_invViewProj     CPP_ONLY(= float4x4(1.0f));
+  float4x4 m_lightViewProj   CPP_ONLY(= float4x4(1.0f));
   float3   m_lightDirection  CPP_ONLY(= DEFAULT_LIGHT_DIRECTION);
   float    m_ambient         CPP_ONLY(= DEFAULT_AMBIENT);
   float3   m_lightColor      CPP_ONLY(= DEFAULT_LIGHT_COLOR);

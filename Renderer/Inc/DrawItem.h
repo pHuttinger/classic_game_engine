@@ -21,6 +21,7 @@ struct TDrawItemCreateInfo final
 {
   std::string                   m_GeometryPassVertexShaderName;
   std::string                   m_GeometryPassPixelShaderName;
+  std::string                   m_ShadowPassVertexShaderName;
   std::vector<TVertexAttribute> m_vertexAttributes;
   TDataHandle                   m_vertexData;
   TDataHandle                   m_indexData;
@@ -38,6 +39,7 @@ struct TSharedDrawResources final
 {
   std::shared_ptr<rhi::IVertexShader>         m_pGeometryPassVertexShader;
   std::shared_ptr<rhi::IPixelShader>          m_pGeometryPassPixelShader;
+  std::shared_ptr<rhi::IVertexShader>         m_pShadowPassVertexShader;
   std::shared_ptr<rhi::IVertexDescriptor>     m_pVertexDescriptor;
   std::shared_ptr<rhi::IRasterizerState>      m_pRasterizerState;
   std::shared_ptr<rhi::ISampler>              m_pSampler;

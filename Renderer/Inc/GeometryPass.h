@@ -26,8 +26,8 @@ private:
   TResult CreateRenderTarget(std::unique_ptr<rhi::IRenderTarget>& renderTarget);
   TResult CreateDepthBuffer();
   void CreateShaderViewFromDepthBuffer();
-  TResult CreateFrameVertexShaderData();
-  void SetFrameVertexShaderData(const TFrameVertexShaderData& data);
+  TResult CreateVertexShaderData();
+  void SetVertexShaderData(const TGeometryPassVertexShaderData& data);
   void Draw(const TDrawCall& drawCall);
   void BindShaderData(const std::vector<CShaderData*>& shaderData);
 
@@ -40,7 +40,7 @@ private:
   std::unique_ptr<rhi::IRenderTarget> m_pRenderTarget_Material;
   std::vector<rhi::IRenderTarget*>    m_renderTargets;
 
-  std::unique_ptr<rhi::IBuffer> m_pFrameVertexShaderData;
+  std::unique_ptr<rhi::IBuffer> m_pVertexShaderData;
 
   std::vector<std::unique_ptr<rhi::IShaderView>> m_shaderViewsStorage;
   std::vector<rhi::IShaderView*>                 m_shaderViewsOutput;

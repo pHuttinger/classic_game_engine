@@ -3,7 +3,7 @@
 //////////////////////////////////////////////////////
 
 #include "../Inc/GeometryPass.h"
-#include "../Shader/Common/CommonSharedResources.h"
+#include "../Shader/Common/SharedResources.h"
 
 namespace cge::render
 {
@@ -24,7 +24,7 @@ TResult CGeometryPass::Initialize()
   CGE_TRY(CreateRenderTarget(m_pRenderTarget_Albedo));
   CGE_TRY(CreateRenderTarget(m_pRenderTarget_Normal));
   CGE_TRY(CreateRenderTarget(m_pRenderTarget_Material));
-  CGE_TRY(CreateFrameVertexShaderData());
+  CGE_TRY(CreateVertexShaderData());
 
   return TResult::Okay();
 }
@@ -39,7 +39,7 @@ std::span<rhi::IShaderView*> CGeometryPass::Execute(const CFrameInput& input)
   m_pRenderTarget_Material->Clear(CLEAR_COLOR_TRANSPARENT);
 
   pipeline.BindRenderTargets(m_renderTargets, m_pDepthBuffer.get());
-  SetFrameVertexShaderData(input.m_frameVertexShaderData);
+  SetVertexShaderData(input.m_geometryPassVertexShaderData);
 
   for (const auto& drawCall : input.m_drawCalls)
   {
@@ -91,22 +91,22 @@ void CGeometryPass::CreateShaderViewFromDepthBuffer()
   m_shaderViewsOutput.push_back(m_shaderViewsStorage.back().get());
 }
 
-TResult CGeometryPass::CreateFrameVertexShaderData()
+TResult CGeometryPass::CreateVertexShaderData()
 {
   rhi::TBufferCreateInfo createInfo
   {
     .m_usage      = rhi::EBufferUsage::Default,
     .m_bufferType = rhi::EBufferType::ConstantBuffer,
-    .m_size       = sizeof(TFrameVertexShaderData),
+    .m_size       = sizeof(TGeometryPassVertexShaderData),
   };
 
   rhi::IInstance& instance = m_renderer.GetBackend().GetInstance();
 
-  CGE_TRY(instance.CreateBuffer(createInfo, m_pFrameVertexShaderData));
+  CGE_TRY(instance.CreateBuffer(createInfo, m_pVertexShaderData));
   return TResult::Okay();
 }
 
-void CGeometryPass::SetFrameVertexShaderData(const TFrameVertexShaderData& data)
+void CGeometryPass::SetVertexShaderData(const TGeometryPassVertexShaderData& data)
 {
   rhi::IPipeline& pipeline = m_renderer.GetBackend().GetPipeline();
 
@@ -115,8 +115,8 @@ void CGeometryPass::SetFrameVertexShaderData(const TFrameVertexShaderData& data)
     .m_pData = (void*)&data
   };
 
-  pipeline.UpdateBuffer(m_pFrameVertexShaderData.get(), updateInfo);
-  pipeline.BindVertexShaderResources(FRAME_VS_BUFFER_START_SLOT, m_pFrameVertexShaderData.get());
+  pipeline.UpdateBuffer(m_pVertexShaderData.get(), updateInfo);
+  pipeline.BindVertexShaderResources(FRAME_VS_BUFFER_START_SLOT, m_pVertexShaderData.get());
 }
 
 void CGeometryPass::Draw(const TDrawCall& drawCall)

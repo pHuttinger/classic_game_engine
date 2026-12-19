@@ -94,6 +94,7 @@ TResult CAssetManager::CreateStaticMesh(TStaticMeshCreateInfo& createInfo, CStat
   {
     .m_GeometryPassVertexShaderName = CStaticMesh::GetGeometryPassVertexShaderName(),
     .m_GeometryPassPixelShaderName  = CStaticMesh::GetGeometryPassPixelShaderName(),
+    .m_ShadowPassVertexShaderName   = CStaticMesh::GetShadowPassVertexShaderName(),
     .m_vertexAttributes             = CStaticMesh::GetVertexAttributes(),
     .m_vertexData                   = vertexData,
     .m_indexData                    = indexData,
@@ -159,6 +160,7 @@ TResult CAssetManager::CreateSkinnedMesh(TSkinnedMeshCreateInfo& createInfo, CSk
   {
     .m_GeometryPassVertexShaderName = CSkinnedMesh::GetGeometryPassVertexShaderName(),
     .m_GeometryPassPixelShaderName  = CSkinnedMesh::GetGeometryPassPixelShaderName(),
+    .m_ShadowPassVertexShaderName   = CSkinnedMesh::GetShadowPassVertexShaderName(),
     .m_vertexAttributes             = CSkinnedMesh::GetVertexAttributes(),
     .m_vertexData                   = vertexData,
     .m_indexData                    = indexData,

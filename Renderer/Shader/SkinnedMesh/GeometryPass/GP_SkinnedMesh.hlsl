@@ -2,13 +2,12 @@
 // Copyright (C) P.Huttinger 2026 - CGE game engine //
 //////////////////////////////////////////////////////
 
-#include "SkinnedMeshSharedResources.h"
 #include "../../Common/GeometryPass.hlsl"
-#include "../../Common/CommonSharedResources.h"
+#include "../../Common/SharedResources.h"
 
 cbuffer VS_CBUFFER_FRAME : register(b0)
 {
-	TFrameVertexShaderData frameData;
+	TGeometryPassVertexShaderData frameData;
 };
 
 cbuffer VS_CBUFFER_ITEM : register(b1)

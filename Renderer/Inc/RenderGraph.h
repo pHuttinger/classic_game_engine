@@ -24,6 +24,7 @@ public:
 private:
 
   TResult CreateGeometryPass();
+  TResult CreateShadowPass();
 
   CRenderer& m_renderer;
   std::vector<std::unique_ptr<IRenderPass>> m_renderPasses;

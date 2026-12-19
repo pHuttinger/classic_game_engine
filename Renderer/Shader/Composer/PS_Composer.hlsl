@@ -11,7 +11,8 @@ Texture2D textureDepth       : register(t0);
 Texture2D textureAlbedo      : register(t1);
 Texture2D textureNormal      : register(t2);
 Texture2D textureMaterial    : register(t3);
-Texture2D textureEnvironment : register(t4);
+Texture2D textureShadowPass  : register(t4);
+Texture2D textureEnvironment : register(t5);
 
 static const float PI = 3.14159265f;
 
@@ -99,13 +100,43 @@ float3 SampleEnvironment(float3 dir, float roughness)
 	return pow(color, 2.2f);
 }
 
+// Liefert 1.0 = voll beleuchtet, 0.0 = im Schatten
+float SampleShadow(float3 worldPos)
+{
+	float4 lightPos = mul(float4(worldPos, 1.0f), data.m_lightViewProj);
+	float3 proj = lightPos.xyz / lightPos.w;
+
+  // NDC -> Texturkoordinaten (y ist in D3D umgedreht)
+	float2 uv = proj.xy * float2(0.5f, -0.5f) + 0.5f;
+	float depth = proj.z - 0.0005f; //TODO: data.m_shadowBias;
+
+  // ausserhalb der Shadow Map: kein Schatten
+	if (any(uv < 0.0f) || any(uv > 1.0f) || proj.z > 1.0f)
+		return 1.0f;
+
+  // 3x3 PCF, die Hardware vergleicht dabei bilinear
+	float lit = 0.0f;
+	for (int y = -1; y <= 1; ++y)
+	{
+		for (int x = -1; x <= 1; ++x)
+		{
+			float2 offset = float2(x, y) * 1.0f / 800.0f; //TODO: data.m_shadowTexelSize;
+			//TODO: lit += textureShadowPass.SampleCmpLevelZero(samplerEnv, uv + offset, depth);
+			float stored = textureShadowPass.Sample(samplerEnv, uv).r;
+			lit += depth <= stored ? 1.0f : 0.0f;
+		}
+	}
+
+	return lerp(1.0f, lit / 9.0f, 1.0f);//TODO: data.m_shadowStrength);
+}
+
 float4 PSMain(PS_INPUT input) : SV_TARGET
 {
   int3 pixel = int3(input.position.xy, 0);
 
   float depth = textureDepth.Load(pixel).r;
 	clip(depth < 1.0f ? 1 : -1); // Hintergrund
-
+  
   float3 position = ReconstructWorldPosition(input.texcoord, depth);
   float3 material = textureMaterial.Load(pixel).rgb;
 
@@ -127,9 +158,11 @@ float4 PSMain(PS_INPUT input) : SV_TARGET
 	float3 ambient = surface.albedo * (1.0f - surface.metallic) * data.m_ambient;
 
 	float3 color = ambient + reflection;
+  
+	float shadow = SampleShadow(position);
 
   // Directional Light
-  color += Shade(surface, normalize(data.m_lightDirection), data.m_lightColor * data.m_lightIntensity);
+  color += Shade(surface, normalize(data.m_lightDirection), data.m_lightColor * data.m_lightIntensity) * shadow;
 
   // Point Lights
   uint count = min(data.m_pointLightCount, CGE_MAX_POINT_LIGHTS);

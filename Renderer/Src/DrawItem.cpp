@@ -55,6 +55,7 @@ TResult CDrawItemFactory::CreateSharedDrawResources(const TDrawItemCreateInfo& c
   CResourceManager& resourceManager = m_renderer.GetResourceManager();
   CGE_TRY(resourceManager.GetVertexShader    (createInfo.m_GeometryPassVertexShaderName, resources.m_pGeometryPassVertexShader));
   CGE_TRY(resourceManager.GetPixelShader     (createInfo.m_GeometryPassPixelShaderName, resources.m_pGeometryPassPixelShader));
+  CGE_TRY(resourceManager.GetVertexShader    (createInfo.m_ShadowPassVertexShaderName, resources.m_pShadowPassVertexShader));
   CGE_TRY(resourceManager.GetVertexDescriptor(createInfo.m_vertexAttributes, createInfo.m_GeometryPassVertexShaderName, resources.m_pVertexDescriptor));
   CGE_TRY(resourceManager.GetRasterizerState (createInfo.m_rasterizerState, resources.m_pRasterizerState));
   CGE_TRY(resourceManager.GetSampler         (createInfo.m_samplerInfo, resources.m_pSampler));

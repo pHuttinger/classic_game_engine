@@ -6,12 +6,12 @@
 
 namespace cge::render
 {
-constexpr const size_t PLANE_INDEX_COUNT = 6U;
-constexpr const size_t PS_CBUFFER_SLOT = 0U;
-constexpr const size_t PS_CHANNELS_SLOT = 0U;
-constexpr const size_t PS_TEXTURE_ENVIRONMENT_SLOT = 4U;
-constexpr const char* COMPOSER_VERTEX_SHADER_NAME = "VS_Composer";
-constexpr const char* COMPOSER_PIXEL_SHADER_NAME = "PS_Composer";
+constexpr const size_t PLANE_INDEX_COUNT           = 6U;
+constexpr const size_t PS_CBUFFER_SLOT             = 0U;
+constexpr const size_t PS_CHANNELS_SLOT            = 0U;
+constexpr const size_t PS_TEXTURE_ENVIRONMENT_SLOT = 5U;
+constexpr const char*  COMPOSER_VERTEX_SHADER_NAME = "VS_Composer";
+constexpr const char*  COMPOSER_PIXEL_SHADER_NAME  = "PS_Composer";
 
 CComposer::CComposer(CBackend& backend)
   : m_backend(backend)

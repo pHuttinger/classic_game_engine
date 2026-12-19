@@ -4,6 +4,7 @@
 
 #include "../Inc/RenderGraph.h"
 #include "../Inc/GeometryPass.h"
+#include "../Inc/ShadowPass.h"
 
 namespace cge::render
 {
@@ -15,6 +16,7 @@ CRenderGraph::CRenderGraph(CRenderer& renderer)
 TResult CRenderGraph::Initialize()
 {
   CGE_TRY(CreateGeometryPass());
+  CGE_TRY(CreateShadowPass());
 
   return TResult::Okay();
 }
@@ -39,6 +41,17 @@ TResult CRenderGraph::CreateGeometryPass()
   CGE_TRY(geometryPass->Initialize());
 
   m_renderPasses.push_back(std::move(geometryPass));
+
+  return TResult::Okay();
+}
+
+TResult CRenderGraph::CreateShadowPass()
+{
+  auto shadowPass = std::make_unique<CShadowPass>(m_renderer);
+
+  CGE_TRY(shadowPass->Initialize());
+
+  m_renderPasses.push_back(std::move(shadowPass));
 
   return TResult::Okay();
 }
