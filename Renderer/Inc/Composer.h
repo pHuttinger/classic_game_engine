@@ -48,6 +48,14 @@ struct TComposerInput final
 };
 
 //----------------------------------------------------
+// TComposerCreateInfo
+//----------------------------------------------------
+struct TComposerCreateInfo final
+{
+  std::filesystem::path m_environmentMapFilename;
+};
+
+//----------------------------------------------------
 // CComposer
 //----------------------------------------------------
 class CComposer final
@@ -56,7 +64,7 @@ public:
 
   CComposer(CBackend& backend);
 
-  TResult Initialize();
+  TResult Initialize(const TComposerCreateInfo& createInfo);
   void ComposeFrame(const TComposerInput& input);
 
 private:
@@ -70,7 +78,7 @@ private:
   TResult CreateSamplerShadowPass();
   TResult CreateRasterizerState();
   TResult CreatePixelShaderBuffer();
-  TResult CreateTextureEnvironment();
+  TResult CreateTextureEnvironment(const TComposerCreateInfo& createInfo);
 
   void UpdatePixelShaderData(const TComposerPixelShaderData& data);
 

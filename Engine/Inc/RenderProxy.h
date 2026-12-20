@@ -15,7 +15,7 @@ public:
 
   CRenderProxy();
 
-  TResult Initialize(const rhi::TCreateInfo& createInfo);
+  TResult Initialize(const render::TRendererCreateInfo& createInfo);
 
   void RenderFrame(const float engineTime);
   render::CFrameInput& GetFrameInput() { return m_frameInput; }

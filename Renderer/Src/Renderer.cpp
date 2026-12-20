@@ -14,15 +14,15 @@ CRenderer::CRenderer()
 {
 }
 
-TResult CRenderer::Initialize(const rhi::TCreateInfo& createInfo)
+TResult CRenderer::Initialize(const TRendererCreateInfo& createInfo)
 {
-  CGE_TRY(m_backend.Initialize(createInfo));
+  CGE_TRY(m_backend.Initialize(createInfo.m_backendCreateInfo));
   CGE_MILESTONE("backend created...");
 
   CGE_TRY(m_renderGraph.Initialize());
   CGE_MILESTONE("renderGraph created...");
 
-  CGE_TRY(m_composer.Initialize());
+  CGE_TRY(m_composer.Initialize(createInfo.m_composerCreateInfo));
   CGE_MILESTONE("composer created...");
 
   return TResult::Okay();

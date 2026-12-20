@@ -35,6 +35,7 @@ struct TInstanceCreateInfo final
   TWindowCreateInfo      m_windowCreateInfo;
   EBackend               m_backend = EBackend::DX11;
   std::unique_ptr<IGame> m_pGame;
+  std::filesystem::path  m_environmentMapFilename;
 };
 
 //---------------------------------------------------

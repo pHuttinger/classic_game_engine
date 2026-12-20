@@ -13,13 +13,25 @@
 
 namespace cge::render
 {
+//----------------------------------------------------
+// TRendererCreateInfo
+//----------------------------------------------------
+struct TRendererCreateInfo final
+{
+  rhi::TCreateInfo    m_backendCreateInfo;
+  TComposerCreateInfo m_composerCreateInfo;
+};
+
+//----------------------------------------------------
+// CRenderer
+//----------------------------------------------------
 class CRenderer final
 {
 public:
 
   CRenderer();
 
-  TResult Initialize(const rhi::TCreateInfo& createInfo);
+  TResult Initialize(const TRendererCreateInfo& createInfo);
   void RenderFrame(const CFrameInput& input);
 
   CBackend&         GetBackend()         { return m_backend;         }

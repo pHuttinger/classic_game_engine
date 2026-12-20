@@ -16,9 +16,9 @@ Texture2D textureAlbedo      : register(t1);
 Texture2D textureNormal      : register(t2);
 Texture2D textureMaterial    : register(t3);
 //----------------------------------------------------
-// GeometryPass
+// ShadowPass
 //----------------------------------------------------
-Texture2D textureShadowPass  : register(t4);
+Texture2D textureShadow      : register(t4);
 //----------------------------------------------------
 // Composer (LightningPass)
 //----------------------------------------------------
@@ -148,6 +148,10 @@ float3 SampleEnvironment(float3 dir, float roughness)
 //----------------------------------------------------
 float SampleShadow(float3 worldPos)
 {
+	uint w, h;
+	textureShadow.GetDimensions(w, h);
+	float2 texelSize = 1.0f / float2(w, h);
+  
 	float4 lightPos = mul(float4(worldPos, 1.0f), data.m_lightViewProj);
 	float3 proj = lightPos.xyz / lightPos.w;
 
@@ -165,8 +169,8 @@ float SampleShadow(float3 worldPos)
 	{
 		for (int x = -1; x <= 1; ++x)
 		{
-			float2 offset = float2(x, y) * 1.0f / data.m_shadowTexelSize;
-			lit += textureShadowPass.SampleCmpLevelZero(samplerShadow, uv + offset, depth);
+			float2 offset = float2(x, y) * 1.0f / texelSize;
+			lit += textureShadow.SampleCmpLevelZero(samplerShadow, uv + offset, depth);
 		}
 	}
 

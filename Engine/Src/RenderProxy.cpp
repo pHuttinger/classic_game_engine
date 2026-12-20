@@ -10,7 +10,7 @@ CRenderProxy::CRenderProxy()
 {
 }
 
-TResult CRenderProxy::Initialize(const rhi::TCreateInfo& createInfo)
+TResult CRenderProxy::Initialize(const render::TRendererCreateInfo& createInfo)
 {
   CGE_TRY(m_renderer.Initialize(createInfo));
 

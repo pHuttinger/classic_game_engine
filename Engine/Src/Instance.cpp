@@ -65,7 +65,18 @@ TResult CInstance::CreateRenderProxy(const TInstanceCreateInfo& createInfo)
     .m_height     = createInfo.m_windowCreateInfo.m_height, 
   };
 
-  CGE_TRY(m_renderProxy.Initialize(backendCreateInfo));
+  render::TComposerCreateInfo composerCreateInfo
+  {
+    .m_environmentMapFilename = createInfo.m_environmentMapFilename
+  };
+
+  render::TRendererCreateInfo rendererCreateInfo
+  {
+    .m_backendCreateInfo  = backendCreateInfo,
+    .m_composerCreateInfo = composerCreateInfo,
+  };
+
+  CGE_TRY(m_renderProxy.Initialize(rendererCreateInfo));
 
   return TResult::Okay();
 }
@@ -92,6 +103,9 @@ TResult CInstance::CreateInfoFromIniFile(const std::filesystem::path& filename, 
   constexpr const char* ENGINE_BACKEND_KEY    = "backend";
   constexpr const char* ENGINE_BACKEND_OPENGL = "OpenGL";
 
+  constexpr const char* GAME_SECTION = "GAME";
+  constexpr const char* GAME_ENV_MAP_KEY = "environmentMap";
+
   cge::filesystem::CIniFile iniFile;
   CGE_TRY(iniFile.Read(filename));
 
@@ -116,8 +130,9 @@ TResult CInstance::CreateInfoFromIniFile(const std::filesystem::path& filename, 
 
   createInfo =
   {
-    .m_windowCreateInfo = windowCreateInfo,
-    .m_backend          = backend,
+    .m_windowCreateInfo       = windowCreateInfo,
+    .m_backend                = backend,
+    .m_environmentMapFilename = iniFile.GetStringValue(GAME_ENV_MAP_KEY, GAME_SECTION),
   };
 
   return TResult::Okay();

@@ -18,7 +18,7 @@ CComposer::CComposer(CBackend& backend)
 {
 }
 
-TResult CComposer::Initialize()
+TResult CComposer::Initialize(const TComposerCreateInfo& createInfo)
 {
   CGE_TRY(CreateSamplerEnvironment());
   CGE_TRY(CreateSamplerShadowPass());
@@ -29,7 +29,7 @@ TResult CComposer::Initialize()
   CGE_TRY(CreateVertexDescriptor());
   CGE_TRY(CreateRasterizerState());
   CGE_TRY(CreatePixelShaderBuffer());
-  CGE_TRY(CreateTextureEnvironment());
+  CGE_TRY(CreateTextureEnvironment(createInfo));
 
   return TResult::Okay();
 }
@@ -187,21 +187,19 @@ TResult CComposer::CreatePixelShaderBuffer()
   return TResult::Okay();
 }
 
-TResult CComposer::CreateTextureEnvironment()
+TResult CComposer::CreateTextureEnvironment(const TComposerCreateInfo& createInfo)
 {
-  const std::string textureName = "./environment.jpg";
-
   filesystem::CImageLoader imageLoader;
   filesystem::TImageData imageData;
-  imageLoader.Load(textureName, imageData);
+  imageLoader.Load(createInfo.m_environmentMapFilename, imageData);
 
-  rhi::TTextureCreateInfo createInfo
+  rhi::TTextureCreateInfo textureCreateInfo
   {
-    .m_textureName = textureName,
+    .m_textureName = createInfo.m_environmentMapFilename.string(),
     .m_imageData   = imageData,
   };
 
-  CGE_TRY(m_backend.GetInstance().CreateTexture(createInfo, m_renderResources.m_pTextureEnvironment));
+  CGE_TRY(m_backend.GetInstance().CreateTexture(textureCreateInfo, m_renderResources.m_pTextureEnvironment));
   imageData.Release();
   return TResult::Okay();
 }
