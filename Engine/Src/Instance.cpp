@@ -65,7 +65,7 @@ TResult CInstance::CreateRenderProxy(const TInstanceCreateInfo& createInfo)
     .m_height     = createInfo.m_windowCreateInfo.m_height, 
   };
 
-  render::TComposerCreateInfo composerCreateInfo
+  render::TLightingPassCreateInfo composerCreateInfo
   {
     .m_environmentMapFilename = createInfo.m_environmentMapFilename
   };

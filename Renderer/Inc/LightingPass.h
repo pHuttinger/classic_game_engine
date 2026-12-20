@@ -6,14 +6,14 @@
 
 #include "Backend.h"
 #include "RenderGraph.h"
-#include "../Shader/Composer/ComposerSharedResources.h"
+#include "../Shader/LightingPass/LightingPassSharedResources.h"
 
 namespace cge::render
 {
 //----------------------------------------------------
-// TComposerRenderResources
+// TLightingPassRenderResources
 //----------------------------------------------------
-struct TComposerRenderResources final
+struct TLightingPassRenderResources final
 {
   std::unique_ptr<rhi::IVertexShader>     m_pVertexShader;
   std::unique_ptr<rhi::IPixelShader>      m_pPixelShader;
@@ -30,42 +30,42 @@ struct TComposerRenderResources final
 };
 
 //----------------------------------------------------
-// TComposerVertex
+// TLightingPassVertex
 //----------------------------------------------------
-struct TComposerVertex final
+struct TLightingPassVertex final
 {
   glm::vec2 m_position;
   glm::vec2 m_texcoord;
 };
 
 //----------------------------------------------------
-// TComposerInput
+// TLightingPassInput
 //----------------------------------------------------
-struct TComposerInput final
+struct TLightingPassInput final
 {
   std::vector<rhi::IShaderView*> m_channels;
-  TComposerPixelShaderData*      m_pPixelShaderData = nullptr;
+  TLightingPassPixelShaderData*  m_pPixelShaderData = nullptr;
 };
 
 //----------------------------------------------------
-// TComposerCreateInfo
+// TLightingPassCreateInfo
 //----------------------------------------------------
-struct TComposerCreateInfo final
+struct TLightingPassCreateInfo final
 {
   std::filesystem::path m_environmentMapFilename;
 };
 
 //----------------------------------------------------
-// CComposer
+// CLightingPass
 //----------------------------------------------------
-class CComposer final
+class CLightingPass final
 {
 public:
 
-  CComposer(CBackend& backend);
+  CLightingPass(CBackend& backend);
 
-  TResult Initialize(const TComposerCreateInfo& createInfo);
-  void ComposeFrame(const TComposerInput& input);
+  TResult Initialize(const TLightingPassCreateInfo& createInfo);
+  void ComposeFrame(const TLightingPassInput& input);
 
 private:
 
@@ -78,11 +78,11 @@ private:
   TResult CreateSamplerShadowPass();
   TResult CreateRasterizerState();
   TResult CreatePixelShaderBuffer();
-  TResult CreateTextureEnvironment(const TComposerCreateInfo& createInfo);
+  TResult CreateTextureEnvironment(const TLightingPassCreateInfo& createInfo);
 
-  void UpdatePixelShaderData(const TComposerPixelShaderData& data);
+  void UpdatePixelShaderData(const TLightingPassPixelShaderData& data);
 
   CBackend& m_backend;
-  TComposerRenderResources m_renderResources;
+  TLightingPassRenderResources m_renderResources;
 };
 }

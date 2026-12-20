@@ -2,7 +2,7 @@
 // Copyright (C) P.Huttinger 2026 - CGE game engine //
 //////////////////////////////////////////////////////
 
-#include "Composer.hlsl"
+#include "LightingPass.hlsl"
 #include "../Common/GeometryPass.hlsl"
 
 SamplerState           samplerEnvironment : register(s0);
@@ -20,7 +20,7 @@ Texture2D textureMaterial    : register(t3);
 //----------------------------------------------------
 Texture2D textureShadow      : register(t4);
 //----------------------------------------------------
-// Composer (LightningPass)
+// LightingPass
 //----------------------------------------------------
 Texture2D textureEnvironment : register(t5);
 

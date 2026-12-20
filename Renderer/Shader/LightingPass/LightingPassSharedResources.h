@@ -28,9 +28,9 @@ struct TPointLight FINAL
 };
 
 //----------------------------------------------------
-// TComposerPixelShaderData
+// TLightingPassPixelShaderData
 //----------------------------------------------------
-struct TComposerPixelShaderData FINAL
+struct TLightingPassPixelShaderData FINAL
 {
   float4x4 m_invViewProj     CPP_ONLY(= float4x4(1.0f));
   float4x4 m_lightViewProj   CPP_ONLY(= float4x4(1.0f));

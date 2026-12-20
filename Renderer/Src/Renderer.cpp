@@ -32,7 +32,7 @@ void CRenderer::RenderFrame(const CFrameInput& input)
 {
   m_backend.GetSurface().Clear(input.m_clearColor);
 
-  TComposerInput composerInput
+  TLightingPassInput composerInput
   {
     .m_channels         = m_renderGraph.Execute(input),
     .m_pPixelShaderData = &const_cast<CFrameInput&>(input).m_composerPixelShaderData,

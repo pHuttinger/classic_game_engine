@@ -7,7 +7,7 @@
 #include "DrawItem.h"
 #include "ShaderData.h"
 #include "../Shader/Common/SharedResources.h"
-#include "../Shader/Composer/ComposerSharedResources.h"
+#include "../Shader/LightingPass/LightingPassSharedResources.h"
 
 namespace cge::render
 {
@@ -47,7 +47,7 @@ private:
   glm::vec4                       m_clearColor;
   TGeometryPassVertexShaderData   m_geometryPassVertexShaderData;
   TShadowPassVertexShaderData     m_shadowPassVertexShaderData;
-  TComposerPixelShaderData        m_composerPixelShaderData;
+  TLightingPassPixelShaderData    m_composerPixelShaderData;
   std::vector<TDrawCall>          m_drawCalls;
 };
 }

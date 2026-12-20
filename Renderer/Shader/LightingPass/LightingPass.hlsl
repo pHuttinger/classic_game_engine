@@ -2,11 +2,11 @@
 // Copyright (C) P.Huttinger 2026 - CGE game engine //
 //////////////////////////////////////////////////////
 
-#include "ComposerSharedResources.h"
+#include "LightingPassSharedResources.h"
 
 cbuffer PS_CBUFFER
 {
-	TComposerPixelShaderData data;
+	TLightingPassPixelShaderData data;
 };
 
 struct VS_INPUT

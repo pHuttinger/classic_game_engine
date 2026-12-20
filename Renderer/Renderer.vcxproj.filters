@@ -16,9 +16,6 @@
     <Filter Include="Shader">
       <UniqueIdentifier>{4b6f2ca2-d196-4997-98cc-06bc50cb69ff}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Shader\Composer">
-      <UniqueIdentifier>{57f123e5-5719-43f0-a9e6-e9f2845d4488}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Shader\StaticMesh">
       <UniqueIdentifier>{4d99a53a-e959-401c-988e-806bd72b4508}</UniqueIdentifier>
     </Filter>
@@ -40,6 +37,9 @@
     <Filter Include="Shader\StaticMesh\ShadowPass">
       <UniqueIdentifier>{66534663-6682-4dfe-824a-9e02094a1799}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Shader\LightingPass">
+      <UniqueIdentifier>{57f123e5-5719-43f0-a9e6-e9f2845d4488}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Inc\Renderer.h">
@@ -60,7 +60,7 @@
     <ClInclude Include="Inc\GeometryPass.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Inc\Composer.h">
+    <ClInclude Include="Inc\LightingPass.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Inc\DrawItem.h">
@@ -71,9 +71,6 @@
     </ClInclude>
     <ClInclude Include="Inc\ShaderData.h">
       <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Shader\Composer\ComposerSharedResources.h">
-      <Filter>Shader\Composer</Filter>
     </ClInclude>
     <ClInclude Include="Shader\Common\BeginSharedResources.h">
       <Filter>Shader\Common</Filter>
@@ -86,6 +83,9 @@
     </ClInclude>
     <ClInclude Include="Inc\ShadowPass.h">
       <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Shader\LightingPass\LightingPassSharedResources.h">
+      <Filter>Shader\LightingPass</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -104,7 +104,7 @@
     <ClCompile Include="Src\GeometryPass.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Src\Composer.cpp">
+    <ClCompile Include="Src\LightingPass.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Src\DrawItem.cpp">
@@ -121,15 +121,6 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <FxCompile Include="Shader\Composer\Composer.hlsl">
-      <Filter>Shader\Composer</Filter>
-    </FxCompile>
-    <FxCompile Include="Shader\Composer\PS_Composer.hlsl">
-      <Filter>Shader\Composer</Filter>
-    </FxCompile>
-    <FxCompile Include="Shader\Composer\VS_Composer.hlsl">
-      <Filter>Shader\Composer</Filter>
-    </FxCompile>
     <FxCompile Include="Shader\Common\GeometryPass.hlsl">
       <Filter>Shader\Common</Filter>
     </FxCompile>
@@ -156,6 +147,15 @@
     </FxCompile>
     <FxCompile Include="Shader\StaticMesh\ShadowPass\SP_VS_StaticMesh.hlsl">
       <Filter>Shader\StaticMesh\ShadowPass</Filter>
+    </FxCompile>
+    <FxCompile Include="Shader\LightingPass\LightingPass.hlsl">
+      <Filter>Shader\LightingPass</Filter>
+    </FxCompile>
+    <FxCompile Include="Shader\LightingPass\PS_LightingPass.hlsl">
+      <Filter>Shader\LightingPass</Filter>
+    </FxCompile>
+    <FxCompile Include="Shader\LightingPass\VS_LightingPass.hlsl">
+      <Filter>Shader\LightingPass</Filter>
     </FxCompile>
   </ItemGroup>
 </Project>

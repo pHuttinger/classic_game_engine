@@ -6,7 +6,7 @@
 
 #include "Backend.h"
 #include "RenderGraph.h"
-#include "Composer.h"
+#include "LightingPass.h"
 #include "ResourceManager.h"
 #include "DrawItem.h"
 #include "ShaderData.h"
@@ -18,8 +18,8 @@ namespace cge::render
 //----------------------------------------------------
 struct TRendererCreateInfo final
 {
-  rhi::TCreateInfo    m_backendCreateInfo;
-  TComposerCreateInfo m_composerCreateInfo;
+  rhi::TCreateInfo        m_backendCreateInfo;
+  TLightingPassCreateInfo m_composerCreateInfo;
 };
 
 //----------------------------------------------------
@@ -42,7 +42,7 @@ private:
 
   CBackend         m_backend;
   CRenderGraph     m_renderGraph;
-  CComposer        m_composer;
+  CLightingPass    m_composer;
   CResourceManager m_resourceManager;
   CDrawItemFactory m_drawItemFactory;
 };

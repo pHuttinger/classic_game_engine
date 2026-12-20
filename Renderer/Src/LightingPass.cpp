@@ -2,7 +2,7 @@
 // Copyright (C) P.Huttinger 2026 - CGE game engine //
 //////////////////////////////////////////////////////
 
-#include "../Inc/Composer.h"
+#include "../Inc/LightingPass.h"
 
 namespace cge::render
 {
@@ -10,15 +10,15 @@ constexpr const size_t PLANE_INDEX_COUNT           = 6U;
 constexpr const size_t PS_CBUFFER_SLOT             = 0U;
 constexpr const size_t PS_CHANNELS_SLOT            = 0U;
 constexpr const size_t PS_TEXTURE_ENVIRONMENT_SLOT = 5U;
-constexpr const char*  COMPOSER_VERTEX_SHADER_NAME = "VS_Composer";
-constexpr const char*  COMPOSER_PIXEL_SHADER_NAME  = "PS_Composer";
+constexpr const char*  COMPOSER_VERTEX_SHADER_NAME = "VS_LightingPass";
+constexpr const char*  COMPOSER_PIXEL_SHADER_NAME  = "PS_LightingPass";
 
-CComposer::CComposer(CBackend& backend)
+CLightingPass::CLightingPass(CBackend& backend)
   : m_backend(backend)
 {
 }
 
-TResult CComposer::Initialize(const TComposerCreateInfo& createInfo)
+TResult CLightingPass::Initialize(const TLightingPassCreateInfo& createInfo)
 {
   CGE_TRY(CreateSamplerEnvironment());
   CGE_TRY(CreateSamplerShadowPass());
@@ -34,7 +34,7 @@ TResult CComposer::Initialize(const TComposerCreateInfo& createInfo)
   return TResult::Okay();
 }
 
-void CComposer::ComposeFrame(const TComposerInput& input)
+void CLightingPass::ComposeFrame(const TLightingPassInput& input)
 {
   m_backend.GetSurface().SetAsRenderTarget();
   m_backend.GetSurface().SetDefaultViewport();
@@ -55,7 +55,7 @@ void CComposer::ComposeFrame(const TComposerInput& input)
   m_backend.GetPipeline().DrawIndexed(PLANE_INDEX_COUNT);
 }
 
-TResult CComposer::CreateVertexShader()
+TResult CLightingPass::CreateVertexShader()
 {
   rhi::TVertexShaderCreateInfo createInfo
   {
@@ -66,7 +66,7 @@ TResult CComposer::CreateVertexShader()
   return TResult::Okay();
 }
 
-TResult CComposer::CreatePixelShader()
+TResult CLightingPass::CreatePixelShader()
 {
   rhi::TPixelShaderCreateInfo createInfo
   {
@@ -77,7 +77,7 @@ TResult CComposer::CreatePixelShader()
   return TResult::Okay();
 }
 
-TResult CComposer::CreateVertexDescriptor()
+TResult CLightingPass::CreateVertexDescriptor()
 {
   rhi::TVertexDescriptorCreateInfo createInfo
   {
@@ -93,14 +93,14 @@ TResult CComposer::CreateVertexDescriptor()
   return TResult::Okay();
 }
 
-TResult CComposer::CreateVertexBuffer()
+TResult CLightingPass::CreateVertexBuffer()
 {
-  TComposerVertex vertices[] =
+  TLightingPassVertex vertices[] =
   {
-    TComposerVertex(glm::vec2(-1.0f, -1.0f), glm::vec2(0.0f, 1.0f)),
-    TComposerVertex(glm::vec2(-1.0f,  1.0f), glm::vec2(0.0f, 0.0f)),
-    TComposerVertex(glm::vec2( 1.0f,  1.0f), glm::vec2(1.0f, 0.0f)),
-    TComposerVertex(glm::vec2( 1.0f, -1.0f), glm::vec2(1.0f, 1.0f)),
+    TLightingPassVertex(glm::vec2(-1.0f, -1.0f), glm::vec2(0.0f, 1.0f)),
+    TLightingPassVertex(glm::vec2(-1.0f,  1.0f), glm::vec2(0.0f, 0.0f)),
+    TLightingPassVertex(glm::vec2( 1.0f,  1.0f), glm::vec2(1.0f, 0.0f)),
+    TLightingPassVertex(glm::vec2( 1.0f, -1.0f), glm::vec2(1.0f, 1.0f)),
   };
 
   rhi::TBufferCreateInfo createInfo
@@ -109,14 +109,14 @@ TResult CComposer::CreateVertexBuffer()
     .m_bufferType = rhi::EBufferType::VertexBuffer,
     .m_size       = sizeof(vertices),
     .m_pData      = vertices,
-    .m_stride     = sizeof(TComposerVertex),
+    .m_stride     = sizeof(TLightingPassVertex),
   };
 
   CGE_TRY(m_backend.GetInstance().CreateBuffer(createInfo, m_renderResources.m_pVertexBuffer));
   return TResult::Okay();
 }
 
-TResult CComposer::CreateIndexBuffer()
+TResult CLightingPass::CreateIndexBuffer()
 {
   uint32_t indices[] =
   {
@@ -136,7 +136,7 @@ TResult CComposer::CreateIndexBuffer()
   return TResult::Okay();
 }
 
-TResult CComposer::CreateSamplerEnvironment()
+TResult CLightingPass::CreateSamplerEnvironment()
 {
   rhi::TSamplerCreateInfo createInfo
   {
@@ -148,7 +148,7 @@ TResult CComposer::CreateSamplerEnvironment()
   return TResult::Okay();
 }
 
-TResult CComposer::CreateSamplerShadowPass()
+TResult CLightingPass::CreateSamplerShadowPass()
 {
   rhi::TSamplerCreateInfo createInfo
   {
@@ -161,7 +161,7 @@ TResult CComposer::CreateSamplerShadowPass()
   return TResult::Okay();
 }
 
-TResult CComposer::CreateRasterizerState()
+TResult CLightingPass::CreateRasterizerState()
 {
   rhi::TRasterizerStateCreateInfo createInfo
   {
@@ -174,20 +174,20 @@ TResult CComposer::CreateRasterizerState()
   return TResult::Okay();
 }
 
-TResult CComposer::CreatePixelShaderBuffer()
+TResult CLightingPass::CreatePixelShaderBuffer()
 {
   rhi::TBufferCreateInfo createInfo
   {
     .m_usage      = rhi::EBufferUsage::Default,
     .m_bufferType = rhi::EBufferType::ConstantBuffer,
-    .m_size       = sizeof(TComposerPixelShaderData),
+    .m_size       = sizeof(TLightingPassPixelShaderData),
   };
 
   CGE_TRY(m_backend.GetInstance().CreateBuffer(createInfo, m_renderResources.m_pPixelShaderBuffer));
   return TResult::Okay();
 }
 
-TResult CComposer::CreateTextureEnvironment(const TComposerCreateInfo& createInfo)
+TResult CLightingPass::CreateTextureEnvironment(const TLightingPassCreateInfo& createInfo)
 {
   filesystem::CImageLoader imageLoader;
   filesystem::TImageData imageData;
@@ -204,7 +204,7 @@ TResult CComposer::CreateTextureEnvironment(const TComposerCreateInfo& createInf
   return TResult::Okay();
 }
 
-void CComposer::UpdatePixelShaderData(const TComposerPixelShaderData& data)
+void CLightingPass::UpdatePixelShaderData(const TLightingPassPixelShaderData& data)
 {
   rhi::TBufferUpdateInfo updateInfo
   {
