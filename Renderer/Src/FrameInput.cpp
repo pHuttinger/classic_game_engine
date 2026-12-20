@@ -18,7 +18,7 @@ namespace cge::render
 CFrameInput::CFrameInput()
 {
   m_clearColor = DEFAULT_CLEAR_COLOR;
-  m_composerPixelShaderData.m_fogColor = m_clearColor;
+  m_lightingPassPixelShaderData.m_fogColor = m_clearColor;
 }
 
 void CFrameInput::Reset()
@@ -33,7 +33,7 @@ void CFrameInput::AddDrawCall(const TDrawCall& drawCall)
 
 void CFrameInput::SetCameraPosition(const glm::vec3& position)
 {
-  m_composerPixelShaderData.m_cameraPosition = position;
+  m_lightingPassPixelShaderData.m_cameraPosition = position;
 }
 
 void CFrameInput::SetViewProjection(const glm::mat4& viewProjection)
@@ -43,25 +43,25 @@ void CFrameInput::SetViewProjection(const glm::mat4& viewProjection)
 
 void CFrameInput::SetSunViewProjection(const glm::mat4& viewProjection)
 {
-  m_composerPixelShaderData.m_lightViewProj     =
+  m_lightingPassPixelShaderData.m_lightViewProj =
   m_shadowPassVertexShaderData.m_viewProjection =
   glm::transpose(viewProjection)                ;
 }
 
 void CFrameInput::SetInvertedViewProjection(const glm::mat4& invViewProjection)
 {
-  m_composerPixelShaderData.m_invViewProj = glm::transpose(invViewProjection);
+  m_lightingPassPixelShaderData.m_invViewProj = glm::transpose(invViewProjection);
 }
 
 void CFrameInput::SetPointLights(const std::vector<TPointLight>& lights)
 {
   size_t copySize = std::min(lights.size(), static_cast<size_t>(CGE_MAX_POINT_LIGHTS));
-  memcpy(m_composerPixelShaderData.m_pointLights, lights.data(), sizeof(TPointLight) * copySize);
-  m_composerPixelShaderData.m_pointLightCount = lights.size();
+  memcpy(m_lightingPassPixelShaderData.m_pointLights, lights.data(), sizeof(TPointLight) * copySize);
+  m_lightingPassPixelShaderData.m_pointLightCount = lights.size();
 }
 
 void CFrameInput::SetShadowTexelSize(const float texelSize)
 {
-  m_composerPixelShaderData.m_shadowTexelSize = texelSize;
+  m_lightingPassPixelShaderData.m_shadowTexelSize = texelSize;
 }
 }

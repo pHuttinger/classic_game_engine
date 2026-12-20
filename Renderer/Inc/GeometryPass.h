@@ -19,13 +19,14 @@ public:
 
   TResult Initialize();
 
-  std::span<rhi::IShaderView*> Execute(const CFrameInput& input) override;
+  void Execute(const CFrameInput& input) override;
 
 private:
 
-  TResult CreateRenderTarget(std::unique_ptr<rhi::IRenderTarget>& renderTarget);
+  TResult CreateRenderTarget(std::unique_ptr<rhi::IRenderTarget>& renderTarget, std::unique_ptr<rhi::IShaderView>& shaderView);
   TResult CreateDepthBuffer();
   void CreateShaderViewFromDepthBuffer();
+  void RegisterShaderViews();
   TResult CreateVertexShaderData();
   void SetVertexShaderData(const TGeometryPassVertexShaderData& data);
   void Draw(const TDrawCall& drawCall);
@@ -39,10 +40,12 @@ private:
   std::unique_ptr<rhi::IRenderTarget> m_pRenderTarget_Normal;
   std::unique_ptr<rhi::IRenderTarget> m_pRenderTarget_Material;
   std::vector<rhi::IRenderTarget*>    m_renderTargets;
+  
+  std::unique_ptr<rhi::IShaderView> m_pShaderView_Albedo;
+  std::unique_ptr<rhi::IShaderView> m_pShaderView_Normal;
+  std::unique_ptr<rhi::IShaderView> m_pShaderView_Material;
+  std::unique_ptr<rhi::IShaderView> m_pShaderView_Depth;
 
   std::unique_ptr<rhi::IBuffer> m_pVertexShaderData;
-
-  std::vector<std::unique_ptr<rhi::IShaderView>> m_shaderViewsStorage;
-  std::vector<rhi::IShaderView*>                 m_shaderViewsOutput;
 };
 }

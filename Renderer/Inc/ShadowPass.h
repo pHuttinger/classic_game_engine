@@ -19,7 +19,7 @@ public:
 
   TResult Initialize();
 
-  std::span<rhi::IShaderView*> Execute(const CFrameInput& input) override;
+  void Execute(const CFrameInput& input) override;
 
 private:
 
@@ -35,8 +35,7 @@ private:
   CRenderer&                                     m_renderer;
   std::unique_ptr<rhi::IDepthBuffer>             m_pDepthBuffer;
   std::unique_ptr<rhi::IBuffer>                  m_pVertexShaderData;
-  std::vector<std::unique_ptr<rhi::IShaderView>> m_shaderViewsStorage;
-  std::vector<rhi::IShaderView*>                 m_shaderViewsOutput;
-  uint16_t                                       m_viewSize = 800U;
+  std::unique_ptr<rhi::IShaderView>              m_pShaderView;
+  uint16_t                                       m_viewSize = 540U;
 };
 }

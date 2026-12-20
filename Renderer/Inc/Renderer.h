@@ -19,7 +19,7 @@ namespace cge::render
 struct TRendererCreateInfo final
 {
   rhi::TCreateInfo        m_backendCreateInfo;
-  TLightingPassCreateInfo m_composerCreateInfo;
+  TLightingPassCreateInfo m_lightingPassCreateInfo;
 };
 
 //----------------------------------------------------
@@ -37,12 +37,14 @@ public:
   CBackend&         GetBackend()         { return m_backend;         }
   CResourceManager& GetResourceManager() { return m_resourceManager; }
   CDrawItemFactory& GetDrawItemFactory() { return m_drawItemFactory; }
+  CRenderGraph&     GetRenderGraph()     { return m_renderGraph;     }
 
 private:
 
+  TResult InitializeRenderGraph(const TRendererCreateInfo& createInfo);
+
   CBackend         m_backend;
   CRenderGraph     m_renderGraph;
-  CLightingPass    m_composer;
   CResourceManager m_resourceManager;
   CDrawItemFactory m_drawItemFactory;
 };

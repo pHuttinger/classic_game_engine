@@ -5,6 +5,7 @@
 #include "../Inc/RenderGraph.h"
 #include "../Inc/GeometryPass.h"
 #include "../Inc/ShadowPass.h"
+#include "../Inc/LightingPass.h"
 
 namespace cge::render
 {
@@ -13,23 +14,44 @@ CRenderGraph::CRenderGraph(CRenderer& renderer)
 {
 }
 
-TResult CRenderGraph::Initialize()
+TResult CRenderGraph::Initialize(const TRenderGraphCreateInfo& createInfo)
 {
-  CGE_TRY(CreatePass<CGeometryPass>());
-  CGE_TRY(CreatePass<CShadowPass>());
+  CGE_TRY(CreateGeometryPass());
+  CGE_TRY(CreateShadowPass());
+  CGE_TRY(CreateLightingPass(createInfo.m_lightingPassCreateInfo));
 
   return TResult::Okay();
 }
 
-std::vector<rhi::IShaderView*> CRenderGraph::Execute(const CFrameInput& input) const
+void CRenderGraph::Execute(const CFrameInput& input) const
 {
-  std::vector<rhi::IShaderView*> output;
   for (auto& renderPass : m_renderPasses)
   {
-    std::span<rhi::IShaderView*> renderPassOutput = renderPass->Execute(input);
-    output.insert(output.end(), renderPassOutput.begin(), renderPassOutput.end());
+    renderPass->Execute(input);
   }
+}
 
-  return output;
+TResult CRenderGraph::CreateGeometryPass()
+{
+  auto pPass = std::make_unique<CGeometryPass>(m_renderer);
+  CGE_TRY(pPass->Initialize());
+  m_renderPasses.push_back(std::move(pPass));
+  return TResult::Okay();
+}
+
+TResult CRenderGraph::CreateShadowPass()
+{
+  auto pPass = std::make_unique<CShadowPass>(m_renderer);
+  CGE_TRY(pPass->Initialize());
+  m_renderPasses.push_back(std::move(pPass));
+  return TResult::Okay();
+}
+
+TResult CRenderGraph::CreateLightingPass(const TLightingPassCreateInfo& createInfo)
+{
+  auto pPass = std::make_unique<CLightingPass>(m_renderer);
+  CGE_TRY(pPass->Initialize(createInfo));
+  m_renderPasses.push_back(std::move(pPass));
+  return TResult::Okay();
 }
 }

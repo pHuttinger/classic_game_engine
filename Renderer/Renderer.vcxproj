@@ -172,6 +172,7 @@
     <ClInclude Include="Shader\LightingPass\LightingPassSharedResources.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Src\RenderPass.cpp" />
     <ClCompile Include="Src\ShaderData.cpp" />
     <ClCompile Include="Src\ResourceManager.cpp" />
     <ClCompile Include="Src\LightingPass.cpp" />

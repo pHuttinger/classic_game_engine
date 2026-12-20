@@ -65,15 +65,15 @@ TResult CInstance::CreateRenderProxy(const TInstanceCreateInfo& createInfo)
     .m_height     = createInfo.m_windowCreateInfo.m_height, 
   };
 
-  render::TLightingPassCreateInfo composerCreateInfo
+  render::TLightingPassCreateInfo lightingPassCreateInfo
   {
     .m_environmentMapFilename = createInfo.m_environmentMapFilename
   };
 
   render::TRendererCreateInfo rendererCreateInfo
   {
-    .m_backendCreateInfo  = backendCreateInfo,
-    .m_composerCreateInfo = composerCreateInfo,
+    .m_backendCreateInfo      = backendCreateInfo,
+    .m_lightingPassCreateInfo = lightingPassCreateInfo,
   };
 
   CGE_TRY(m_renderProxy.Initialize(rendererCreateInfo));

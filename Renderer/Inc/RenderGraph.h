@@ -11,27 +11,36 @@ namespace cge::render
 {
 class CRenderer;
 
+//----------------------------------------------------
+// TRenderGraphCreateInfo
+//----------------------------------------------------
+struct TRenderGraphCreateInfo final
+{
+  TLightingPassCreateInfo m_lightingPassCreateInfo;
+};
+
+//----------------------------------------------------
+// CRenderGraph
+//----------------------------------------------------
 class CRenderGraph final
 {
 public:
 
   CRenderGraph(CRenderer& renderer);
 
-  TResult Initialize();
+  TResult Initialize(const TRenderGraphCreateInfo& createInfo);
+  void Execute(const CFrameInput& input) const;
 
-  std::vector<rhi::IShaderView*> Execute(const CFrameInput& input) const;
+  CPassRegistration& GetPassRegistration() { return m_passRegistration; }
 
 private:
 
-  template <typename PASSTYPE> TResult CreatePass()
-  {
-    auto renderPass = std::make_unique<PASSTYPE>(m_renderer);
-    CGE_TRY(renderPass->Initialize());
-    m_renderPasses.push_back(std::move(renderPass));
-    return TResult::Okay();
-  }
+  TResult CreateGeometryPass();
+  TResult CreateShadowPass();
+  TResult CreateLightingPass(const TLightingPassCreateInfo& createInfo);
 
   CRenderer& m_renderer;
   std::vector<std::unique_ptr<IRenderPass>> m_renderPasses;
+  CPassRegistration m_passRegistration;
 };
 }

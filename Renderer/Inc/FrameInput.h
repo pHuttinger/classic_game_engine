@@ -28,6 +28,7 @@ class CFrameInput final
 friend class CRenderer;
 friend class CGeometryPass;
 friend class CShadowPass;
+friend class CLightingPass;
 
 public:
 
@@ -47,7 +48,7 @@ private:
   glm::vec4                       m_clearColor;
   TGeometryPassVertexShaderData   m_geometryPassVertexShaderData;
   TShadowPassVertexShaderData     m_shadowPassVertexShaderData;
-  TLightingPassPixelShaderData    m_composerPixelShaderData;
+  TLightingPassPixelShaderData    m_lightingPassPixelShaderData;
   std::vector<TDrawCall>          m_drawCalls;
 };
 }

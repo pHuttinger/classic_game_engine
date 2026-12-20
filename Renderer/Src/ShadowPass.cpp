@@ -24,7 +24,7 @@ TResult CShadowPass::Initialize()
   return TResult::Okay();
 }
 
-std::span<rhi::IShaderView*> CShadowPass::Execute(const CFrameInput& input)
+void CShadowPass::Execute(const CFrameInput& input)
 {
   m_pDepthBuffer->Clear();
 
@@ -36,8 +36,6 @@ std::span<rhi::IShaderView*> CShadowPass::Execute(const CFrameInput& input)
   {
     Draw(drawCall);
   }
-
-  return m_shaderViewsOutput;
 }
 
 TResult CShadowPass::CreateDepthBuffer()
@@ -58,8 +56,10 @@ TResult CShadowPass::CreateDepthBuffer()
 
 void CShadowPass::CreateShaderViewFromDepthBuffer()
 {
-  m_shaderViewsStorage.push_back(m_pDepthBuffer->CreateShaderView());
-  m_shaderViewsOutput.push_back(m_shaderViewsStorage.back().get());
+  m_pShaderView = m_pDepthBuffer->CreateShaderView();
+
+  CPassRegistration& passRegistration = m_renderer.GetRenderGraph().GetPassRegistration();
+  passRegistration.RegisterPass(SHADER_VIEW_SHADOW_NAME, m_pShaderView.get());
 }
 
 TResult CShadowPass::CreateVertexShaderData()

@@ -4,8 +4,8 @@
 
 #pragma once
 
-#include "Backend.h"
-#include "RenderGraph.h"
+#include "Renderer.h"
+#include "RenderPass.h"
 #include "../Shader/LightingPass/LightingPassSharedResources.h"
 
 namespace cge::render
@@ -48,27 +48,20 @@ struct TLightingPassInput final
 };
 
 //----------------------------------------------------
-// TLightingPassCreateInfo
-//----------------------------------------------------
-struct TLightingPassCreateInfo final
-{
-  std::filesystem::path m_environmentMapFilename;
-};
-
-//----------------------------------------------------
 // CLightingPass
 //----------------------------------------------------
-class CLightingPass final
+class CLightingPass final : public IRenderPass
 {
 public:
 
-  CLightingPass(CBackend& backend);
+  CLightingPass(CRenderer& renderer);
 
   TResult Initialize(const TLightingPassCreateInfo& createInfo);
-  void ComposeFrame(const TLightingPassInput& input);
+  void Execute(const CFrameInput& input) override;
 
 private:
 
+  TResult InitializeShaderViews();
   TResult CreateVertexShader();
   TResult CreatePixelShader();
   TResult CreateVertexDescriptor();
@@ -82,7 +75,8 @@ private:
 
   void UpdatePixelShaderData(const TLightingPassPixelShaderData& data);
 
-  CBackend& m_backend;
-  TLightingPassRenderResources m_renderResources;
+  CRenderer&                     m_renderer;
+  TLightingPassRenderResources   m_renderResources;
+  std::vector<rhi::IShaderView*> m_shaderViews;
 };
 }
