@@ -147,11 +147,7 @@ float3 SampleEnvironment(float3 dir, float roughness)
 // Liefert 1.0 = voll beleuchtet, 0.0 = im Schatten
 //----------------------------------------------------
 float SampleShadow(float3 worldPos)
-{
-	uint w, h;
-	textureShadow.GetDimensions(w, h);
-	float2 texelSize = 1.0f / float2(w, h);
-  
+{  
 	float4 lightPos = mul(float4(worldPos, 1.0f), data.m_lightViewProj);
 	float3 proj = lightPos.xyz / lightPos.w;
 
@@ -169,7 +165,7 @@ float SampleShadow(float3 worldPos)
 	{
 		for (int x = -1; x <= 1; ++x)
 		{
-			float2 offset = float2(x, y) * 1.0f / texelSize;
+			float2 offset = float2(x, y) * 1.0f / float2(data.m_shadowTexelSize, data.m_shadowTexelSize);
 			lit += textureShadow.SampleCmpLevelZero(samplerShadow, uv + offset, depth);
 		}
 	}

@@ -44,7 +44,7 @@ struct TComposerPixelShaderData FINAL
   float    m_lightIntensity  CPP_ONLY(= DEFAULT_LIGHT_INTENSITY);
   float    m_shadowBias      CPP_ONLY(= DEFAULT_SHADOW_BIAS);
   float    m_shadowStrength  CPP_ONLY(= DEFAULT_SHADOW_STRENGTH);
-  PADDING(0)
+  float    m_shadowTexelSize CPP_ONLY(= 1.0f / 540.0f);
   PADDING(1)
 
   TPointLight m_pointLights[CGE_MAX_POINT_LIGHTS];

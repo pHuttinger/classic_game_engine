@@ -14,7 +14,9 @@ public:
 
   CSun(const TCameraCreateInfo& createInfo);
 
-  const glm::mat4 GetViewProjection() const;
+  glm::mat4 GetViewProjection() const;
+  uint16_t GetViewSize() const;
+  float GetTexelSize() const;
 
 private:
 

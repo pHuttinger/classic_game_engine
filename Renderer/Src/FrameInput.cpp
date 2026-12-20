@@ -59,4 +59,9 @@ void CFrameInput::SetPointLights(const std::vector<TPointLight>& lights)
   memcpy(m_composerPixelShaderData.m_pointLights, lights.data(), sizeof(TPointLight) * copySize);
   m_composerPixelShaderData.m_pointLightCount = lights.size();
 }
+
+void CFrameInput::SetShadowTexelSize(const float texelSize)
+{
+  m_composerPixelShaderData.m_shadowTexelSize = texelSize;
+}
 }

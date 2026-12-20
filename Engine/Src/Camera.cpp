@@ -18,7 +18,7 @@ CTransform& CCamera::GetTransform()
   return m_transform;
 }
 
-const glm::mat4 CCamera::GetViewMatrix() const
+glm::mat4 CCamera::GetViewMatrix() const
 {
   glm::mat4 rotationMatrix = glm::mat4_cast(m_transform.GetRotationConst());
   glm::vec3 position       = m_transform.GetPositionConst();
@@ -30,7 +30,7 @@ const glm::mat4 CCamera::GetViewMatrix() const
   return glm::lookAtRH(position, target, up);
 }
 
-const glm::mat4 CCamera::GetProjectionMatrix() const
+glm::mat4 CCamera::GetProjectionMatrix() const
 {
   float aspect    = m_createInfo.m_viewportSize.x / m_createInfo.m_viewportSize.y;
   float fov       = glm::radians(m_createInfo.m_fov);
@@ -40,7 +40,7 @@ const glm::mat4 CCamera::GetProjectionMatrix() const
   return glm::perspectiveRH_ZO(fov, aspect, nearPlane, farPlane);
 }
 
-const glm::mat4 CCamera::GetOrthoProjectionMatrix() const
+glm::mat4 CCamera::GetOrthoProjectionMatrix() const
 {
   float aspect = m_createInfo.m_viewportSize.x / m_createInfo.m_viewportSize.y;
   float h      = m_createInfo.m_orthoSize;
@@ -49,12 +49,12 @@ const glm::mat4 CCamera::GetOrthoProjectionMatrix() const
   return glm::orthoRH_ZO(-w, w, -h, h, m_createInfo.m_nearPlane, m_createInfo.m_farPlane);
 }
 
-const glm::mat4 CCamera::GetViewProjection() const
+glm::mat4 CCamera::GetViewProjection() const
 {
   return GetProjectionMatrix() * GetViewMatrix();
 }
 
-const glm::mat4 CCamera::GetInvertedViewProjection() const
+glm::mat4 CCamera::GetInvertedViewProjection() const
 {
   return glm::inverse(GetViewProjection());
 }

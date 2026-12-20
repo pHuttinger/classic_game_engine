@@ -12,7 +12,7 @@ constexpr const float DEFAULT_FOV                    = 60.0f;
 constexpr const float DEFAULT_NEAR_PLANE             = 0.1f;
 constexpr const float DEFAULT_FAR_PLANE              = 1000.0f;
 constexpr const float DEFAULT_FRUSTUM_CULLING_RADIUS = 10.0f;
-constexpr const float DEFAULT_ORTHO_SIZE             = 20.0f;
+constexpr const float DEFAULT_ORTHO_SIZE             = 15.0f;
 
 //------------------------------------------------
 // TCameraCreateInfo
@@ -50,17 +50,19 @@ struct TFrustum final
 //------------------------------------------------
 class CCamera final
 {
+friend class CSun;
+
 public:
 
   CCamera(const TCameraCreateInfo& createInfo);
 
   CTransform& GetTransform();
 
-  const glm::mat4 GetViewMatrix() const;
-  const glm::mat4 GetProjectionMatrix() const;
-  const glm::mat4 GetOrthoProjectionMatrix() const;
-  const glm::mat4 GetViewProjection() const;
-  const glm::mat4 GetInvertedViewProjection() const;
+  glm::mat4 GetViewMatrix() const;
+  glm::mat4 GetProjectionMatrix() const;
+  glm::mat4 GetOrthoProjectionMatrix() const;
+  glm::mat4 GetViewProjection() const;
+  glm::mat4 GetInvertedViewProjection() const;
 
   bool SphereInFrustum(const glm::vec3& center, float radius) const;
 

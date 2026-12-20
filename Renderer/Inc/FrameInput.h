@@ -40,6 +40,7 @@ public:
   void SetSunViewProjection(const glm::mat4& viewProjection);
   void SetInvertedViewProjection(const glm::mat4& invViewProjection);
   void SetPointLights(const std::vector<TPointLight>& lights);
+  void SetShadowTexelSize(const float texelSize);
 
 private:
 

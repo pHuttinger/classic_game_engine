@@ -49,6 +49,7 @@ void CSceneManager::RefreshCurrentScene()
 {
   render::CFrameInput& frameInput = m_instance.GetRenderProxy().GetFrameInput();
   frameInput.SetPointLights(m_pCurrentScene->GetPointLights());
+  frameInput.SetShadowTexelSize(m_pCurrentScene->GetSun().GetTexelSize());
 }
 
 void CSceneManager::EvaluateCurrentScene()
