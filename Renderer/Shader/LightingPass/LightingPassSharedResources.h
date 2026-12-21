@@ -11,7 +11,7 @@
 CPP_ONLY(constexpr float3 DEFAULT_LIGHT_DIRECTION = glm::vec3(0.5f, 0.25f, 1.0f);)
 CPP_ONLY(constexpr float3 DEFAULT_LIGHT_COLOR     = glm::vec3(1.0f, 0.78f, 1.0f);)
 CPP_ONLY(constexpr float  DEFAULT_LIGHT_INTENSITY = 5.0f;)
-CPP_ONLY(constexpr float  DEFAULT_AMBIENT         = 0.25f;)
+CPP_ONLY(constexpr float  DEFAULT_AMBIENT         = 0.05f;)
 CPP_ONLY(constexpr float  DEFAULT_FOG_DENSITY     = 0.025f;)
 CPP_ONLY(constexpr float  DEFAULT_SHADOW_BIAS     = 0.0002f;)
 CPP_ONLY(constexpr float  DEFAULT_SHADOW_STRENGTH = 1.0f;)

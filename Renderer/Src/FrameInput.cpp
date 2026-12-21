@@ -4,14 +4,7 @@
 
 #include "../Inc/FrameInput.h"
 
-/*
-glm::vec4(0.45f, 0.65f, 0.90f, 1.0f)  // klarer 90er-Himmel, passt zu Low-Poly
-glm::vec4(0.98f, 0.65f, 0.45f, 1.0f)  // warmer Sonnenuntergang
-glm::vec4(0.08f, 0.06f, 0.20f, 1.0f)  // Synthwave-Dämmerung, dunkles Violett
-glm::vec4(0.04f, 0.08f, 0.14f, 1.0f)  // tiefe Nacht mit leichtem Blau
-glm::vec4(0.55f, 0.62f, 0.70f, 1.0f)  // diesiges Blaugrau, ideal mit Fog
-*/
-constexpr glm::vec4 DEFAULT_CLEAR_COLOR = glm::vec4(0.08f, 0.06f, 0.20f, 1.0f);
+constexpr glm::vec4 DEFAULT_CLEAR_COLOR = glm::vec4(0.45f, 0.65f, 0.90f, 1.0f);
 
 namespace cge::render
 {
