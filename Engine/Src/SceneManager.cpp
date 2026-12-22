@@ -82,14 +82,14 @@ void CSceneManager::EvaluateActor(CActor* pActor, const glm::mat4& parentModel)
     EvaluateActor(pChild, model);
   }
 
-  for (const TStaticMeshInstance& staticMeshContext : pActor->GetStaticMeshes())
+  if (const TStaticMeshInstance* staticMesh = pActor->GetStaticMeshInstance(); staticMesh != nullptr)
   {
-    EvaluateStaticMesh(model, staticMeshContext);
+    EvaluateStaticMesh(model, *staticMesh);
   }
 
-  for (const TSkinnedMeshInstance& skinnedMeshContext : pActor->GetSkinnedMeshes())
+  if (const TSkinnedMeshInstance* skinnedMesh = pActor->GetSkinnedMeshInstance(); skinnedMesh != nullptr)
   {
-    EvaluateSkinnedMesh(model, skinnedMeshContext);
+    EvaluateSkinnedMesh(model, *skinnedMesh);
   }
 }
 

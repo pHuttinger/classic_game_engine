@@ -140,7 +140,6 @@ struct TMeshModel final
   std::vector<TVertexModel>           m_vertices;
   std::vector<uint32_t>               m_indices;
   std::vector<TTexture>               m_textures;
-  std::shared_ptr<TAnimationContext>  m_pAnimationContext;
 };
 
 //----------------------------------------------------
@@ -148,6 +147,7 @@ struct TMeshModel final
 //----------------------------------------------------
 struct TActorModel final
 {
-  std::vector<TMeshModel> m_meshModels;
+  std::vector<TMeshModel>             m_meshModels;
+  std::shared_ptr<TAnimationContext>  m_pAnimationContext;
 };
 }

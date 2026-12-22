@@ -182,9 +182,9 @@ TResult CAssetManager::CreateSkinnedMesh(TSkinnedMeshCreateInfo& createInfo, CSk
   return TResult::Okay();
 }
 
-TResult CAssetManager::CreateSkinnedMesh(TMeshModel& model, CSkinnedMesh*& pSkinnedMesh)
+TResult CAssetManager::CreateSkinnedMesh(TActorModel& actorModel, TMeshModel& model, CSkinnedMesh*& pSkinnedMesh)
 {
-  TSkinnedMeshCreateInfo createInfo = SkinnedMeshCreateInfoFromMeshModel(model);
+  TSkinnedMeshCreateInfo createInfo = SkinnedMeshCreateInfoFromMeshModel(actorModel, model);
   CGE_TRY(CreateSkinnedMesh(createInfo, pSkinnedMesh));
   return TResult::Okay();
 }
@@ -220,14 +220,14 @@ TResult CAssetManager::CreateActorsMeshes(TActorModel& model, CActor* pActor)
       {
         CStaticMesh* pStaticMesh = nullptr;
         CGE_TRY(CreateStaticMesh(meshModel, pStaticMesh));
-        CGE_TRY(pActor->AddStaticMesh(pStaticMesh));
+        CGE_TRY(pActor->SetStaticMesh(pStaticMesh));
         break;
       }
       case EMeshType::Skinned:
       {
         CSkinnedMesh* pSkinnedMesh = nullptr;
-        CGE_TRY(CreateSkinnedMesh(meshModel, pSkinnedMesh));
-        CGE_TRY(pActor->AddSkinnedMesh(pSkinnedMesh));
+        CGE_TRY(CreateSkinnedMesh(model, meshModel, pSkinnedMesh));
+        CGE_TRY(pActor->SetSkinnedMesh(pSkinnedMesh));
         break;
       }
     }
@@ -260,14 +260,14 @@ TStaticMeshCreateInfo CAssetManager::StaticMeshCreateInfoFromMeshModel(TMeshMode
   return createInfo;
 }
 
-TSkinnedMeshCreateInfo CAssetManager::SkinnedMeshCreateInfoFromMeshModel(TMeshModel& meshModel) const
+TSkinnedMeshCreateInfo CAssetManager::SkinnedMeshCreateInfoFromMeshModel(TActorModel& actorModel, TMeshModel& meshModel) const
 {
   TSkinnedMeshCreateInfo createInfo
   {
     .m_indices           = meshModel.m_indices,
     .m_material          = meshModel.m_material,
     .m_textures          = meshModel.m_textures,
-    .m_pAnimationContext = meshModel.m_pAnimationContext,
+    .m_pAnimationContext = actorModel.m_pAnimationContext,
   };
 
   for (auto& vertexModel : meshModel.m_vertices)

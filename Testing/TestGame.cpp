@@ -163,24 +163,24 @@ void CTestGame::OnTick(const float deltaTime)
 {
   if (cge::CKeyboard::IsKeyPressed('W'))
   {
-    m_pMan->SetAnimation(0U, "Walk");
+    m_pMan->SetAnimation("Walk");
   }
   else if (cge::CKeyboard::IsKeyReleased('W'))
   {
-    m_pMan->StopAnimation(0U);
+    m_pMan->StopAnimation();
   }
   if (!cge::CKeyboard::IsKeyDown('W'))
   {
     if (cge::CKeyboard::IsKeyPressed('E'))
     {
-      m_pMan->SetAnimation(0U, "Chop");
+      m_pMan->SetAnimation("Chop");
     }
     else if (cge::CKeyboard::IsKeyReleased('E'))
     {
-      m_pMan->StopAnimation(0U);
+      m_pMan->StopAnimation();
     }
   }
-  m_pMan->Play(0U, deltaTime);
+  m_pMan->Play(deltaTime);
 
   //--------------------------------------------------
 

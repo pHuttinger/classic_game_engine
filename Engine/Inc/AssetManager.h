@@ -48,7 +48,7 @@ public:
 
   //SkinnedMesh
   TResult CreateSkinnedMesh(TSkinnedMeshCreateInfo& createInfo, CSkinnedMesh*& pSkinnedMesh);
-  TResult CreateSkinnedMesh(TMeshModel& model, CSkinnedMesh*& pSkinnedMesh);
+  TResult CreateSkinnedMesh(TActorModel& actorModel, TMeshModel& model, CSkinnedMesh*& pSkinnedMesh);
   void DestroySkinnedMesh(CSkinnedMesh* pSkinnedMesh);
 
 private:
@@ -57,7 +57,7 @@ private:
 
   //CreateInfo - mappers
   TStaticMeshCreateInfo StaticMeshCreateInfoFromMeshModel(TMeshModel& meshModel) const;
-  TSkinnedMeshCreateInfo SkinnedMeshCreateInfoFromMeshModel(TMeshModel& meshModel) const;
+  TSkinnedMeshCreateInfo SkinnedMeshCreateInfoFromMeshModel(TActorModel& actorModel, TMeshModel& meshModel) const;
 
   CInstance& m_instance;
   TAssetStore m_assetStore;

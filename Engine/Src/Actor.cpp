@@ -12,7 +12,7 @@ CActor::CActor(CInstance& instance)
 {
 }
 
-TResult CActor::AddStaticMesh(CStaticMesh* pStaticMesh)
+TResult CActor::SetStaticMesh(CStaticMesh* pStaticMesh)
 {
   std::shared_ptr<render::CShaderData> pVertexShaderData;
   CGE_TRY(pStaticMesh->GetVertexShaderData(m_instance.GetRenderProxy().GetRenderer(), pVertexShaderData));
@@ -20,18 +20,15 @@ TResult CActor::AddStaticMesh(CStaticMesh* pStaticMesh)
   std::shared_ptr<render::CShaderData> pPixelShaderData;
   CGE_TRY(pStaticMesh->GetMaterialPixelShaderData(m_instance.GetRenderProxy().GetRenderer(), pPixelShaderData));
 
-  TStaticMeshInstance staticMeshContext
-  {
-    .m_pStaticMesh       = pStaticMesh,
-    .m_pVertexShaderData = pVertexShaderData,
-    .m_pPixelShaderData  = pPixelShaderData,
-  };
+  m_pStaticMeshInstance = std::make_unique<TStaticMeshInstance>();
+  m_pStaticMeshInstance->m_pStaticMesh       = pStaticMesh;
+  m_pStaticMeshInstance->m_pVertexShaderData = pVertexShaderData;
+  m_pStaticMeshInstance->m_pPixelShaderData  = pPixelShaderData;
 
-  m_staticMeshes.push_back(staticMeshContext);
   return TResult::Okay();
 }
 
-TResult CActor::AddSkinnedMesh(CSkinnedMesh* pSkinnedMesh)
+TResult CActor::SetSkinnedMesh(CSkinnedMesh* pSkinnedMesh)
 {
   std::shared_ptr<render::CShaderData> pVertexShaderData;
   CGE_TRY(pSkinnedMesh->GetVertexShaderData(m_instance.GetRenderProxy().GetRenderer(), pVertexShaderData));
@@ -39,14 +36,13 @@ TResult CActor::AddSkinnedMesh(CSkinnedMesh* pSkinnedMesh)
   std::shared_ptr<render::CShaderData> pPixelShaderData;
   CGE_TRY(pSkinnedMesh->GetMaterialPixelShaderData(m_instance.GetRenderProxy().GetRenderer(), pPixelShaderData));
 
-  TSkinnedMeshInstance skinnedMeshContext
-  {
-    .m_pSkinnedMesh      = pSkinnedMesh,
-    .m_pVertexShaderData = pVertexShaderData,
-    .m_pPixelShaderData  = pPixelShaderData,
-  };
+  m_pSkinnedMeshInstance = std::make_unique<TSkinnedMeshInstance>();
+  m_pSkinnedMeshInstance->m_pSkinnedMesh      = pSkinnedMesh;
+  m_pSkinnedMeshInstance->m_pVertexShaderData = pVertexShaderData;
+  m_pSkinnedMeshInstance->m_pPixelShaderData  = pPixelShaderData;
 
-  m_skinnedMeshes.push_back(skinnedMeshContext);
+  m_pSkinnedMeshInstance->m_pAnimator = std::make_unique<CAnimator>(*m_pSkinnedMeshInstance->m_pSkinnedMesh);
+
   return TResult::Okay();
 }
 
@@ -55,27 +51,27 @@ void CActor::AddChild(CActor* pChild)
   m_childs.push_back(pChild);
 }
 
-void CActor::SetAnimation(const size_t skinnedMeshIndex, const std::string& name)
+void CActor::SetAnimation(const std::string& name)
 {
-  if (skinnedMeshIndex < m_skinnedMeshes.size())
+  if (m_pSkinnedMeshInstance != nullptr)
   {
-    m_skinnedMeshes[skinnedMeshIndex].m_animator.Set(name);
+    m_pSkinnedMeshInstance->m_pAnimator->Set(name);
   }
 }
 
-void CActor::Play(const size_t skinnedMeshIndex, const float deltaTime)
+void CActor::Play(const float deltaTime)
 {
-  if (skinnedMeshIndex < m_skinnedMeshes.size())
+  if (m_pSkinnedMeshInstance != nullptr)
   {
-    m_skinnedMeshes[skinnedMeshIndex].m_animator.Play(deltaTime);
+    m_pSkinnedMeshInstance->m_pAnimator->Play(deltaTime);
   }
 }
 
-void CActor::StopAnimation(const size_t skinnedMeshIndex)
+void CActor::StopAnimation()
 {
-  if (skinnedMeshIndex < m_skinnedMeshes.size())
+  if (m_pSkinnedMeshInstance != nullptr)
   {
-    m_skinnedMeshes[skinnedMeshIndex].m_animator.Reset();
+    m_pSkinnedMeshInstance->m_pAnimator->Reset();
   }
 }
 }
