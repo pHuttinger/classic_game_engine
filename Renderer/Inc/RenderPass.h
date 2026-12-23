@@ -47,7 +47,6 @@ public:
 
 private:
 
-  std::vector<std::string>       m_shaderViewNames;
-  std::vector<rhi::IShaderView*> m_shaderViews;
+  std::vector<std::pair<std::string, rhi::IShaderView*>> m_shaderViews;
 };
 }

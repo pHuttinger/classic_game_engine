@@ -8,17 +8,16 @@ namespace cge::render
 {
 void CPassRegistration::RegisterPass(const std::string& name, rhi::IShaderView* pShaderView)
 {
-  m_shaderViewNames.push_back(name);
-  m_shaderViews.push_back(pShaderView);
+  m_shaderViews.push_back({ name, pShaderView });
 }
 
 TResult CPassRegistration::GetShaderView(const std::string& name, rhi::IShaderView*& pShaderView)
 {
-  for (size_t i = 0; i < m_shaderViewNames.size(); i++)
+  for (size_t i = 0; i < m_shaderViews.size(); i++)
   {
-    if (m_shaderViewNames[i] == name && i < m_shaderViews.size())
+    if (m_shaderViews[i].first == name)
     {
-      pShaderView = m_shaderViews[i];
+      pShaderView = m_shaderViews[i].second;
       return TResult::Okay();
     }
   }
