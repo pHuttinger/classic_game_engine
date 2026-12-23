@@ -46,7 +46,7 @@ private:
   void ApplyKeyframeTransforms(blueprint::TBone& boneNode, const glm::mat4& parentTransform);
 
   CSkinnedMesh&                      m_mesh;
-  blueprint::TAnimationContextHandle m_pContext;
+  std::shared_ptr<blueprint::TActor> m_pActorBlueprint;
   blueprint::TAnimation*             m_pCurrentAnimation = nullptr;
   float                              m_time              = 0.0f;
   TKeyframeIndexCache                m_keyframeIndexCache;

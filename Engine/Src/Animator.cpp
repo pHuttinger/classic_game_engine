@@ -11,12 +11,12 @@ namespace cge
 CAnimator::CAnimator(CSkinnedMesh& skinnedMesh)
   : m_mesh(skinnedMesh)
 {
-  m_pContext = m_mesh.GetAnimationContext();
+  m_pActorBlueprint = m_mesh.GetActorBlueprint();
 }
 
 void CAnimator::Set(const std::string& name)
 {
-  for (auto& animation : m_pContext->m_animations)
+  for (auto& animation : m_pActorBlueprint->m_animations)
   {
     if (animation.m_name == name)
     {
@@ -36,29 +36,30 @@ void CAnimator::Reset()
 
 void CAnimator::Play(float deltaTime)
 {
-  if (m_pCurrentAnimation == nullptr)
-  {
-    return;
-  }
+  //TODO
+  //if (m_pCurrentAnimation == nullptr)
+  //{
+  //  return;
+  //}
 
-  for (auto& channel : m_pCurrentAnimation->m_channels)
-  {
-    CTransform transform;
-    transform.SetPosition(SearchCurrentPosition(channel));
-    transform.SetRotation(SearchCurrentRotation(channel));
-    transform.SetScale   (SearchCurrentScaling (channel));
+  //for (auto& channel : m_pCurrentAnimation->m_channels)
+  //{
+  //  CTransform transform;
+  //  transform.SetPosition(SearchCurrentPosition(channel));
+  //  transform.SetRotation(SearchCurrentRotation(channel));
+  //  transform.SetScale   (SearchCurrentScaling (channel));
 
-    if (m_pContext->m_boneMap.find(channel.m_nodeName) != m_pContext->m_boneMap.end())
-    {
-      blueprint::TBone& boneModel = m_pContext->m_boneMap[channel.m_nodeName];
-      boneModel.m_localKeyframeTransform = transform.GetModelMatrix();
-    }
-  }
+  //  if (m_pActorBlueprint->m_boneMap.find(channel.m_nodeName) != m_pContext->m_boneMap.end())
+  //  {
+  //    blueprint::TBone& boneModel = m_pContext->m_boneMap[channel.m_nodeName];
+  //    boneModel.m_localKeyframeTransform = transform.GetModelMatrix();
+  //  }
+  //}
 
-  ApplyKeyframeTransforms(*m_pContext->m_pRootBone, glm::mat4(1.0f));
+  //ApplyKeyframeTransforms(*m_pContext->m_pRootBone, glm::mat4(1.0f));
 
-  m_time += deltaTime * m_pCurrentAnimation->m_ticksPerSecond;
-  m_time = std::fmod(m_time, m_pCurrentAnimation->m_duration);
+  //m_time += deltaTime * m_pCurrentAnimation->m_ticksPerSecond;
+  //m_time = std::fmod(m_time, m_pCurrentAnimation->m_duration);
 }
 
 glm::vec3 CAnimator::SearchCurrentPosition(const blueprint::TChannel& channel)
@@ -151,7 +152,7 @@ glm::vec3 CAnimator::SearchCurrentScaling(const blueprint::TChannel& channel)
 void CAnimator::ApplyKeyframeTransforms(blueprint::TBone& boneNode, const glm::mat4& parentTransform)
 {
   const glm::mat4 globalInverse =
-    m_pContext->m_globalInverseTransform;
+    glm::inverse(m_pActorBlueprint->m_transform);
 
   const glm::mat4 globalTransform     =
     parentTransform                   *

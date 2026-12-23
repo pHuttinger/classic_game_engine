@@ -20,20 +20,21 @@ class CAssimp final
 {
 public:
 
-  TResult LoadActorFromFile(const std::filesystem::path& filename, blueprint::TActor& model);
+  TResult LoadActorFromFile(const std::filesystem::path& filename, blueprint::TActor& actor);
 
 private:
 
   uint32_t GetImportFlags() const;
-  void ExtractAnimations(const aiScene* pScene, blueprint::TActor& model) const;
-  void ProcessNode(const aiScene* pScene, const aiNode* node, blueprint::TBone*& pBoneNode, const glm::mat4& parentTransform, blueprint::TActor& model) const;
-  TResult ExtractMeshModel(const std::filesystem::path& modelPath, const aiScene* pScene, aiMesh* pMesh, blueprint::TActor& actorModel, blueprint::TMesh& model) const;
-  void ExtractGeometry(aiMesh* pMesh, blueprint::TMesh& model) const;
-  void ExtractBones(aiMesh* pMesh, blueprint::TActor& actorModel, blueprint::TMesh& model) const;
-  void ExtractMaterial(const aiScene* pScene, aiMesh* pMesh, blueprint::TMesh& model) const;
-  TResult ExtractTextures(const std::filesystem::path& modelPath, const aiScene* pScene, aiMesh* pMesh, blueprint::TMesh& model) const;
-  blueprint::TVertex ExtractVertex(aiMesh* pMesh, const size_t vertexIndex) const;
-  void ExtractWeights(aiMesh* pMesh, blueprint::TMesh& model) const;
+  TResult ExtractMeshes(const std::filesystem::path& filename, const aiScene* pScene, blueprint::TActor& actor) const;
+  TResult ExtractMesh(const std::filesystem::path& filepath, const aiScene* pScene, aiMesh* pAiMesh, blueprint::TMesh& mesh) const;
+  void ExtractAnimations(const aiScene* pAiScene, blueprint::TActor& actor) const;
+  void ProcessNode(const aiNode* pAiNode, blueprint::TNode*& pNode, const glm::mat4& parentTransform, blueprint::TActor& actor) const;
+  void ExtractGeometry(aiMesh* pAiMesh, blueprint::TMesh& mesh) const;
+  void ExtractBones(aiMesh* pAiMesh, blueprint::TMesh& mesh) const;
+  void ExtractMaterial(const aiScene* pAiScene, aiMesh* pMesh, blueprint::TMesh& mesh) const;
+  TResult ExtractTextures(const std::filesystem::path& filepath, const aiScene* pScene, aiMesh* pMesh, blueprint::TMesh& mesh) const;
+  blueprint::TVertex ExtractVertex(aiMesh* pAiMesh, const size_t vertexIndex) const;
+  void ExtractWeights(aiMesh* pAiMesh, blueprint::TMesh& mesh) const;
 
   glm::mat4 ToGlm(const aiMatrix4x4& m) const;
   glm::quat ToGlm(const aiQuaternion& q) const;

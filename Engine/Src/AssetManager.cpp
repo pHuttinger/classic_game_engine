@@ -173,7 +173,7 @@ TResult CAssetManager::CreateSkinnedMesh(TSkinnedMeshCreateInfo& createInfo, CSk
   CGE_TRY(skinnedMesh->Initialize(m_instance.GetRenderProxy().GetRenderer(), drawItem));
 
   skinnedMesh->SetMaterial(createInfo.m_material);
-  skinnedMesh->SetAnimationContext(createInfo.m_pAnimationContext);
+  skinnedMesh->SetActorBlueprint(createInfo.m_pActorBlueprint);
   skinnedMesh->SetDefaultPose();
 
   pSkinnedMesh = skinnedMesh.get();
@@ -214,20 +214,20 @@ TResult CAssetManager::CreateActorsMeshes(blueprint::TActor& model, CActor* pAct
 {
   for (auto& meshModel : model.m_meshes)
   {
-    switch (meshModel.m_meshType)
+    switch (meshModel.m_type)
     {
       case blueprint::EMeshType::Static:
       {
         CStaticMesh* pStaticMesh = nullptr;
         CGE_TRY(CreateStaticMesh(meshModel, pStaticMesh));
-        CGE_TRY(pActor->SetStaticMesh(pStaticMesh));
+        CGE_TRY(pActor->AddStaticMesh(pStaticMesh));
         break;
       }
       case blueprint::EMeshType::Skinned:
       {
         CSkinnedMesh* pSkinnedMesh = nullptr;
         CGE_TRY(CreateSkinnedMesh(model, meshModel, pSkinnedMesh));
-        CGE_TRY(pActor->SetSkinnedMesh(pSkinnedMesh));
+        CGE_TRY(pActor->AddSkinnedMesh(pSkinnedMesh));
         break;
       }
     }
@@ -267,7 +267,7 @@ TSkinnedMeshCreateInfo CAssetManager::SkinnedMeshCreateInfoFromMeshModel(bluepri
     .m_indices           = meshModel.m_indices,
     .m_material          = meshModel.m_material,
     .m_textures          = meshModel.m_textures,
-    .m_pAnimationContext = actorModel.m_pAnimationContext,
+    //TODO.m_pActorBlueprint   = actorModel.m_pActorBlueprint,
   };
 
   for (auto& vertexModel : meshModel.m_vertices)

@@ -17,16 +17,16 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
 
   //--------------------------------------------------
 
-  cge::blueprint::TActor man;
-  if (cge::TResult result = assimp.LoadActorFromFile("models/lumberjack/lumberjack.glb", man); result.IsError())
-  {
-    return result;
-  }
-  if (cge::TResult result = assetManager.CreateActor(man, m_pMan); result.IsError())
-  {
-    return result;
-  }
-  m_pMan->GetTransform().GetScale() *= 2.0f;
+  //cge::blueprint::TActor man;
+  //if (cge::TResult result = assimp.LoadActorFromFile("models/lumberjack/lumberjack.glb", man); result.IsError())
+  //{
+  //  return result;
+  //}
+  //if (cge::TResult result = assetManager.CreateActor(man, m_pMan); result.IsError())
+  //{
+  //  return result;
+  //}
+  //m_pMan->GetTransform().GetScale() *= 2.0f;
 
   //--------------------------------------------------
 
@@ -121,7 +121,7 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
 
   //--------------------------------------------------
 
-  pScene->AddActor(m_pMan);
+  //pScene->AddActor(m_pMan);
   pScene->AddActor(m_pMonkey);
   pScene->AddActor(m_pMonkeyMetallic);
   pScene->AddActor(pPlane);
@@ -161,26 +161,26 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
 
 void CTestGame::OnTick(const float deltaTime)
 {
-  if (cge::CKeyboard::IsKeyPressed('W'))
-  {
-    m_pMan->SetAnimation("Walk");
-  }
-  else if (cge::CKeyboard::IsKeyReleased('W'))
-  {
-    m_pMan->StopAnimation();
-  }
-  if (!cge::CKeyboard::IsKeyDown('W'))
-  {
-    if (cge::CKeyboard::IsKeyPressed('E'))
-    {
-      m_pMan->SetAnimation("Chop");
-    }
-    else if (cge::CKeyboard::IsKeyReleased('E'))
-    {
-      m_pMan->StopAnimation();
-    }
-  }
-  m_pMan->Play(deltaTime);
+  //if (cge::CKeyboard::IsKeyPressed('W'))
+  //{
+  //  m_pMan->SetAnimation(0U, "Walk");
+  //}
+  //else if (cge::CKeyboard::IsKeyReleased('W'))
+  //{
+  //  m_pMan->StopAnimation(0U);
+  //}
+  //if (!cge::CKeyboard::IsKeyDown('W'))
+  //{
+  //  if (cge::CKeyboard::IsKeyPressed('E'))
+  //  {
+  //    m_pMan->SetAnimation(0U, "Chop");
+  //  }
+  //  else if (cge::CKeyboard::IsKeyReleased('E'))
+  //  {
+  //    m_pMan->StopAnimation(0U);
+  //  }
+  //}
+  //m_pMan->Play(0U, deltaTime);
 
   //--------------------------------------------------
 
@@ -194,15 +194,15 @@ void CTestGame::OnTick(const float deltaTime)
 
   //--------------------------------------------------
 
-  static float manRot = 200.0f;
-  if (cge::CKeyboard::IsKeyDown('A'))
-  {
-    m_pMan->GetTransform().Rotate(manRot * deltaTime, glm::vec3(0.0f, 1.0f, 0.0f));
-  }
-  else if (cge::CKeyboard::IsKeyDown('D'))
-  {
-    m_pMan->GetTransform().Rotate(manRot * deltaTime * -1.0f, glm::vec3(0.0f, 1.0f, 0.0f));
-  }
+  //static float manRot = 200.0f;
+  //if (cge::CKeyboard::IsKeyDown('A'))
+  //{
+  //  m_pMan->GetTransform().Rotate(manRot * deltaTime, glm::vec3(0.0f, 1.0f, 0.0f));
+  //}
+  //else if (cge::CKeyboard::IsKeyDown('D'))
+  //{
+  //  m_pMan->GetTransform().Rotate(manRot * deltaTime * -1.0f, glm::vec3(0.0f, 1.0f, 0.0f));
+  //}
 
   //--------------------------------------------------
 

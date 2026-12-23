@@ -22,11 +22,11 @@ constexpr const char* SKINNED_MESH_SP_VS_NAME = "SP_VS_SkinnedMesh";
 //----------------------------------------------------
 struct TSkinnedMeshCreateInfo final
 {
-  std::vector<TVertexSkinnedMesh>               m_vertices;
-  std::vector<uint32_t>                         m_indices;
-  blueprint::TMaterial                          m_material;
-  std::vector<blueprint::TTexture>              m_textures;
-  std::shared_ptr<blueprint::TAnimationContext> m_pAnimationContext;
+  std::vector<TVertexSkinnedMesh>    m_vertices;
+  std::vector<uint32_t>              m_indices;
+  blueprint::TMaterial               m_material;
+  std::vector<blueprint::TTexture>   m_textures;
+  std::shared_ptr<blueprint::TActor> m_pActorBlueprint;
 };
 
 //----------------------------------------------------
@@ -43,11 +43,11 @@ public:
   TResult Initialize(render::CRenderer& renderer, const render::TDrawItemCreateInfo& createInfo);
   TResult SetRasterizerState(const ERasterizerState state);
   void SetMaterial(const blueprint::TMaterial& material);
-  void SetAnimationContext(blueprint::TAnimationContextHandle pContext);
+  void SetActorBlueprint(std::shared_ptr<blueprint::TActor> pActorBlueprint);
   void SetDefaultPose();
   void SetBoneTransform(const size_t boneIndex, const glm::mat4& transform);
 
-  blueprint::TAnimationContextHandle GetAnimationContext() const { return m_pAnimationContext; }
+  std::shared_ptr<blueprint::TActor> GetActorBlueprint() const { return m_pActorBlueprint; }
 
 private:
 
@@ -69,6 +69,6 @@ private:
   TSkinnedMeshVertexShaderData       m_vertexShaderData;
   TMaterialPixelShaderData           m_materialPixelShaderData;
   std::vector<blueprint::TAnimation> m_animations;
-  blueprint::TAnimationContextHandle m_pAnimationContext;
+  std::shared_ptr<blueprint::TActor> m_pActorBlueprint;
 };
 }

@@ -54,23 +54,24 @@ void CSkinnedMesh::SetBoneTransforms(const std::vector<glm::mat4>& transforms)
 
 void CSkinnedMesh::SetDefaultPose()
 {
-  auto& ctx = m_pAnimationContext;
+  //TODO
+  //auto& blueprint = m_pActorBlueprint;
 
-  std::vector<glm::mat4> transforms;
-  transforms.resize(ctx->m_boneMap.size());
+  //std::vector<glm::mat4> transforms;
+  //transforms.resize(blueprint->m_boneMap.size());
 
-  for (auto& kv : ctx->m_boneMap)
-  {
-    glm::mat4 defaultPoseMatrix     =
-      ctx->m_globalInverseTransform *
-      kv.second.m_parentTransform   *
-      kv.second.m_localTransform    *
-      kv.second.m_offsetMatrix      ;
+  //for (auto& kv : ctx->m_boneMap)
+  //{
+  //  glm::mat4 defaultPoseMatrix     =
+  //    ctx->m_globalInverseTransform *
+  //    kv.second.m_parentTransform   *
+  //    kv.second.m_localTransform    *
+  //    kv.second.m_offsetMatrix      ;
 
-    transforms[kv.second.m_boneIndex] = defaultPoseMatrix;
-  }
+  //  transforms[kv.second.m_boneIndex] = defaultPoseMatrix;
+  //}
 
-  SetBoneTransforms(transforms);
+  //SetBoneTransforms(transforms);
 }
 
 void CSkinnedMesh::SetBoneTransform(const size_t boneIndex, const glm::mat4& transform)
@@ -131,8 +132,8 @@ void CSkinnedMesh::SetMaterial(const blueprint::TMaterial& material)
   m_materialPixelShaderData.m_emissive  = material.m_emissive;
 }
 
-void CSkinnedMesh::SetAnimationContext(blueprint::TAnimationContextHandle pContext)
+void CSkinnedMesh::SetActorBlueprint(std::shared_ptr<blueprint::TActor> pActorBlueprint)
 {
-  m_pAnimationContext = pContext;
+  m_pActorBlueprint = pActorBlueprint;
 }
 }
