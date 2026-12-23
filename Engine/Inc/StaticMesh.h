@@ -5,7 +5,7 @@
 #pragma once
 
 #include <Renderer/Inc/Renderer.h>
-#include <Common/Inc/ImportModel.h>
+#include <Common/Inc/Blueprint.h>
 #include "Camera.h"
 #include "Transform.h"
 #include <Renderer/Shader/Common/SharedResources.h>
@@ -21,10 +21,10 @@ constexpr const char* STATIC_MESH_SP_VS_NAME = "SP_VS_StaticMesh";
 //----------------------------------------------------
 struct TStaticMeshCreateInfo final
 {
-  std::vector<TVertexStaticMesh> m_vertices;
-  std::vector<uint32_t>          m_indices;
-  TMaterial                      m_material;
-  std::vector<TTexture>          m_textures;
+  std::vector<TVertexStaticMesh>    m_vertices;
+  std::vector<uint32_t>             m_indices;
+  blueprint::TMaterial              m_material;
+  std::vector<blueprint::TTexture>  m_textures;
 };
 
 //----------------------------------------------------
@@ -40,7 +40,7 @@ public:
 
   TResult Initialize(render::CRenderer& renderer, const render::TDrawItemCreateInfo& createInfo);
   TResult SetRasterizerState(const ERasterizerState state);
-  void SetMaterial(const TMaterial& material);
+  void SetMaterial(const blueprint::TMaterial& material);
 
 private:
 

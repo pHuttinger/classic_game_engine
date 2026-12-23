@@ -4,14 +4,14 @@
 
 #pragma once
 
-#include <Common/Inc/ImportModel.h>
+#include <Common/Inc/Blueprint.h>
 
 namespace cge
 {
 class CSkinnedMesh;
 
 //---------------------------------------------------
-// CAnimator
+// TKeyframeIndexCache
 //---------------------------------------------------
 struct TKeyframeIndexCache final
 {
@@ -35,19 +35,19 @@ public:
 
 private:
 
-  glm::vec3 SearchCurrentPosition(const TChannel& channel);
-  glm::quat SearchCurrentRotation(const TChannel& channel);
-  glm::vec3 SearchCurrentScaling(const TChannel& channel);
+  glm::vec3 SearchCurrentPosition(const blueprint::TChannel& channel);
+  glm::quat SearchCurrentRotation(const blueprint::TChannel& channel);
+  glm::vec3 SearchCurrentScaling(const blueprint::TChannel& channel);
 
-  glm::vec3 GetCurrentPosition(const TVec3Key& keyframe1, const TVec3Key& keyframe2);
-  glm::quat GetCurrentRotation(const TQuatKey& keyframe1, const TQuatKey& keyframe2);
-  glm::vec3 GetCurrentScaling(const TVec3Key& keyframe1, const TVec3Key& keyframe2);
+  glm::vec3 GetCurrentPosition(const blueprint::TVec3Key& keyframe1, const blueprint::TVec3Key& keyframe2);
+  glm::quat GetCurrentRotation(const blueprint::TQuatKey& keyframe1, const blueprint::TQuatKey& keyframe2);
+  glm::vec3 GetCurrentScaling(const blueprint::TVec3Key& keyframe1, const blueprint::TVec3Key& keyframe2);
 
-  void ApplyKeyframeTransforms(TBoneModel& boneNode, const glm::mat4& parentTransform);
+  void ApplyKeyframeTransforms(blueprint::TBone& boneNode, const glm::mat4& parentTransform);
 
   CSkinnedMesh&                      m_mesh;
-  std::shared_ptr<TAnimationContext> m_pContext;
-  TAnimation*                        m_pCurrentAnimation = nullptr;
+  blueprint::TAnimationContextHandle m_pContext;
+  blueprint::TAnimation*             m_pCurrentAnimation = nullptr;
   float                              m_time              = 0.0f;
   TKeyframeIndexCache                m_keyframeIndexCache;
 };

@@ -17,7 +17,7 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
 
   //--------------------------------------------------
 
-  cge::TActorModel man;
+  cge::blueprint::TActor man;
   if (cge::TResult result = assimp.LoadActorFromFile("models/lumberjack/lumberjack.glb", man); result.IsError())
   {
     return result;
@@ -30,7 +30,7 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
 
   //--------------------------------------------------
 
-  cge::TActorModel monkey;
+  cge::blueprint::TActor monkey;
   if (cge::TResult result = assimp.LoadActorFromFile("models/monkey/monkey.glb", monkey); result.IsError())
   {
     return result;
@@ -43,7 +43,7 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
 
   //--------------------------------------------------
 
-  cge::TActorModel monkeyMetallic;
+  cge::blueprint::TActor monkeyMetallic;
   if (cge::TResult result = assimp.LoadActorFromFile("models/monkey/monkey_metallic.glb", monkeyMetallic); result.IsError())
   {
     return result;
@@ -56,7 +56,7 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
 
   //--------------------------------------------------
 
-  cge::TActorModel plane;
+  cge::blueprint::TActor plane;
   if (cge::TResult result = assimp.LoadActorFromFile("models/plane/plane.glb", plane); result.IsError())
   {
     return result;
@@ -70,7 +70,7 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
 
   //--------------------------------------------------
 
-  cge::TActorModel ball;
+  cge::blueprint::TActor ball;
   if (cge::TResult result = assimp.LoadActorFromFile("models/ball/ball.glb", ball); result.IsError())
   {
     return result;

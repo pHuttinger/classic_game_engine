@@ -6,7 +6,7 @@
 
 namespace cge::filesystem
 {
-TResult CAssimp::LoadActorFromFile(const std::filesystem::path& filename, TActorModel& model)
+TResult CAssimp::LoadActorFromFile(const std::filesystem::path& filename, blueprint::TActor& model)
 {
   Assimp::Importer importer;
 
@@ -20,7 +20,7 @@ TResult CAssimp::LoadActorFromFile(const std::filesystem::path& filename, TActor
 
   if (pScene->HasAnimations())
   {
-    model.m_pAnimationContext = std::make_shared<TAnimationContext>();
+    model.m_pAnimationContext = std::make_shared<blueprint::TAnimationContext>();
     model.m_pAnimationContext->m_globalInverseTransform = glm::inverse(ToGlm(pScene->mRootNode->mTransformation));
   }
 
@@ -28,10 +28,10 @@ TResult CAssimp::LoadActorFromFile(const std::filesystem::path& filename, TActor
   {
     aiMesh* pMesh = pScene->mMeshes[i];
 
-    TMeshModel meshModel;
+    blueprint::TMesh meshModel;
     CGE_TRY(ExtractMeshModel(filename.parent_path(), pScene, pMesh, model, meshModel));
 
-    model.m_meshModels.push_back(meshModel);
+    model.m_meshes.push_back(meshModel);
   }
 
   if (pScene->HasAnimations())
@@ -53,7 +53,7 @@ uint32_t CAssimp::GetImportFlags() const
          aiProcess_GlobalScale      ;
 }
 
-void CAssimp::ExtractAnimations(const aiScene* pScene, TActorModel& model) const
+void CAssimp::ExtractAnimations(const aiScene* pScene, blueprint::TActor& model) const
 {
   auto& ctx = model.m_pAnimationContext;
 
@@ -74,7 +74,7 @@ void CAssimp::ExtractAnimations(const aiScene* pScene, TActorModel& model) const
     {
       const aiNodeAnim* nodeAnim = aiAnimation->mChannels[c];
 
-      TChannel channel
+      blueprint::TChannel channel
       {
         .m_nodeName = nodeAnim->mNodeName.C_Str(),
       };
@@ -82,21 +82,21 @@ void CAssimp::ExtractAnimations(const aiScene* pScene, TActorModel& model) const
       for (size_t p = 0; p < nodeAnim->mNumPositionKeys; p++)
       {
         const aiVectorKey& positionKey = nodeAnim->mPositionKeys[p];
-        const TVec3Key posKey{ .m_time = positionKey.mTime, .m_value = ToGlm(positionKey.mValue) };
+        const blueprint::TVec3Key posKey{ .m_time = positionKey.mTime, .m_value = ToGlm(positionKey.mValue) };
         channel.m_positionKeys.push_back(posKey);
       }
 
       for (size_t r = 0; r < nodeAnim->mNumRotationKeys; r++)
       {
         const aiQuatKey& rotationKey = nodeAnim->mRotationKeys[r];
-        const TQuatKey rotKey{ .m_time = rotationKey.mTime, .m_value = ToGlm(rotationKey.mValue) };
+        const blueprint::TQuatKey rotKey{ .m_time = rotationKey.mTime, .m_value = ToGlm(rotationKey.mValue) };
         channel.m_rotationKeys.push_back(rotKey);
       }
 
       for (size_t s = 0; s < nodeAnim->mNumScalingKeys; s++)
       {
         const aiVectorKey& scaleKey = nodeAnim->mScalingKeys[s];
-        const TVec3Key scalKey{ .m_time = scaleKey.mTime, .m_value = ToGlm(scaleKey.mValue) };
+        const blueprint::TVec3Key scalKey{ .m_time = scaleKey.mTime, .m_value = ToGlm(scaleKey.mValue) };
         channel.m_scalingKeys.push_back(scalKey);
       }
 
@@ -105,7 +105,7 @@ void CAssimp::ExtractAnimations(const aiScene* pScene, TActorModel& model) const
   }
 }
 
-void CAssimp::ProcessNode(const aiScene* pScene, const aiNode* node, TBoneModel*& pBoneNode, const glm::mat4& parentTransform, TActorModel& model) const
+void CAssimp::ProcessNode(const aiScene* pScene, const aiNode* node, blueprint::TBone*& pBoneNode, const glm::mat4& parentTransform, blueprint::TActor& model) const
 {
   const glm::mat4 localTransform = ToGlm(node->mTransformation);
   const glm::mat4 globalTransform = parentTransform * localTransform;
@@ -120,7 +120,7 @@ void CAssimp::ProcessNode(const aiScene* pScene, const aiNode* node, TBoneModel*
     return;
   }
 
-  TBoneModel& boneModel       = model.m_pAnimationContext->m_boneMap[nodeName];
+  blueprint::TBone& boneModel = model.m_pAnimationContext->m_boneMap[nodeName];
   boneModel.m_parentTransform = parentTransform;
   boneModel.m_localTransform  = localTransform;
 
@@ -139,7 +139,7 @@ void CAssimp::ProcessNode(const aiScene* pScene, const aiNode* node, TBoneModel*
   }
 }
 
-TResult CAssimp::ExtractMeshModel(const std::filesystem::path& modelPath, const aiScene* pScene, aiMesh* pMesh, TActorModel& actorModel, TMeshModel& model) const
+TResult CAssimp::ExtractMeshModel(const std::filesystem::path& modelPath, const aiScene* pScene, aiMesh* pMesh, blueprint::TActor& actorModel, blueprint::TMesh& model) const
 {
   ExtractGeometry(pMesh, model);
   ExtractWeights(pMesh, model);
@@ -149,19 +149,19 @@ TResult CAssimp::ExtractMeshModel(const std::filesystem::path& modelPath, const 
 
   if (pMesh->HasBones())
   {
-    model.m_meshType = EMeshType::Skinned;
+    model.m_meshType = blueprint::EMeshType::Skinned;
   }
 
   return TResult::Okay();
 }
 
-void CAssimp::ExtractGeometry(aiMesh* pMesh, TMeshModel& model) const
+void CAssimp::ExtractGeometry(aiMesh* pMesh, blueprint::TMesh& model) const
 {
   model.m_vertices.reserve(pMesh->mNumVertices);
 
   for (size_t i = 0; i < pMesh->mNumVertices; i++)
   {
-    TVertexModel vertex = ExtractVertex(pMesh, i);
+    blueprint::TVertex vertex = ExtractVertex(pMesh, i);
     model.m_vertices.push_back(vertex);
   }
 
@@ -175,14 +175,14 @@ void CAssimp::ExtractGeometry(aiMesh* pMesh, TMeshModel& model) const
   }
 }
 
-void CAssimp::ExtractBones(aiMesh* pMesh, TActorModel& actorModel, TMeshModel& model) const
+void CAssimp::ExtractBones(aiMesh* pMesh, blueprint::TActor& actorModel, blueprint::TMesh& model) const
 {
   for (size_t i = 0U; i < pMesh->mNumBones; i++)
   {
     const aiBone* pBone = pMesh->mBones[i];
     const aiMatrix4x4 offsetMatrix = pBone->mOffsetMatrix;
 
-    TBoneModel boneModel
+    blueprint::TBone boneModel
     {
       .m_boneIndex    = i,
       .m_offsetMatrix = ToGlm(offsetMatrix),
@@ -193,13 +193,13 @@ void CAssimp::ExtractBones(aiMesh* pMesh, TActorModel& actorModel, TMeshModel& m
   }
 }
 
-void CAssimp::ExtractMaterial(const aiScene* pScene, aiMesh* pMesh, TMeshModel& model) const
+void CAssimp::ExtractMaterial(const aiScene* pScene, aiMesh* pMesh, blueprint::TMesh& model) const
 {
   if (pMesh->mMaterialIndex >= pScene->mNumMaterials)
     return;
 
   const aiMaterial* pMaterial = pScene->mMaterials[pMesh->mMaterialIndex];
-  TMaterial& material = model.m_material;
+  blueprint::TMaterial& material = model.m_material;
 
   aiColor4D baseColor;
   if (pMaterial->Get(AI_MATKEY_BASE_COLOR, baseColor) != AI_SUCCESS)
@@ -222,7 +222,7 @@ void CAssimp::ExtractMaterial(const aiScene* pScene, aiMesh* pMesh, TMeshModel& 
   material.m_emissive = std::max({ emissive.r, emissive.g, emissive.b }) * intensity;
 }
 
-TResult CAssimp::ExtractTextures(const std::filesystem::path& modelPath, const aiScene* pScene, aiMesh* pMesh, TMeshModel& model) const
+TResult CAssimp::ExtractTextures(const std::filesystem::path& modelPath, const aiScene* pScene, aiMesh* pMesh, blueprint::TMesh& model) const
 {
   if (!pMesh || pMesh->mMaterialIndex >= pScene->mNumMaterials)
   {
@@ -258,7 +258,7 @@ TResult CAssimp::ExtractTextures(const std::filesystem::path& modelPath, const a
     CGE_TRY(imageLoader.Load(texturePath.string(), imageData));
   }
 
-  TTexture texture
+  blueprint::TTexture texture
   {
     .m_textureName = textureName,
     .m_data        = imageData,
@@ -270,9 +270,9 @@ TResult CAssimp::ExtractTextures(const std::filesystem::path& modelPath, const a
   return TResult::Okay();
 }
 
-TVertexModel CAssimp::ExtractVertex(aiMesh* pMesh, const size_t vertexIndex) const
+blueprint::TVertex CAssimp::ExtractVertex(aiMesh* pMesh, const size_t vertexIndex) const
 {
-  TVertexModel vertex;
+  blueprint::TVertex vertex;
   vertex.m_position.x = pMesh->mVertices[vertexIndex].x;
   vertex.m_position.y = pMesh->mVertices[vertexIndex].y;
   vertex.m_position.z = pMesh->mVertices[vertexIndex].z;
@@ -293,24 +293,24 @@ TVertexModel CAssimp::ExtractVertex(aiMesh* pMesh, const size_t vertexIndex) con
   return vertex;
 }
 
-void CAssimp::ExtractWeights(aiMesh* pMesh, TMeshModel& model) const
+void CAssimp::ExtractWeights(aiMesh* pMesh, blueprint::TMesh& model) const
 {
-  std::unordered_map<size_t, std::vector<TWeight>> weightsPerVertex;
+  std::unordered_map<size_t, std::vector<blueprint::TWeight>> weightsPerVertex;
   for (size_t i = 0; i < pMesh->mNumBones; i++)
   {
     const aiBone* bone = pMesh->mBones[i];
     for (size_t j = 0; j < bone->mNumWeights; j++)
     {
       const size_t vertexIndex = bone->mWeights[j].mVertexId;
-      const TWeight weight {i, bone->mWeights[j].mWeight};
+      const blueprint::TWeight weight {i, bone->mWeights[j].mWeight};
       weightsPerVertex[vertexIndex].push_back(weight);
     }
   }
 
   for (auto& keyVal : weightsPerVertex)
   {
-    TVertexModel& vertex = model.m_vertices[keyVal.first];
-    std::vector<TWeight> weights = keyVal.second;
+    blueprint::TVertex& vertex = model.m_vertices[keyVal.first];
+    std::vector<blueprint::TWeight> weights = keyVal.second;
     for (size_t i = 0U; i < weights.size(); i++)
     {
       switch (i)

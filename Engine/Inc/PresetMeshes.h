@@ -4,7 +4,7 @@
 
 #pragma once
 
-#include <Common/Inc/ImportModel.h>
+#include <Common/Inc/Blueprint.h>
 
 namespace cge::presets
 {
@@ -15,7 +15,7 @@ class CBox final
 {
 public:
 
-  std::vector<TVertexModel> GetVertices() const;
+  std::vector<blueprint::TVertex> GetVertices() const;
   std::vector<uint32_t> GetIndices() const;
 };
 }

@@ -5,7 +5,7 @@
 #pragma once
 
 #include <Renderer/Inc/Renderer.h>
-#include <Common/Inc/ImportModel.h>
+#include <Common/Inc/Blueprint.h>
 #include "Camera.h"
 #include "Transform.h"
 #include "Animator.h"
@@ -22,11 +22,11 @@ constexpr const char* SKINNED_MESH_SP_VS_NAME = "SP_VS_SkinnedMesh";
 //----------------------------------------------------
 struct TSkinnedMeshCreateInfo final
 {
-  std::vector<TVertexSkinnedMesh>     m_vertices;
-  std::vector<uint32_t>               m_indices;
-  TMaterial                           m_material;
-  std::vector<TTexture>               m_textures;
-  std::shared_ptr<TAnimationContext>  m_pAnimationContext;
+  std::vector<TVertexSkinnedMesh>               m_vertices;
+  std::vector<uint32_t>                         m_indices;
+  blueprint::TMaterial                          m_material;
+  std::vector<blueprint::TTexture>              m_textures;
+  std::shared_ptr<blueprint::TAnimationContext> m_pAnimationContext;
 };
 
 //----------------------------------------------------
@@ -42,12 +42,12 @@ public:
 
   TResult Initialize(render::CRenderer& renderer, const render::TDrawItemCreateInfo& createInfo);
   TResult SetRasterizerState(const ERasterizerState state);
-  void SetMaterial(const TMaterial& material);
-  void SetAnimationContext(std::shared_ptr<TAnimationContext> pContext);
+  void SetMaterial(const blueprint::TMaterial& material);
+  void SetAnimationContext(blueprint::TAnimationContextHandle pContext);
   void SetDefaultPose();
   void SetBoneTransform(const size_t boneIndex, const glm::mat4& transform);
 
-  std::shared_ptr<TAnimationContext> GetAnimationContext() const { return m_pAnimationContext; }
+  blueprint::TAnimationContextHandle GetAnimationContext() const { return m_pAnimationContext; }
 
 private:
 
@@ -68,7 +68,7 @@ private:
   std::unique_ptr<render::CDrawItem> m_pDrawItem;
   TSkinnedMeshVertexShaderData       m_vertexShaderData;
   TMaterialPixelShaderData           m_materialPixelShaderData;
-  std::vector<TAnimation>            m_animations;
-  std::shared_ptr<TAnimationContext> m_pAnimationContext;
+  std::vector<blueprint::TAnimation> m_animations;
+  blueprint::TAnimationContextHandle m_pAnimationContext;
 };
 }

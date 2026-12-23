@@ -6,7 +6,7 @@
 
 namespace cge::presets
 {
-std::vector<TVertexModel> CBox::GetVertices() const
+std::vector<blueprint::TVertex> CBox::GetVertices() const
 {
   return
   {

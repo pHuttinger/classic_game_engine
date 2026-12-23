@@ -6,7 +6,7 @@
 
 #include "Actor.h"
 #include "Camera.h"
-#include <Common/Inc/ImportModel.h>
+#include <Common/Inc/Blueprint.h>
 
 namespace cge
 {
@@ -38,26 +38,26 @@ public:
 
   //Actor
   CActor* CreateEmptyActor();
-  TResult CreateActor(TActorModel& model, CActor*& pActor);
+  TResult CreateActor(blueprint::TActor& model, CActor*& pActor);
   void DestroyActor(CActor* pActor);
 
   //StaticMesh
   TResult CreateStaticMesh(TStaticMeshCreateInfo& createInfo, CStaticMesh*& pStaticMesh);
-  TResult CreateStaticMesh(TMeshModel& model, CStaticMesh*& pStaticMesh);
+  TResult CreateStaticMesh(blueprint::TMesh& model, CStaticMesh*& pStaticMesh);
   void DestroyStaticMesh(CStaticMesh* pStaticMesh);
 
   //SkinnedMesh
   TResult CreateSkinnedMesh(TSkinnedMeshCreateInfo& createInfo, CSkinnedMesh*& pSkinnedMesh);
-  TResult CreateSkinnedMesh(TActorModel& actorModel, TMeshModel& model, CSkinnedMesh*& pSkinnedMesh);
+  TResult CreateSkinnedMesh(blueprint::TActor& actorModel, blueprint::TMesh& model, CSkinnedMesh*& pSkinnedMesh);
   void DestroySkinnedMesh(CSkinnedMesh* pSkinnedMesh);
 
 private:
 
-  TResult CreateActorsMeshes(TActorModel& model, CActor* pActor);
+  TResult CreateActorsMeshes(blueprint::TActor& model, CActor* pActor);
 
   //CreateInfo - mappers
-  TStaticMeshCreateInfo StaticMeshCreateInfoFromMeshModel(TMeshModel& meshModel) const;
-  TSkinnedMeshCreateInfo SkinnedMeshCreateInfoFromMeshModel(TActorModel& actorModel, TMeshModel& meshModel) const;
+  TStaticMeshCreateInfo StaticMeshCreateInfoFromMeshModel(blueprint::TMesh& meshModel) const;
+  TSkinnedMeshCreateInfo SkinnedMeshCreateInfoFromMeshModel(blueprint::TActor& actorModel, blueprint::TMesh& meshModel) const;
 
   CInstance& m_instance;
   TAssetStore m_assetStore;

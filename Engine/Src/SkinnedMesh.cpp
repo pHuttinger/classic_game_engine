@@ -123,7 +123,7 @@ TResult CSkinnedMesh::SetRasterizerState(const ERasterizerState state)
   return m_pDrawItem->SetRasterizerState(state);
 }
 
-void CSkinnedMesh::SetMaterial(const TMaterial& material)
+void CSkinnedMesh::SetMaterial(const blueprint::TMaterial& material)
 {
   m_materialPixelShaderData.m_baseColor = material.m_baseColor;
   m_materialPixelShaderData.m_roughness = material.m_roughness;
@@ -131,7 +131,7 @@ void CSkinnedMesh::SetMaterial(const TMaterial& material)
   m_materialPixelShaderData.m_emissive  = material.m_emissive;
 }
 
-void CSkinnedMesh::SetAnimationContext(std::shared_ptr<TAnimationContext> pContext)
+void CSkinnedMesh::SetAnimationContext(blueprint::TAnimationContextHandle pContext)
 {
   m_pAnimationContext = pContext;
 }

@@ -50,7 +50,7 @@ void CAnimator::Play(float deltaTime)
 
     if (m_pContext->m_boneMap.find(channel.m_nodeName) != m_pContext->m_boneMap.end())
     {
-      TBoneModel& boneModel = m_pContext->m_boneMap[channel.m_nodeName];
+      blueprint::TBone& boneModel = m_pContext->m_boneMap[channel.m_nodeName];
       boneModel.m_localKeyframeTransform = transform.GetModelMatrix();
     }
   }
@@ -61,7 +61,7 @@ void CAnimator::Play(float deltaTime)
   m_time = std::fmod(m_time, m_pCurrentAnimation->m_duration);
 }
 
-glm::vec3 CAnimator::SearchCurrentPosition(const TChannel& channel)
+glm::vec3 CAnimator::SearchCurrentPosition(const blueprint::TChannel& channel)
 {
   for (size_t i = m_keyframeIndexCache.m_positionIndex; i < channel.m_positionKeys.size() - 1; i++)
   {
@@ -90,7 +90,7 @@ glm::vec3 CAnimator::SearchCurrentPosition(const TChannel& channel)
   return glm::vec3(0.0f);
 }
 
-glm::quat CAnimator::SearchCurrentRotation(const TChannel& channel)
+glm::quat CAnimator::SearchCurrentRotation(const blueprint::TChannel& channel)
 {
   for (size_t i = m_keyframeIndexCache.m_rotationIndex; i < channel.m_rotationKeys.size() - 1; i++)
   {
@@ -119,7 +119,7 @@ glm::quat CAnimator::SearchCurrentRotation(const TChannel& channel)
   return glm::quat(1.0f, 0.0f, 0.0f, 0.0f);
 }
 
-glm::vec3 CAnimator::SearchCurrentScaling(const TChannel& channel)
+glm::vec3 CAnimator::SearchCurrentScaling(const blueprint::TChannel& channel)
 {
   for (size_t i = m_keyframeIndexCache.m_scalingIndex; i < channel.m_scalingKeys.size() - 1; i++)
   {
@@ -148,7 +148,7 @@ glm::vec3 CAnimator::SearchCurrentScaling(const TChannel& channel)
   return glm::vec3(1.0f);
 }
 
-void CAnimator::ApplyKeyframeTransforms(TBoneModel& boneNode, const glm::mat4& parentTransform)
+void CAnimator::ApplyKeyframeTransforms(blueprint::TBone& boneNode, const glm::mat4& parentTransform)
 {
   const glm::mat4 globalInverse =
     m_pContext->m_globalInverseTransform;

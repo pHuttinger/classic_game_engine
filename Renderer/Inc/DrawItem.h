@@ -5,7 +5,7 @@
 #pragma once
 
 #include "Backend.h"
-#include <Common/Inc/ImportModel.h>
+#include <Common/Inc/Blueprint.h>
 
 namespace cge::render
 {
@@ -19,17 +19,17 @@ using TSamplerInfo = rhi::TSamplerCreateInfo;
 //----------------------------------------------------
 struct TDrawItemCreateInfo final
 {
-  std::string                   m_GeometryPassVertexShaderName;
-  std::string                   m_GeometryPassPixelShaderName;
-  std::string                   m_ShadowPassVertexShaderName;
-  std::vector<TVertexAttribute> m_vertexAttributes;
-  TDataHandle                   m_vertexData;
-  TDataHandle                   m_indexData;
-  size_t                        m_indexCount      = 0U;
-  size_t                        m_stride          = 0U;
-  ERasterizerState              m_rasterizerState = ERasterizerState::Solid;
-  TSamplerInfo                  m_samplerInfo;
-  std::vector<TTexture>         m_textures;
+  std::string                      m_GeometryPassVertexShaderName;
+  std::string                      m_GeometryPassPixelShaderName;
+  std::string                      m_ShadowPassVertexShaderName;
+  std::vector<TVertexAttribute>    m_vertexAttributes;
+  TDataHandle                      m_vertexData;
+  TDataHandle                      m_indexData;
+  size_t                           m_indexCount      = 0U;
+  size_t                           m_stride          = 0U;
+  ERasterizerState                 m_rasterizerState = ERasterizerState::Solid;
+  TSamplerInfo                     m_samplerInfo;
+  std::vector<blueprint::TTexture> m_textures;
 };
 
 //----------------------------------------------------

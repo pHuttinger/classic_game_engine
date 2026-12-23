@@ -7,7 +7,7 @@
 #include "Common.h"
 #include "FileSystem/ImageLoader.h"
 
-namespace cge
+namespace cge::blueprint
 {
 constexpr const size_t CGE_NUM_BONE_WEIGHTS = 4U;
 
@@ -21,9 +21,9 @@ enum EMeshType
 };
 
 //----------------------------------------------------
-// TVertexModel
+// TVertex
 //----------------------------------------------------
-struct TVertexModel final
+struct TVertex final
 {
   glm::vec3  m_position    = glm::vec3(0.0f);
   glm::vec3  m_normal      = glm::vec3(0.0f);
@@ -82,22 +82,22 @@ struct TAnimation final
 };
 
 //----------------------------------------------------
-// TBoneModel
+// TBone
 //----------------------------------------------------
-struct TBoneModel final
+struct TBone final
 {
-  size_t                   m_boneIndex              = 0U;
-  glm::mat4                m_offsetMatrix           = glm::mat4(1.0f);
-  glm::mat4                m_parentTransform        = glm::mat4(1.0f);
-  glm::mat4                m_localTransform         = glm::mat4(1.0f);
-  glm::mat4                m_localKeyframeTransform = glm::mat4(1.0f);
-  std::vector<TBoneModel*> m_children;
+  size_t              m_boneIndex              = 0U;
+  glm::mat4           m_offsetMatrix           = glm::mat4(1.0f);
+  glm::mat4           m_parentTransform        = glm::mat4(1.0f);
+  glm::mat4           m_localTransform         = glm::mat4(1.0f);
+  glm::mat4           m_localKeyframeTransform = glm::mat4(1.0f);
+  std::vector<TBone*> m_children;
 };
 
 //----------------------------------------------------
 // TBoneMap
 //----------------------------------------------------
-using TBoneMap = std::unordered_map<std::string, TBoneModel>;
+using TBoneMap = std::unordered_map<std::string, TBone>;
 
 //----------------------------------------------------
 // TAnimationContext
@@ -106,9 +106,11 @@ struct TAnimationContext final
 {
   glm::mat4               m_globalInverseTransform = glm::mat4(1.0f);
   TBoneMap                m_boneMap;
-  TBoneModel*             m_pRootBone              = nullptr;
+  TBone*                  m_pRootBone              = nullptr;
   std::vector<TAnimation> m_animations;
 };
+
+using TAnimationContextHandle = std::shared_ptr<TAnimationContext>;
 
 //----------------------------------------------------
 // TMaterial
@@ -131,23 +133,23 @@ struct TTexture final
 };
 
 //----------------------------------------------------
-// TMeshModel
+// TMesh
 //----------------------------------------------------
-struct TMeshModel final
+struct TMesh final
 {
-  EMeshType                           m_meshType = EMeshType::Static;
-  TMaterial                           m_material;
-  std::vector<TVertexModel>           m_vertices;
-  std::vector<uint32_t>               m_indices;
-  std::vector<TTexture>               m_textures;
+  EMeshType             m_meshType = EMeshType::Static;
+  TMaterial             m_material;
+  std::vector<TVertex>  m_vertices;
+  std::vector<uint32_t> m_indices;
+  std::vector<TTexture> m_textures;
 };
 
 //----------------------------------------------------
-// TActorModel
+// TActor
 //----------------------------------------------------
-struct TActorModel final
+struct TActor final
 {
-  std::vector<TMeshModel>             m_meshModels;
-  std::shared_ptr<TAnimationContext>  m_pAnimationContext;
+  std::vector<TMesh>                  m_meshes;
+  blueprint::TAnimationContextHandle  m_pAnimationContext;
 };
 }
