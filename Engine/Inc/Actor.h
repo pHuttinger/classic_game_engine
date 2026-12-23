@@ -12,8 +12,18 @@ namespace cge
 {
 class CInstance;
 
+//----------------------------------------------------
+// local definitions
+//----------------------------------------------------
+struct TStaticMeshInstance;
+struct TSkinnedMeshInstance;
+
+//----------------------------------------------------
+
 using TShaderDataHandle  = std::shared_ptr<render::CShaderData>;
-using TAnimatorHandle = std::unique_ptr<CAnimator>;
+using TAnimatorHandle    = std::unique_ptr<CAnimator>;
+using TStaticMeshHandle  = std::unique_ptr<TStaticMeshInstance>;
+using TSkinnedMeshHandle = std::unique_ptr<TSkinnedMeshInstance>;
 
 //----------------------------------------------------
 // TStaticMeshInstance
@@ -36,11 +46,8 @@ struct TSkinnedMeshInstance final
   TAnimatorHandle   m_pAnimator;
 };
 
-using TStaticMeshHandle  = std::unique_ptr<TStaticMeshInstance>;
-using TSkinnedMeshHandle = std::unique_ptr<TSkinnedMeshInstance>;
-
 //----------------------------------------------------
-// TStaticMeshInstance
+// CActor
 //----------------------------------------------------
 class CActor final
 {
