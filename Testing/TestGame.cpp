@@ -14,28 +14,27 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
   //--------------------------------------------------
 
   cge::filesystem::CAssimp assimp;
+  std::unique_ptr<cge::blueprint::TActor> pActorBlueprint;
 
   //--------------------------------------------------
-
-  //cge::blueprint::TActor man;
-  //if (cge::TResult result = assimp.LoadActorFromFile("models/lumberjack/lumberjack.glb", man); result.IsError())
-  //{
-  //  return result;
-  //}
-  //if (cge::TResult result = assetManager.CreateActor(man, m_pMan); result.IsError())
-  //{
-  //  return result;
-  //}
-  //m_pMan->GetTransform().GetScale() *= 2.0f;
-
-  //--------------------------------------------------
-
-  cge::blueprint::TActor monkey;
-  if (cge::TResult result = assimp.LoadActorFromFile("models/monkey/monkey.glb", monkey); result.IsError())
+  
+  if (cge::TResult result = assimp.LoadActorFromFile("models/lumberjack/lumberjack.glb", pActorBlueprint); result.IsError())
   {
     return result;
   }
-  if (cge::TResult result = assetManager.CreateActor(monkey, m_pMonkey); result.IsError())
+  if (cge::TResult result = assetManager.CreateActor(std::move(pActorBlueprint), m_pMan); result.IsError())
+  {
+    return result;
+  }
+  m_pMan->GetTransform().GetScale() *= 2.0f;
+
+  //--------------------------------------------------
+
+  if (cge::TResult result = assimp.LoadActorFromFile("models/monkey/monkey.glb", pActorBlueprint); result.IsError())
+  {
+    return result;
+  }
+  if (cge::TResult result = assetManager.CreateActor(std::move(pActorBlueprint), m_pMonkey); result.IsError())
   {
     return result;
   }
@@ -43,12 +42,11 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
 
   //--------------------------------------------------
 
-  cge::blueprint::TActor monkeyMetallic;
-  if (cge::TResult result = assimp.LoadActorFromFile("models/monkey/monkey_metallic.glb", monkeyMetallic); result.IsError())
+  if (cge::TResult result = assimp.LoadActorFromFile("models/monkey/monkey_metallic.glb", pActorBlueprint); result.IsError())
   {
     return result;
   }
-  if (cge::TResult result = assetManager.CreateActor(monkeyMetallic, m_pMonkeyMetallic); result.IsError())
+  if (cge::TResult result = assetManager.CreateActor(std::move(pActorBlueprint), m_pMonkeyMetallic); result.IsError())
   {
     return result;
   }
@@ -56,13 +54,12 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
 
   //--------------------------------------------------
 
-  cge::blueprint::TActor plane;
-  if (cge::TResult result = assimp.LoadActorFromFile("models/plane/plane.glb", plane); result.IsError())
+  if (cge::TResult result = assimp.LoadActorFromFile("models/plane/plane.glb", pActorBlueprint); result.IsError())
   {
     return result;
   }
   cge::CActor* pPlane = nullptr;
-  if (cge::TResult result = assetManager.CreateActor(plane, pPlane); result.IsError())
+  if (cge::TResult result = assetManager.CreateActor(std::move(pActorBlueprint), pPlane); result.IsError())
   {
     return result;
   }
@@ -70,13 +67,12 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
 
   //--------------------------------------------------
 
-  cge::blueprint::TActor ball;
-  if (cge::TResult result = assimp.LoadActorFromFile("models/ball/ball.glb", ball); result.IsError())
+  if (cge::TResult result = assimp.LoadActorFromFile("models/ball/ball.glb", pActorBlueprint); result.IsError())
   {
     return result;
   }
   cge::CActor* pBall = nullptr;
-  if (cge::TResult result = assetManager.CreateActor(ball, pBall); result.IsError())
+  if (cge::TResult result = assetManager.CreateActor(std::move(pActorBlueprint), pBall); result.IsError())
   {
     return result;
   }
@@ -121,7 +117,7 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
 
   //--------------------------------------------------
 
-  //pScene->AddActor(m_pMan);
+  pScene->AddActor(m_pMan);
   pScene->AddActor(m_pMonkey);
   pScene->AddActor(m_pMonkeyMetallic);
   pScene->AddActor(pPlane);
@@ -161,26 +157,26 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
 
 void CTestGame::OnTick(const float deltaTime)
 {
-  //if (cge::CKeyboard::IsKeyPressed('W'))
-  //{
-  //  m_pMan->SetAnimation(0U, "Walk");
-  //}
-  //else if (cge::CKeyboard::IsKeyReleased('W'))
-  //{
-  //  m_pMan->StopAnimation(0U);
-  //}
-  //if (!cge::CKeyboard::IsKeyDown('W'))
-  //{
-  //  if (cge::CKeyboard::IsKeyPressed('E'))
-  //  {
-  //    m_pMan->SetAnimation(0U, "Chop");
-  //  }
-  //  else if (cge::CKeyboard::IsKeyReleased('E'))
-  //  {
-  //    m_pMan->StopAnimation(0U);
-  //  }
-  //}
-  //m_pMan->Play(0U, deltaTime);
+  if (cge::CKeyboard::IsKeyPressed('W'))
+  {
+    m_pMan->GetAnimator().Set("Walk");
+  }
+  else if (cge::CKeyboard::IsKeyReleased('W'))
+  {
+    m_pMan->GetAnimator().Reset();
+  }
+  if (!cge::CKeyboard::IsKeyDown('W'))
+  {
+    if (cge::CKeyboard::IsKeyPressed('E'))
+    {
+      m_pMan->GetAnimator().Set("Chop");
+    }
+    else if (cge::CKeyboard::IsKeyReleased('E'))
+    {
+      m_pMan->GetAnimator().Reset();
+    }
+  }
+  m_pMan->GetAnimator().Play(deltaTime);
 
   //--------------------------------------------------
 
@@ -194,15 +190,15 @@ void CTestGame::OnTick(const float deltaTime)
 
   //--------------------------------------------------
 
-  //static float manRot = 200.0f;
-  //if (cge::CKeyboard::IsKeyDown('A'))
-  //{
-  //  m_pMan->GetTransform().Rotate(manRot * deltaTime, glm::vec3(0.0f, 1.0f, 0.0f));
-  //}
-  //else if (cge::CKeyboard::IsKeyDown('D'))
-  //{
-  //  m_pMan->GetTransform().Rotate(manRot * deltaTime * -1.0f, glm::vec3(0.0f, 1.0f, 0.0f));
-  //}
+  static float manRot = 200.0f;
+  if (cge::CKeyboard::IsKeyDown('A'))
+  {
+    m_pMan->GetTransform().Rotate(manRot * deltaTime, glm::vec3(0.0f, 1.0f, 0.0f));
+  }
+  else if (cge::CKeyboard::IsKeyDown('D'))
+  {
+    m_pMan->GetTransform().Rotate(manRot * deltaTime * -1.0f, glm::vec3(0.0f, 1.0f, 0.0f));
+  }
 
   //--------------------------------------------------
 

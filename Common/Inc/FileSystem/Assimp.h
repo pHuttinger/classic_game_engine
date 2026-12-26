@@ -20,17 +20,17 @@ class CAssimp final
 {
 public:
 
-  TResult LoadActorFromFile(const std::filesystem::path& filename, blueprint::TActor& actor);
+  TResult LoadActorFromFile(const std::filesystem::path& filename, std::unique_ptr<blueprint::TActor>& pActorBlueprint);
 
 private:
 
   uint32_t GetImportFlags() const;
   TResult ExtractMeshes(const std::filesystem::path& filename, const aiScene* pScene, blueprint::TActor& actor) const;
-  TResult ExtractMesh(const std::filesystem::path& filepath, const aiScene* pScene, aiMesh* pAiMesh, blueprint::TMesh& mesh) const;
+  TResult ExtractMesh(const std::filesystem::path& filepath, const aiScene* pScene, aiMesh* pAiMesh, blueprint::TActor& actor, blueprint::TMesh& mesh) const;
   void ExtractAnimations(const aiScene* pAiScene, blueprint::TActor& actor) const;
   void ProcessNode(const aiNode* pAiNode, blueprint::TNode*& pNode, const glm::mat4& parentTransform, blueprint::TActor& actor) const;
   void ExtractGeometry(aiMesh* pAiMesh, blueprint::TMesh& mesh) const;
-  void ExtractBones(aiMesh* pAiMesh, blueprint::TMesh& mesh) const;
+  void ExtractBones(aiMesh* pAiMesh, blueprint::TActor& actor, blueprint::TMesh& mesh) const;
   void ExtractMaterial(const aiScene* pAiScene, aiMesh* pMesh, blueprint::TMesh& mesh) const;
   TResult ExtractTextures(const std::filesystem::path& filepath, const aiScene* pScene, aiMesh* pMesh, blueprint::TMesh& mesh) const;
   blueprint::TVertex ExtractVertex(aiMesh* pAiMesh, const size_t vertexIndex) const;

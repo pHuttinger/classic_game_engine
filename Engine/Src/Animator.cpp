@@ -4,19 +4,20 @@
 
 #include "../Inc/Animator.h"
 #include "../Inc/Transform.h"
-#include "../Inc/SkinnedMesh.h"
+#include "../Inc/Actor.h"
 
 namespace cge
 {
-CAnimator::CAnimator(CSkinnedMesh& skinnedMesh)
-  : m_mesh(skinnedMesh)
+CAnimator::CAnimator(CActor& actor)
+  : m_actor(actor)
 {
-  m_pActorBlueprint = m_mesh.GetActorBlueprint();
 }
 
 void CAnimator::Set(const std::string& name)
 {
-  for (auto& animation : m_pActorBlueprint->m_animations)
+  blueprint::TActor& blueprint = *m_actor.GetBlueprint();
+
+  for (auto& animation : blueprint.m_animations)
   {
     if (animation.m_name == name)
     {
@@ -29,144 +30,152 @@ void CAnimator::Set(const std::string& name)
 
 void CAnimator::Reset()
 {
-  m_mesh.SetDefaultPose();
   m_pCurrentAnimation = nullptr;
-  m_time = 0.0f;
+  m_time              = 0.0f;
+
+  for (auto& mesh : m_actor.GetSkinnedMeshes())
+  {
+    mesh.m_pSkinnedMesh->SetDefaultPose();
+  }
 }
 
 void CAnimator::Play(float deltaTime)
 {
-  //TODO
-  //if (m_pCurrentAnimation == nullptr)
-  //{
-  //  return;
-  //}
+  if (m_pCurrentAnimation == nullptr)
+  {
+    return;
+  }
 
-  //for (auto& channel : m_pCurrentAnimation->m_channels)
-  //{
-  //  CTransform transform;
-  //  transform.SetPosition(SearchCurrentPosition(channel));
-  //  transform.SetRotation(SearchCurrentRotation(channel));
-  //  transform.SetScale   (SearchCurrentScaling (channel));
+  blueprint::TActor& blueprint = *m_actor.GetBlueprint();
 
-  //  if (m_pActorBlueprint->m_boneMap.find(channel.m_nodeName) != m_pContext->m_boneMap.end())
-  //  {
-  //    blueprint::TBone& boneModel = m_pContext->m_boneMap[channel.m_nodeName];
-  //    boneModel.m_localKeyframeTransform = transform.GetModelMatrix();
-  //  }
-  //}
+  for (auto& channel : m_pCurrentAnimation->m_channels)
+  {
+    CTransform transform;
+    transform.SetPosition(SearchCurrentPosition(channel));
+    transform.SetRotation(SearchCurrentRotation(channel));
+    transform.SetScale   (SearchCurrentScaling (channel));
 
-  //ApplyKeyframeTransforms(*m_pContext->m_pRootBone, glm::mat4(1.0f));
+    if (blueprint.m_boneMap.find(channel.m_nodeName) != blueprint.m_boneMap.end())
+    {
+      blueprint::TBone& boneModel = blueprint.m_boneMap[channel.m_nodeName];
+      boneModel.m_localKeyframeTransform = transform.GetModelMatrix();
+    }
+  }
 
-  //m_time += deltaTime * m_pCurrentAnimation->m_ticksPerSecond;
-  //m_time = std::fmod(m_time, m_pCurrentAnimation->m_duration);
+  ApplyKeyframeTransforms(*blueprint.m_pRootNode, glm::mat4(1.0f));
+
+  m_time += deltaTime * m_pCurrentAnimation->m_ticksPerSecond;
+  m_time = std::fmod(m_time, m_pCurrentAnimation->m_duration);
+
+  //TODO make it beautifil with method
+  for (auto& mesh : m_actor.GetSkinnedMeshes())
+  {
+    CSkinnedMesh& skinnedMesh = *mesh.m_pSkinnedMesh;
+
+    std::vector<glm::mat4> transforms;
+    transforms.resize(skinnedMesh.m_pBlueprint->m_bones.size());
+
+    for (auto* pBone : skinnedMesh.m_pBlueprint->m_bones)
+    {
+      glm::mat4 defaultTransform =
+        glm::inverse(blueprint.m_transform) *
+        pBone->m_parentTransform *
+        pBone->m_localKeyframeTransform *
+        pBone->m_offsetMatrix;
+
+      transforms[pBone->m_boneIndex] = defaultTransform;
+    }
+
+    skinnedMesh.SetBoneTransforms(transforms);
+  }
+}
+
+template <typename Keys, typename T, typename Lerp>
+T SampleKeys(const Keys& keys, float time, size_t& cache, const T& fallback, Lerp lerp)
+{
+  if (keys.size() < 2)
+  {
+    return keys.empty() ? fallback : keys.front().m_value;
+  }
+
+  const size_t segments = keys.size() - 1;
+  for (size_t n = 0; n < segments; ++n)
+  {
+    const size_t i = (cache + n) % segments;
+    const auto& a = keys[i];
+    const auto& b = keys[i + 1];
+
+    if (time >= a.m_time && time <= b.m_time)
+    {
+      cache = i;
+      const float factor = static_cast<float>((time - a.m_time) / (b.m_time - a.m_time));
+      return lerp(a.m_value, b.m_value, factor);
+    }
+  }
+
+  return fallback;
 }
 
 glm::vec3 CAnimator::SearchCurrentPosition(const blueprint::TChannel& channel)
 {
-  for (size_t i = m_keyframeIndexCache.m_positionIndex; i < channel.m_positionKeys.size() - 1; i++)
+  auto searchFunc = [](const glm::vec3& a, const glm::vec3& b, float f)
   {
-    const auto& keyframe1 = channel.m_positionKeys[i];
-    const auto& keyframe2 = channel.m_positionKeys[i + 1];
-    if (m_time >= keyframe1.m_time && m_time <= keyframe2.m_time)
-    {
-      m_keyframeIndexCache.m_positionIndex = i;
-      float factor = (m_time - keyframe1.m_time) / (keyframe2.m_time - keyframe1.m_time);
-      return glm::mix(keyframe1.m_value, keyframe2.m_value, factor);
-    }
-  }
+    return glm::mix(a, b, f);
+  };
 
-  for (size_t i = 0U; i < m_keyframeIndexCache.m_positionIndex; i++)
-  {
-    const auto& keyframe1 = channel.m_positionKeys[i];
-    const auto& keyframe2 = channel.m_positionKeys[i + 1];
-    if (m_time >= keyframe1.m_time && m_time <= keyframe2.m_time)
-    {
-      m_keyframeIndexCache.m_positionIndex = i;
-      float factor = (m_time - keyframe1.m_time) / (keyframe2.m_time - keyframe1.m_time);
-      return glm::mix(keyframe1.m_value, keyframe2.m_value, factor);
-    }
-  }
-
-  return glm::vec3(0.0f);
+  return SampleKeys(channel.m_positionKeys, m_time, m_keyframeIndexCache.m_positionIndex, glm::vec3(0.0f), searchFunc);
 }
 
 glm::quat CAnimator::SearchCurrentRotation(const blueprint::TChannel& channel)
 {
-  for (size_t i = m_keyframeIndexCache.m_rotationIndex; i < channel.m_rotationKeys.size() - 1; i++)
+  auto searchFunc = [](const glm::quat& a, const glm::quat& b, float f)
   {
-    const auto& keyframe1 = channel.m_rotationKeys[i];
-    const auto& keyframe2 = channel.m_rotationKeys[i + 1];
-    if (m_time >= keyframe1.m_time && m_time <= keyframe2.m_time)
-    {
-      m_keyframeIndexCache.m_rotationIndex = i;
-      float factor = (m_time - keyframe1.m_time) / (keyframe2.m_time - keyframe1.m_time);
-      return glm::slerp(keyframe1.m_value, keyframe2.m_value, factor);
-    }
-  }
+    return glm::slerp(a, b, f);
+  };
 
-  for (size_t i = 0U; i < m_keyframeIndexCache.m_rotationIndex; i++)
-  {
-    const auto& keyframe1 = channel.m_rotationKeys[i];
-    const auto& keyframe2 = channel.m_rotationKeys[i + 1];
-    if (m_time >= keyframe1.m_time && m_time <= keyframe2.m_time)
-    {
-      m_keyframeIndexCache.m_rotationIndex = i;
-      float factor = (m_time - keyframe1.m_time) / (keyframe2.m_time - keyframe1.m_time);
-      return glm::slerp(keyframe1.m_value, keyframe2.m_value, factor);
-    }
-  }
-
-  return glm::quat(1.0f, 0.0f, 0.0f, 0.0f);
+  return SampleKeys(channel.m_rotationKeys, m_time, m_keyframeIndexCache.m_rotationIndex, glm::quat(1.0f, 0.0f, 0.0f, 0.0f), searchFunc);
 }
 
 glm::vec3 CAnimator::SearchCurrentScaling(const blueprint::TChannel& channel)
 {
-  for (size_t i = m_keyframeIndexCache.m_scalingIndex; i < channel.m_scalingKeys.size() - 1; i++)
+  auto searchFunc = [](const glm::vec3& a, const glm::vec3& b, float f)
   {
-    const auto& keyframe1 = channel.m_scalingKeys[i];
-    const auto& keyframe2 = channel.m_scalingKeys[i + 1];
-    if (m_time >= keyframe1.m_time && m_time <= keyframe2.m_time)
-    {
-      m_keyframeIndexCache.m_scalingIndex = i;
-      float factor = (m_time - keyframe1.m_time) / (keyframe2.m_time - keyframe1.m_time);
-      return glm::mix(keyframe1.m_value, keyframe2.m_value, factor);
-    }
-  }
+    return glm::mix(a, b, f);
+  };
 
-  for (size_t i = 0U; i < m_keyframeIndexCache.m_scalingIndex; i++)
-  {
-    const auto& keyframe1 = channel.m_scalingKeys[i];
-    const auto& keyframe2 = channel.m_scalingKeys[i + 1];
-    if (m_time >= keyframe1.m_time && m_time <= keyframe2.m_time)
-    {
-      m_keyframeIndexCache.m_scalingIndex = i;
-      float factor = (m_time - keyframe1.m_time) / (keyframe2.m_time - keyframe1.m_time);
-      return glm::mix(keyframe1.m_value, keyframe2.m_value, factor);
-    }
-  }
-
-  return glm::vec3(1.0f);
+  return SampleKeys(channel.m_scalingKeys, m_time, m_keyframeIndexCache.m_scalingIndex, glm::vec3(1.0f), searchFunc);
 }
 
-void CAnimator::ApplyKeyframeTransforms(blueprint::TBone& boneNode, const glm::mat4& parentTransform)
+void CAnimator::ApplyKeyframeTransforms(blueprint::TNode& node, const glm::mat4& parentTransform)
 {
+  if (node.m_pBone == nullptr)
+  {
+    for (auto* child : node.m_childs)
+    {
+      ApplyKeyframeTransforms(*child, node.m_parentTransform * node.m_localTransform);
+    }
+    return;
+  }
+
+  blueprint::TActor& blueprint = *m_actor.GetBlueprint();
+  blueprint::TBone& bone = *node.m_pBone;
+
   const glm::mat4 globalInverse =
-    glm::inverse(m_pActorBlueprint->m_transform);
+    glm::inverse(blueprint.m_transform);
 
-  const glm::mat4 globalTransform     =
-    parentTransform                   *
-    boneNode.m_localKeyframeTransform ;
+  const glm::mat4 globalTransform =
+    parentTransform               *
+    bone.m_localKeyframeTransform ;
+                                  
+  const glm::mat4 finalTransform  =
+    globalInverse                 *
+    parentTransform               *
+    bone.m_localKeyframeTransform *
+    bone.m_offsetMatrix           ;
 
-  const glm::mat4 finalTransform      =
-    globalInverse                     *
-    parentTransform                   *
-    boneNode.m_localKeyframeTransform *
-    boneNode.m_offsetMatrix           ;
+  //TODO: m_mesh.SetBoneTransform(bone.m_boneIndex, finalTransform);
 
-  m_mesh.SetBoneTransform(boneNode.m_boneIndex, finalTransform);
-
-  for (auto* child : boneNode.m_children)
+  for (auto* child : node.m_childs)
   {
     ApplyKeyframeTransforms(*child, globalTransform);
   }

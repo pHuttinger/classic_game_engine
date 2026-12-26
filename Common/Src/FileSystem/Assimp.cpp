@@ -6,7 +6,7 @@
 
 namespace cge::filesystem
 {
-TResult CAssimp::LoadActorFromFile(const std::filesystem::path& filename, blueprint::TActor& actor)
+TResult CAssimp::LoadActorFromFile(const std::filesystem::path& filename, std::unique_ptr<blueprint::TActor>& pActorBlueprint)
 {
   Assimp::Importer importer;
 
@@ -17,6 +17,10 @@ TResult CAssimp::LoadActorFromFile(const std::filesystem::path& filename, bluepr
   {
     return TResult::Error("assimp: scene is nullptr");
   }
+
+  pActorBlueprint = std::make_unique<blueprint::TActor>();
+
+  blueprint::TActor& actor = *pActorBlueprint;
 
   ExtractMeshes(filename, pScene, actor);
   ProcessNode(pScene->mRootNode, actor.m_pRootNode, ToGlm(pScene->mRootNode->mTransformation), actor);
@@ -34,6 +38,7 @@ uint32_t CAssimp::GetImportFlags() const
          aiProcess_LimitBoneWeights |
          aiProcess_GlobalScale      ;
 }
+
 TResult CAssimp::ExtractMeshes(const std::filesystem::path& filename, const aiScene* pScene, blueprint::TActor& actor) const
 {
   for (size_t i = 0; i < pScene->mNumMeshes; i++)
@@ -41,7 +46,7 @@ TResult CAssimp::ExtractMeshes(const std::filesystem::path& filename, const aiSc
     aiMesh* pAiMesh = pScene->mMeshes[i];
 
     blueprint::TMesh mesh;
-    CGE_TRY(ExtractMesh(filename.parent_path(), pScene, pAiMesh, mesh));
+    CGE_TRY(ExtractMesh(filename.parent_path(), pScene, pAiMesh, actor, mesh));
 
     actor.m_meshes.push_back(mesh);
   }
@@ -49,14 +54,14 @@ TResult CAssimp::ExtractMeshes(const std::filesystem::path& filename, const aiSc
   return TResult::Okay();
 }
 
-TResult CAssimp::ExtractMesh(const std::filesystem::path& filepath, const aiScene* pAiScene, aiMesh* pAiMesh, blueprint::TMesh& mesh) const
+TResult CAssimp::ExtractMesh(const std::filesystem::path& filepath, const aiScene* pAiScene, aiMesh* pAiMesh, blueprint::TActor& actor, blueprint::TMesh& mesh) const
 {
   mesh.m_name = pAiMesh->mName.C_Str();
 
   ExtractGeometry(pAiMesh, mesh);
   ExtractWeights(pAiMesh, mesh);
   ExtractMaterial(pAiScene, pAiMesh, mesh);
-  ExtractBones(pAiMesh, mesh);
+  ExtractBones(pAiMesh, actor, mesh);
   CGE_TRY(ExtractTextures(filepath, pAiScene, pAiMesh, mesh));
 
   if (pAiMesh->HasBones())
@@ -66,7 +71,6 @@ TResult CAssimp::ExtractMesh(const std::filesystem::path& filepath, const aiScen
 
   return TResult::Okay();
 }
-
 
 void CAssimp::ExtractAnimations(const aiScene* pScene, blueprint::TActor& actor) const
 {
@@ -119,19 +123,26 @@ void CAssimp::ExtractAnimations(const aiScene* pScene, blueprint::TActor& actor)
 void CAssimp::ProcessNode(const aiNode* pAiNode, blueprint::TNode*& pNode, const glm::mat4& parentTransform, blueprint::TActor& actor) const
 {
   const glm::mat4 localTransform = ToGlm(pAiNode->mTransformation);
-  const glm::mat4 globalTransform = parentTransform * localTransform;
+  const std::string name = pAiNode->mName.C_Str();
 
   blueprint::TNode node
   {
+    .m_name            = name,
     .m_parentTransform = parentTransform,
     .m_localTransform  = localTransform,
   };
 
-  std::string name = pAiNode->mName.C_Str();
 
   actor.m_nodeMap[name] = node;
-
   pNode = &actor.m_nodeMap[name];
+
+  if (actor.m_boneMap.find(name) != actor.m_boneMap.end())
+  {
+    blueprint::TBone& bone = actor.m_boneMap[name];
+    bone.m_localTransform  = localTransform;
+    bone.m_parentTransform = parentTransform;
+    node.m_pBone           = &bone;
+  }
 
   for (size_t i = 0U; i < pAiNode->mNumMeshes; i++)
   {
@@ -141,6 +152,8 @@ void CAssimp::ProcessNode(const aiNode* pAiNode, blueprint::TNode*& pNode, const
 
   for (size_t i = 0U; i < pAiNode->mNumChildren; i++)
   {
+    const glm::mat4 globalTransform = parentTransform * localTransform;
+
     pNode->m_childs.emplace_back();
     ProcessNode(pAiNode->mChildren[i], pNode->m_childs.back(), globalTransform, actor);
   }
@@ -166,21 +179,24 @@ void CAssimp::ExtractGeometry(aiMesh* pAiMesh, blueprint::TMesh& model) const
   }
 }
 
-void CAssimp::ExtractBones(aiMesh* pAiMesh, blueprint::TMesh& mesh) const
+void CAssimp::ExtractBones(aiMesh* pAiMesh, blueprint::TActor& actor, blueprint::TMesh& mesh) const
 {
   for (size_t i = 0U; i < pAiMesh->mNumBones; i++)
   {
     const aiBone* pBone = pAiMesh->mBones[i];
-    const aiMatrix4x4 offsetMatrix = pBone->mOffsetMatrix;
 
     blueprint::TBone bone
     {
       .m_boneIndex    = i,
-      .m_offsetMatrix = ToGlm(offsetMatrix),
+      .m_offsetMatrix = ToGlm(pBone->mOffsetMatrix),
     };
 
     std::string name = pBone->mName.C_Str();
-    mesh.m_boneMap[name] = bone;
+    if (actor.m_boneMap.find(name) == actor.m_boneMap.end())
+    {
+      actor.m_boneMap[name] = bone;
+      mesh.m_bones.push_back(&actor.m_boneMap[name]);
+    }
   }
 }
 

@@ -130,7 +130,7 @@ struct TMesh final
   std::vector<TVertex>  m_vertices;
   std::vector<uint32_t> m_indices;
   std::vector<TTexture> m_textures;
-  TBoneMap              m_boneMap;
+  std::vector<TBone*>   m_bones;
 };
 
 //----------------------------------------------------
@@ -138,10 +138,12 @@ struct TMesh final
 //----------------------------------------------------
 struct TNode final
 {
+  std::string          m_name;
   std::vector<TMesh*>  m_meshes;
   glm::mat4            m_parentTransform = glm::mat4(1.0f);
   glm::mat4            m_localTransform  = glm::mat4(1.0f);
   std::vector<TNode*>  m_childs;
+  TBone*               m_pBone = nullptr;
 };
 
 //----------------------------------------------------
@@ -157,6 +159,7 @@ struct TActor final
   glm::mat4               m_transform = glm::mat4(1.0f);
   TNodeMap                m_nodeMap;
   TNode*                  m_pRootNode = nullptr;
+  TBoneMap                m_boneMap;
   std::vector<TMesh>      m_meshes;
   std::vector<TAnimation> m_animations;
 };

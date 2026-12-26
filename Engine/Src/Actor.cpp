@@ -9,6 +9,7 @@ namespace cge
 {
 CActor::CActor(CInstance& instance)
   : m_instance(instance)
+  , m_animator(*this)
 {
 }
 
@@ -55,29 +56,5 @@ TResult CActor::AddSkinnedMesh(CSkinnedMesh* pSkinnedMesh)
 void CActor::AddChild(CActor* pChild)
 {
   m_childs.push_back(pChild);
-}
-
-void CActor::SetAnimation(const size_t skinnedMeshIndex, const std::string& name)
-{
-  if (skinnedMeshIndex < m_skinnedMeshes.size())
-  {
-    m_skinnedMeshes[skinnedMeshIndex].m_animator.Set(name);
-  }
-}
-
-void CActor::Play(const size_t skinnedMeshIndex, const float deltaTime)
-{
-  if (skinnedMeshIndex < m_skinnedMeshes.size())
-  {
-    m_skinnedMeshes[skinnedMeshIndex].m_animator.Play(deltaTime);
-  }
-}
-
-void CActor::StopAnimation(const size_t skinnedMeshIndex)
-{
-  if (skinnedMeshIndex < m_skinnedMeshes.size())
-  {
-    m_skinnedMeshes[skinnedMeshIndex].m_animator.Reset();
-  }
 }
 }

@@ -8,7 +8,7 @@
 
 namespace cge
 {
-class CSkinnedMesh;
+class CActor;
 
 //---------------------------------------------------
 // TKeyframeIndexCache
@@ -27,7 +27,7 @@ class CAnimator final
 {
 public:
 
-  CAnimator(CSkinnedMesh& skinnedMesh);
+  CAnimator(CActor& actor);
 
   void Set(const std::string& name = "");
   void Play(const float deltaTime);
@@ -39,16 +39,11 @@ private:
   glm::quat SearchCurrentRotation(const blueprint::TChannel& channel);
   glm::vec3 SearchCurrentScaling(const blueprint::TChannel& channel);
 
-  glm::vec3 GetCurrentPosition(const blueprint::TVec3Key& keyframe1, const blueprint::TVec3Key& keyframe2);
-  glm::quat GetCurrentRotation(const blueprint::TQuatKey& keyframe1, const blueprint::TQuatKey& keyframe2);
-  glm::vec3 GetCurrentScaling(const blueprint::TVec3Key& keyframe1, const blueprint::TVec3Key& keyframe2);
+  void ApplyKeyframeTransforms(blueprint::TNode& node, const glm::mat4& parentTransform);
 
-  void ApplyKeyframeTransforms(blueprint::TBone& boneNode, const glm::mat4& parentTransform);
-
-  CSkinnedMesh&                      m_mesh;
-  std::shared_ptr<blueprint::TActor> m_pActorBlueprint;
-  blueprint::TAnimation*             m_pCurrentAnimation = nullptr;
-  float                              m_time              = 0.0f;
-  TKeyframeIndexCache                m_keyframeIndexCache;
+  CActor&                m_actor;
+  blueprint::TAnimation* m_pCurrentAnimation = nullptr;
+  TKeyframeIndexCache    m_keyframeIndexCache;
+  float                  m_time              = 0.0f;
 };
 }

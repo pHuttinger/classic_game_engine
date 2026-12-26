@@ -9,6 +9,7 @@ namespace cge
 TResult CSkinnedMesh::Initialize(render::CRenderer& renderer, const render::TDrawItemCreateInfo& createInfo)
 {
   CGE_TRY(renderer.GetDrawItemFactory().CreateDrawItem(createInfo, m_pDrawItem));
+
   return TResult::Okay();
 }
 
@@ -54,26 +55,24 @@ void CSkinnedMesh::SetBoneTransforms(const std::vector<glm::mat4>& transforms)
 
 void CSkinnedMesh::SetDefaultPose()
 {
-  //TODO
-  //auto& blueprint = m_pActorBlueprint;
+  std::vector<glm::mat4> transforms;
+  transforms.resize(m_pBlueprint->m_bones.size());
 
-  //std::vector<glm::mat4> transforms;
-  //transforms.resize(blueprint->m_boneMap.size());
+  for (auto* pBone: m_pBlueprint->m_bones)
+  {
+    glm::mat4 defaultTransform     =
+      //TODO pBone->m_globalInverseTransform *
+      pBone->m_parentTransform   *
+      pBone->m_localTransform    *
+      pBone->m_offsetMatrix      ;
 
-  //for (auto& kv : ctx->m_boneMap)
-  //{
-  //  glm::mat4 defaultPoseMatrix     =
-  //    ctx->m_globalInverseTransform *
-  //    kv.second.m_parentTransform   *
-  //    kv.second.m_localTransform    *
-  //    kv.second.m_offsetMatrix      ;
+    transforms[pBone->m_boneIndex] = defaultTransform;
+  }
 
-  //  transforms[kv.second.m_boneIndex] = defaultPoseMatrix;
-  //}
-
-  //SetBoneTransforms(transforms);
+  SetBoneTransforms(transforms);
 }
 
+//TODO resort methods
 void CSkinnedMesh::SetBoneTransform(const size_t boneIndex, const glm::mat4& transform)
 {
   if (boneIndex < CGE_MAX_BONES)
@@ -130,10 +129,5 @@ void CSkinnedMesh::SetMaterial(const blueprint::TMaterial& material)
   m_materialPixelShaderData.m_roughness = material.m_roughness;
   m_materialPixelShaderData.m_metallic  = material.m_metallic;
   m_materialPixelShaderData.m_emissive  = material.m_emissive;
-}
-
-void CSkinnedMesh::SetActorBlueprint(std::shared_ptr<blueprint::TActor> pActorBlueprint)
-{
-  m_pActorBlueprint = pActorBlueprint;
 }
 }

@@ -22,11 +22,11 @@ constexpr const char* SKINNED_MESH_SP_VS_NAME = "SP_VS_SkinnedMesh";
 //----------------------------------------------------
 struct TSkinnedMeshCreateInfo final
 {
-  std::vector<TVertexSkinnedMesh>    m_vertices;
-  std::vector<uint32_t>              m_indices;
-  blueprint::TMaterial               m_material;
-  std::vector<blueprint::TTexture>   m_textures;
-  std::shared_ptr<blueprint::TActor> m_pActorBlueprint;
+  std::vector<TVertexSkinnedMesh>  m_vertices;
+  std::vector<uint32_t>            m_indices;
+  blueprint::TMesh*                m_pBlueprint = nullptr;
+  blueprint::TMaterial             m_material;
+  std::vector<blueprint::TTexture> m_textures;
 };
 
 //----------------------------------------------------
@@ -37,25 +37,23 @@ class CSkinnedMesh
 friend class CActor;
 friend class CSceneManager;
 friend class CAssetManager;
+friend class CAnimator;
 
 public:
 
   TResult Initialize(render::CRenderer& renderer, const render::TDrawItemCreateInfo& createInfo);
   TResult SetRasterizerState(const ERasterizerState state);
   void SetMaterial(const blueprint::TMaterial& material);
-  void SetActorBlueprint(std::shared_ptr<blueprint::TActor> pActorBlueprint);
   void SetDefaultPose();
-  void SetBoneTransform(const size_t boneIndex, const glm::mat4& transform);
-
-  std::shared_ptr<blueprint::TActor> GetActorBlueprint() const { return m_pActorBlueprint; }
+  void SetBoneTransforms(const std::vector<glm::mat4>& transforms);
 
 private:
 
   TResult GetVertexShaderData(render::CRenderer& renderer, std::shared_ptr<render::CShaderData>& pShaderData);
   TResult GetMaterialPixelShaderData(render::CRenderer& renderer, std::shared_ptr<render::CShaderData>& pShaderData);
-  void SetBoneTransforms(const std::vector<glm::mat4>& transforms);
   void UpdateVertexShaderData(render::CShaderData* pShaderData, const glm::mat4& model);
   void UpdateMaterialPixelShaderData(render::CShaderData* pShaderData);
+  void SetBoneTransform(const size_t boneIndex, const glm::mat4& transform);
 
   static std::vector<TVertexAttribute> GetVertexAttributes();
 
@@ -65,10 +63,11 @@ private:
 
   render::CDrawItem* GetDrawItem() const { return m_pDrawItem.get(); };
 
+  void SetBlueprint(blueprint::TMesh* pBlueprint) { m_pBlueprint = pBlueprint; }
+
   std::unique_ptr<render::CDrawItem> m_pDrawItem;
+  blueprint::TMesh*                  m_pBlueprint = nullptr;
   TSkinnedMeshVertexShaderData       m_vertexShaderData;
   TMaterialPixelShaderData           m_materialPixelShaderData;
-  std::vector<blueprint::TAnimation> m_animations;
-  std::shared_ptr<blueprint::TActor> m_pActorBlueprint;
 };
 }

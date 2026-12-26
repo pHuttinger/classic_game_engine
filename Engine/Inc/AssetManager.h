@@ -38,26 +38,26 @@ public:
 
   //Actor
   CActor* CreateEmptyActor();
-  TResult CreateActor(blueprint::TActor& model, CActor*& pActor);
+  TResult CreateActor(std::unique_ptr<blueprint::TActor> pBlueprint, CActor*& pActor);
   void DestroyActor(CActor* pActor);
 
   //StaticMesh
   TResult CreateStaticMesh(TStaticMeshCreateInfo& createInfo, CStaticMesh*& pStaticMesh);
-  TResult CreateStaticMesh(blueprint::TMesh& model, CStaticMesh*& pStaticMesh);
+  TResult CreateStaticMesh(blueprint::TMesh& blueprint, CStaticMesh*& pStaticMesh);
   void DestroyStaticMesh(CStaticMesh* pStaticMesh);
 
   //SkinnedMesh
   TResult CreateSkinnedMesh(TSkinnedMeshCreateInfo& createInfo, CSkinnedMesh*& pSkinnedMesh);
-  TResult CreateSkinnedMesh(blueprint::TActor& actorModel, blueprint::TMesh& model, CSkinnedMesh*& pSkinnedMesh);
+  TResult CreateSkinnedMesh(blueprint::TMesh& blueprint, CSkinnedMesh*& pSkinnedMesh);
   void DestroySkinnedMesh(CSkinnedMesh* pSkinnedMesh);
 
 private:
 
-  TResult CreateActorsMeshes(blueprint::TActor& model, CActor* pActor);
+  TResult CreateActorsMeshes(blueprint::TActor& actorBlueprint, CActor* pActor);
 
   //CreateInfo - mappers
-  TStaticMeshCreateInfo StaticMeshCreateInfoFromMeshModel(blueprint::TMesh& meshModel) const;
-  TSkinnedMeshCreateInfo SkinnedMeshCreateInfoFromMeshModel(blueprint::TActor& actorModel, blueprint::TMesh& meshModel) const;
+  TStaticMeshCreateInfo StaticMeshCreateInfoFromMeshModel(blueprint::TMesh& blueprint) const;
+  TSkinnedMeshCreateInfo SkinnedMeshCreateInfoFromMeshModel(blueprint::TMesh& blueprint) const;
 
   CInstance& m_instance;
   TAssetStore m_assetStore;

@@ -46,11 +46,13 @@ CActor* CAssetManager::CreateEmptyActor()
   return m_assetStore.m_actors.back().get();
 }
 
-TResult CAssetManager::CreateActor(blueprint::TActor& model, CActor*& pActor)
+TResult CAssetManager::CreateActor(std::unique_ptr<blueprint::TActor> pBlueprint, CActor*& pActor)
 {
+  //TODO vllt hier die blueprint in den AssetStore bringen?
   pActor = CreateEmptyActor();
+  pActor->SetBlueprint(std::move(pBlueprint));
 
-  CGE_TRY(CreateActorsMeshes(model, pActor));
+  CGE_TRY(CreateActorsMeshes(*pActor->GetBlueprint(), pActor));
 
   return TResult::Okay();
 }
@@ -114,9 +116,9 @@ TResult CAssetManager::CreateStaticMesh(TStaticMeshCreateInfo& createInfo, CStat
   return TResult::Okay();
 }
 
-TResult CAssetManager::CreateStaticMesh(blueprint::TMesh& model, CStaticMesh*& pStaticMesh)
+TResult CAssetManager::CreateStaticMesh(blueprint::TMesh& blueprint, CStaticMesh*& pStaticMesh)
 {
-  TStaticMeshCreateInfo createInfo = StaticMeshCreateInfoFromMeshModel(model);
+  TStaticMeshCreateInfo createInfo = StaticMeshCreateInfoFromMeshModel(blueprint);
   CGE_TRY(CreateStaticMesh(createInfo, pStaticMesh));
   return TResult::Okay();
 }
@@ -172,8 +174,8 @@ TResult CAssetManager::CreateSkinnedMesh(TSkinnedMeshCreateInfo& createInfo, CSk
   auto skinnedMesh = std::make_unique<CSkinnedMesh>();
   CGE_TRY(skinnedMesh->Initialize(m_instance.GetRenderProxy().GetRenderer(), drawItem));
 
+  skinnedMesh->SetBlueprint(createInfo.m_pBlueprint);
   skinnedMesh->SetMaterial(createInfo.m_material);
-  skinnedMesh->SetActorBlueprint(createInfo.m_pActorBlueprint);
   skinnedMesh->SetDefaultPose();
 
   pSkinnedMesh = skinnedMesh.get();
@@ -182,9 +184,9 @@ TResult CAssetManager::CreateSkinnedMesh(TSkinnedMeshCreateInfo& createInfo, CSk
   return TResult::Okay();
 }
 
-TResult CAssetManager::CreateSkinnedMesh(blueprint::TActor& actorModel, blueprint::TMesh& model, CSkinnedMesh*& pSkinnedMesh)
+TResult CAssetManager::CreateSkinnedMesh(blueprint::TMesh& blueprint, CSkinnedMesh*& pSkinnedMesh)
 {
-  TSkinnedMeshCreateInfo createInfo = SkinnedMeshCreateInfoFromMeshModel(actorModel, model);
+  TSkinnedMeshCreateInfo createInfo = SkinnedMeshCreateInfoFromMeshModel(blueprint);
   CGE_TRY(CreateSkinnedMesh(createInfo, pSkinnedMesh));
   return TResult::Okay();
 }
@@ -210,23 +212,23 @@ void CAssetManager::DestroySkinnedMesh(CSkinnedMesh* pSkinnedMesh)
   );
 }
 
-TResult CAssetManager::CreateActorsMeshes(blueprint::TActor& model, CActor* pActor)
+TResult CAssetManager::CreateActorsMeshes(blueprint::TActor& actorBlueprint, CActor* pActor)
 {
-  for (auto& meshModel : model.m_meshes)
+  for (auto& meshBlueprint : actorBlueprint.m_meshes)
   {
-    switch (meshModel.m_type)
+    switch (meshBlueprint.m_type)
     {
       case blueprint::EMeshType::Static:
       {
         CStaticMesh* pStaticMesh = nullptr;
-        CGE_TRY(CreateStaticMesh(meshModel, pStaticMesh));
+        CGE_TRY(CreateStaticMesh(meshBlueprint, pStaticMesh));
         CGE_TRY(pActor->AddStaticMesh(pStaticMesh));
         break;
       }
       case blueprint::EMeshType::Skinned:
       {
         CSkinnedMesh* pSkinnedMesh = nullptr;
-        CGE_TRY(CreateSkinnedMesh(model, meshModel, pSkinnedMesh));
+        CGE_TRY(CreateSkinnedMesh(meshBlueprint, pSkinnedMesh));
         CGE_TRY(pActor->AddSkinnedMesh(pSkinnedMesh));
         break;
       }
@@ -236,16 +238,16 @@ TResult CAssetManager::CreateActorsMeshes(blueprint::TActor& model, CActor* pAct
   return TResult::Okay();
 }
 
-TStaticMeshCreateInfo CAssetManager::StaticMeshCreateInfoFromMeshModel(blueprint::TMesh& meshModel) const
+TStaticMeshCreateInfo CAssetManager::StaticMeshCreateInfoFromMeshModel(blueprint::TMesh& blueprint) const
 {
   TStaticMeshCreateInfo createInfo
   {
-    .m_indices  = meshModel.m_indices,
-    .m_material = meshModel.m_material,
-    .m_textures = meshModel.m_textures,
+    .m_indices  = blueprint.m_indices,
+    .m_material = blueprint.m_material,
+    .m_textures = blueprint.m_textures,
   };
 
-  for (auto& vertexModel : meshModel.m_vertices)
+  for (auto& vertexModel : blueprint.m_vertices)
   {
     TVertexStaticMesh vertex
     {
@@ -260,17 +262,17 @@ TStaticMeshCreateInfo CAssetManager::StaticMeshCreateInfoFromMeshModel(blueprint
   return createInfo;
 }
 
-TSkinnedMeshCreateInfo CAssetManager::SkinnedMeshCreateInfoFromMeshModel(blueprint::TActor& actorModel, blueprint::TMesh& meshModel) const
+TSkinnedMeshCreateInfo CAssetManager::SkinnedMeshCreateInfoFromMeshModel(blueprint::TMesh& blueprint) const
 {
   TSkinnedMeshCreateInfo createInfo
   {
-    .m_indices           = meshModel.m_indices,
-    .m_material          = meshModel.m_material,
-    .m_textures          = meshModel.m_textures,
-    //TODO.m_pActorBlueprint   = actorModel.m_pActorBlueprint,
+    .m_indices    = blueprint.m_indices,
+    .m_pBlueprint = &blueprint,
+    .m_material   = blueprint.m_material,
+    .m_textures   = blueprint.m_textures,
   };
 
-  for (auto& vertexModel : meshModel.m_vertices)
+  for (auto& vertexModel : blueprint.m_vertices)
   {
     TVertexSkinnedMesh vertex
     {
