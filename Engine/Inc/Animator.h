@@ -40,6 +40,7 @@ private:
   glm::vec3 SearchCurrentScaling(const blueprint::TChannel& channel);
 
   void ApplyKeyframeTransforms(blueprint::TNode& node, const glm::mat4& parentTransform);
+  void ApplyTransformInHierarchy(blueprint::TNode& node, const glm::mat4& transform);
 
   CActor&                m_actor;
   blueprint::TAnimation* m_pCurrentAnimation = nullptr;

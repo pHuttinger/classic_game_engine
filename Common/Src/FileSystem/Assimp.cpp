@@ -132,7 +132,6 @@ void CAssimp::ProcessNode(const aiNode* pAiNode, blueprint::TNode*& pNode, const
     .m_localTransform  = localTransform,
   };
 
-
   actor.m_nodeMap[name] = node;
   pNode = &actor.m_nodeMap[name];
 
@@ -141,7 +140,7 @@ void CAssimp::ProcessNode(const aiNode* pAiNode, blueprint::TNode*& pNode, const
     blueprint::TBone& bone = actor.m_boneMap[name];
     bone.m_localTransform  = localTransform;
     bone.m_parentTransform = parentTransform;
-    node.m_pBone           = &bone;
+    pNode->m_pBone         = &bone;
   }
 
   for (size_t i = 0U; i < pAiNode->mNumMeshes; i++)

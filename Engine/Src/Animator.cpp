@@ -66,28 +66,6 @@ void CAnimator::Play(float deltaTime)
 
   m_time += deltaTime * m_pCurrentAnimation->m_ticksPerSecond;
   m_time = std::fmod(m_time, m_pCurrentAnimation->m_duration);
-
-  //TODO make it beautifil with method
-  for (auto& mesh : m_actor.GetSkinnedMeshes())
-  {
-    CSkinnedMesh& skinnedMesh = *mesh.m_pSkinnedMesh;
-
-    std::vector<glm::mat4> transforms;
-    transforms.resize(skinnedMesh.m_pBlueprint->m_bones.size());
-
-    for (auto* pBone : skinnedMesh.m_pBlueprint->m_bones)
-    {
-      glm::mat4 defaultTransform =
-        glm::inverse(blueprint.m_transform) *
-        pBone->m_parentTransform *
-        pBone->m_localKeyframeTransform *
-        pBone->m_offsetMatrix;
-
-      transforms[pBone->m_boneIndex] = defaultTransform;
-    }
-
-    skinnedMesh.SetBoneTransforms(transforms);
-  }
 }
 
 template <typename Keys, typename T, typename Lerp>
@@ -150,18 +128,18 @@ void CAnimator::ApplyKeyframeTransforms(blueprint::TNode& node, const glm::mat4&
 {
   if (node.m_pBone == nullptr)
   {
-    for (auto* child : node.m_childs)
-    {
-      ApplyKeyframeTransforms(*child, node.m_parentTransform * node.m_localTransform);
-    }
+    const glm::mat4 globalTransform =
+      node.m_parentTransform        *
+      node.m_localTransform         ;
+
+    ApplyTransformInHierarchy(node, globalTransform);
     return;
   }
 
-  blueprint::TActor& blueprint = *m_actor.GetBlueprint();
   blueprint::TBone& bone = *node.m_pBone;
 
   const glm::mat4 globalInverse =
-    glm::inverse(blueprint.m_transform);
+    glm::inverse(m_actor.GetBlueprint()->m_transform);
 
   const glm::mat4 globalTransform =
     parentTransform               *
@@ -173,11 +151,19 @@ void CAnimator::ApplyKeyframeTransforms(blueprint::TNode& node, const glm::mat4&
     bone.m_localKeyframeTransform *
     bone.m_offsetMatrix           ;
 
-  //TODO: m_mesh.SetBoneTransform(bone.m_boneIndex, finalTransform);
+  for (auto& mesh : m_actor.GetSkinnedMeshes())
+  {
+    mesh.m_pSkinnedMesh->SetBoneTransform(bone.m_boneIndex, finalTransform);
+  }
 
+  ApplyTransformInHierarchy(node, globalTransform);
+}
+
+void CAnimator::ApplyTransformInHierarchy(blueprint::TNode& node, const glm::mat4& transform)
+{
   for (auto* child : node.m_childs)
   {
-    ApplyKeyframeTransforms(*child, globalTransform);
+    ApplyKeyframeTransforms(*child, transform);
   }
 }
 }
