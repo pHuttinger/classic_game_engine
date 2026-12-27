@@ -39,6 +39,8 @@ public:
   //Actor
   CActor* CreateEmptyActor();
   TResult CreateActor(std::unique_ptr<blueprint::TActor> pBlueprint, CActor*& pActor);
+  TResult BuildNodeTree(CActor& actor);
+  TResult ProcessNode(blueprint::TNode& blueprintNode, CActor& actor, TNode*& pNode);
   void DestroyActor(CActor* pActor);
 
   //StaticMesh
@@ -52,8 +54,6 @@ public:
   void DestroySkinnedMesh(CSkinnedMesh* pSkinnedMesh);
 
 private:
-
-  TResult CreateActorsMeshes(blueprint::TActor& actorBlueprint, CActor* pActor);
 
   //CreateInfo - mappers
   TStaticMeshCreateInfo StaticMeshCreateInfoFromMeshModel(blueprint::TMesh& blueprint) const;

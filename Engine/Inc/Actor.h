@@ -38,6 +38,18 @@ struct TSkinnedMeshInstance final
 };
 
 //----------------------------------------------------
+// TNode
+//----------------------------------------------------
+struct TNode final
+{
+  std::string                       m_name;
+  glm::mat4                         m_transform = glm::mat4(1.0f);
+  std::vector<TNode*>               m_childs;
+  std::vector<TStaticMeshInstance>  m_staticMeshes;
+  std::vector<TSkinnedMeshInstance> m_skinnedMeshes;
+};
+
+//----------------------------------------------------
 // TStaticMeshInstance
 //----------------------------------------------------
 class CActor final
@@ -46,16 +58,15 @@ public:
 
   CActor(CInstance& instance);
 
-  TResult AddStaticMesh(CStaticMesh* pStaticMesh);
-  TResult AddSkinnedMesh(CSkinnedMesh* pSkinnedMesh);
-  void AddChild(CActor* pChild);
+  TNode* CreateNode(const std::string& name);
+  void AddChildNode(const std::string& parentNodeName, TNode* pNode);
+  TResult AttachStaticMeshToNode(const std::string& nodeName, CStaticMesh* pStaticMesh);
+  TResult AttachSkinnedMeshToNode(const std::string& nodeName, CSkinnedMesh* pSkinnedMesh);
 
+  blueprint::TActor& GetBlueprint() { return *m_pBlueprint.get(); }
   CTransform& GetTransform() { return m_transform; }
-  blueprint::TActor* GetBlueprint() { return m_pBlueprint.get(); }
-  const std::vector<TStaticMeshInstance>& GetStaticMeshes() const { return m_staticMeshes; }
-  const std::vector<TSkinnedMeshInstance>& GetSkinnedMeshes() const { return m_skinnedMeshes; }
-  const std::vector<CActor*> GetChilds() const { return m_childs; }
   CAnimator& GetAnimator() { return m_animator; }
+  TNode* GetRootNode() { return m_pRootNode; }
 
   void SetBlueprint(std::unique_ptr<blueprint::TActor> pBlueprint) { m_pBlueprint = std::move(pBlueprint); }
 
@@ -64,9 +75,8 @@ private:
   CInstance&                         m_instance;
   std::unique_ptr<blueprint::TActor> m_pBlueprint;
   CTransform                         m_transform;
-  std::vector<TStaticMeshInstance>   m_staticMeshes;
-  std::vector<TSkinnedMeshInstance>  m_skinnedMeshes;
-  std::vector<CActor*>               m_childs;
   CAnimator                          m_animator;
+  std::map<std::string, TNode>       m_nodeMap;
+  TNode*                             m_pRootNode = nullptr;
 };
 }

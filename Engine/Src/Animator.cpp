@@ -15,7 +15,7 @@ CAnimator::CAnimator(CActor& actor)
 
 void CAnimator::Set(const std::string& name)
 {
-  blueprint::TActor& blueprint = *m_actor.GetBlueprint();
+  blueprint::TActor& blueprint = m_actor.GetBlueprint();
 
   for (auto& animation : blueprint.m_animations)
   {
@@ -33,10 +33,11 @@ void CAnimator::Reset()
   m_pCurrentAnimation = nullptr;
   m_time              = 0.0f;
 
-  for (auto& mesh : m_actor.GetSkinnedMeshes())
-  {
-    mesh.m_pSkinnedMesh->SetDefaultPose();
-  }
+  //TODO
+  //for (auto& mesh : m_actor.GetSkinnedMeshes())
+  //{
+  //  mesh.m_pSkinnedMesh->SetDefaultPose();
+  //}
 }
 
 void CAnimator::Play(float deltaTime)
@@ -46,7 +47,7 @@ void CAnimator::Play(float deltaTime)
     return;
   }
 
-  blueprint::TActor& blueprint = *m_actor.GetBlueprint();
+  blueprint::TActor& blueprint = m_actor.GetBlueprint();
 
   for (auto& channel : m_pCurrentAnimation->m_channels)
   {
@@ -139,7 +140,7 @@ void CAnimator::ApplyKeyframeTransforms(blueprint::TNode& node, const glm::mat4&
   blueprint::TBone& bone = *node.m_pBone;
 
   const glm::mat4 globalInverse =
-    glm::inverse(m_actor.GetBlueprint()->m_transform);
+    glm::inverse(m_actor.GetBlueprint().m_transform);
 
   const glm::mat4 globalTransform =
     parentTransform               *
@@ -151,10 +152,11 @@ void CAnimator::ApplyKeyframeTransforms(blueprint::TNode& node, const glm::mat4&
     bone.m_localKeyframeTransform *
     bone.m_offsetMatrix           ;
 
-  for (auto& mesh : m_actor.GetSkinnedMeshes())
+  //TODO
+ /* for (auto& mesh : m_actor.GetSkinnedMeshes())
   {
     mesh.m_pSkinnedMesh->SetBoneTransform(bone.m_boneIndex, finalTransform);
-  }
+  }*/
 
   ApplyTransformInHierarchy(node, globalTransform);
 }

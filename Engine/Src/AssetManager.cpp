@@ -48,11 +48,61 @@ CActor* CAssetManager::CreateEmptyActor()
 
 TResult CAssetManager::CreateActor(std::unique_ptr<blueprint::TActor> pBlueprint, CActor*& pActor)
 {
-  //TODO vllt hier die blueprint in den AssetStore bringen?
   pActor = CreateEmptyActor();
   pActor->SetBlueprint(std::move(pBlueprint));
 
-  CGE_TRY(CreateActorsMeshes(*pActor->GetBlueprint(), pActor));
+  CGE_TRY(BuildNodeTree(*pActor));
+
+  return TResult::Okay();
+}
+
+TResult CAssetManager::BuildNodeTree(CActor& actor)
+{
+  blueprint::TActor& blueprint = actor.GetBlueprint();
+  if (blueprint.m_pRootNode == nullptr)
+  {
+    return TResult::Error("rootNode can't be null");
+  }
+
+  TNode* rootNode = nullptr;
+  CGE_TRY(ProcessNode(*blueprint.m_pRootNode, actor, rootNode));
+  return TResult::Okay();
+}
+
+TResult CAssetManager::ProcessNode(blueprint::TNode& blueprintNode, CActor& actor, TNode*& pNode)
+{
+  pNode = actor.CreateNode(blueprintNode.m_name);
+  pNode->m_name      = blueprintNode.m_name;
+  pNode->m_transform = blueprintNode.m_localTransform;
+
+  //TODO create own method for this
+  for (auto& mesh : blueprintNode.m_meshes)
+  {
+    switch (mesh->m_type)
+    {
+      case blueprint::EMeshType::Static:
+      {
+        CStaticMesh* pStaticMesh = nullptr;
+        CGE_TRY(CreateStaticMesh(*mesh, pStaticMesh));
+        actor.AttachStaticMeshToNode(blueprintNode.m_name, pStaticMesh);
+        break;
+      }
+      case blueprint::EMeshType::Skinned:
+      {
+        CSkinnedMesh* pSkinnedMesh = nullptr;
+        CGE_TRY(CreateSkinnedMesh(*mesh, pSkinnedMesh));
+        actor.AttachSkinnedMeshToNode(blueprintNode.m_name, pSkinnedMesh);
+        break;
+      }
+    }
+  }
+  
+  for (auto& child : blueprintNode.m_childs)
+  {
+    TNode* pChildNode = nullptr;
+    CGE_TRY(ProcessNode(*child, actor, pChildNode));
+    pNode->m_childs.push_back(pChildNode);
+  }
 
   return TResult::Okay();
 }
@@ -210,32 +260,6 @@ void CAssetManager::DestroySkinnedMesh(CSkinnedMesh* pSkinnedMesh)
     removeIter,
     m_assetStore.m_skinnedMeshes.end()
   );
-}
-
-TResult CAssetManager::CreateActorsMeshes(blueprint::TActor& actorBlueprint, CActor* pActor)
-{
-  for (auto& meshBlueprint : actorBlueprint.m_meshes)
-  {
-    switch (meshBlueprint.m_type)
-    {
-      case blueprint::EMeshType::Static:
-      {
-        CStaticMesh* pStaticMesh = nullptr;
-        CGE_TRY(CreateStaticMesh(meshBlueprint, pStaticMesh));
-        CGE_TRY(pActor->AddStaticMesh(pStaticMesh));
-        break;
-      }
-      case blueprint::EMeshType::Skinned:
-      {
-        CSkinnedMesh* pSkinnedMesh = nullptr;
-        CGE_TRY(CreateSkinnedMesh(meshBlueprint, pSkinnedMesh));
-        CGE_TRY(pActor->AddSkinnedMesh(pSkinnedMesh));
-        break;
-      }
-    }
-  }
-
-  return TResult::Okay();
 }
 
 TStaticMeshCreateInfo CAssetManager::StaticMeshCreateInfoFromMeshModel(blueprint::TMesh& blueprint) const

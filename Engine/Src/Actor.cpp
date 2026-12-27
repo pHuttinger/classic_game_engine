@@ -13,8 +13,41 @@ CActor::CActor(CInstance& instance)
 {
 }
 
-TResult CActor::AddStaticMesh(CStaticMesh* pStaticMesh)
+TNode* CActor::CreateNode(const std::string& name)
 {
+  if (m_nodeMap.find(name) == m_nodeMap.end())
+  {
+    m_nodeMap[name] = TNode();
+  }
+
+  TNode* pNode = &m_nodeMap[name];
+
+  if (m_nodeMap.size() == 1U)
+  {
+    m_pRootNode = pNode;
+  }
+
+  return pNode;
+}
+
+void CActor::AddChildNode(const std::string& parentNodeName, TNode* pNode)
+{
+  if (m_nodeMap.find(parentNodeName) == m_nodeMap.end())
+  {
+    return;
+  }
+
+  TNode& parentNode = m_nodeMap[parentNodeName];
+  parentNode.m_childs.push_back(pNode);
+}
+
+TResult CActor::AttachStaticMeshToNode(const std::string& nodeName, CStaticMesh* pStaticMesh)
+{
+  if (m_nodeMap.find(nodeName) == m_nodeMap.end())
+  {
+    return TResult::Error("node '" + nodeName + "' not found");
+  }
+
   std::shared_ptr<render::CShaderData> pVertexShaderData;
   CGE_TRY(pStaticMesh->GetVertexShaderData(m_instance.GetRenderProxy().GetRenderer(), pVertexShaderData));
 
@@ -23,18 +56,23 @@ TResult CActor::AddStaticMesh(CStaticMesh* pStaticMesh)
 
   TStaticMeshInstance staticMeshContext
   {
-    .m_pStaticMesh = pStaticMesh,
+    .m_pStaticMesh       = pStaticMesh,
     .m_pVertexShaderData = pVertexShaderData,
-    .m_pPixelShaderData = pPixelShaderData,
+    .m_pPixelShaderData  = pPixelShaderData,
   };
 
-  m_staticMeshes.push_back(staticMeshContext);
+  m_nodeMap[nodeName].m_staticMeshes.push_back(staticMeshContext);
 
   return TResult::Okay();
 }
 
-TResult CActor::AddSkinnedMesh(CSkinnedMesh* pSkinnedMesh)
+TResult CActor::AttachSkinnedMeshToNode(const std::string& nodeName, CSkinnedMesh* pSkinnedMesh)
 {
+  if (m_nodeMap.find(nodeName) == m_nodeMap.end())
+  {
+    return TResult::Error("node '" + nodeName + "' not found");
+  }
+
   std::shared_ptr<render::CShaderData> pVertexShaderData;
   CGE_TRY(pSkinnedMesh->GetVertexShaderData(m_instance.GetRenderProxy().GetRenderer(), pVertexShaderData));
 
@@ -43,18 +81,13 @@ TResult CActor::AddSkinnedMesh(CSkinnedMesh* pSkinnedMesh)
 
   TSkinnedMeshInstance skinnedMeshContext
   {
-    .m_pSkinnedMesh = pSkinnedMesh,
+    .m_pSkinnedMesh      = pSkinnedMesh,
     .m_pVertexShaderData = pVertexShaderData,
-    .m_pPixelShaderData = pPixelShaderData,
+    .m_pPixelShaderData  = pPixelShaderData,
   };
 
-  m_skinnedMeshes.push_back(skinnedMeshContext);
+  m_nodeMap[nodeName].m_skinnedMeshes.push_back(skinnedMeshContext);
 
   return TResult::Okay();
-}
-
-void CActor::AddChild(CActor* pChild)
-{
-  m_childs.push_back(pChild);
 }
 }

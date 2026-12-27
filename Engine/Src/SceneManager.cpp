@@ -69,27 +69,36 @@ void CSceneManager::EvaluateCurrentScene()
 
   for (CActor* pActor : m_pCurrentScene->GetActors())
   {
-    EvaluateActor(pActor, glm::mat4(1.0f));
+    EvaluateActor(pActor);
   }
 }
 
-void CSceneManager::EvaluateActor(CActor* pActor, const glm::mat4& parentModel)
+void CSceneManager::EvaluateActor(CActor* pActor)
 {
-  glm::mat4 model = parentModel * pActor->GetTransform().GetModelMatrix();
+  const glm::mat4 model =
+    glm::inverse(pActor->GetBlueprint().m_transform) *
+    pActor->GetTransform().GetModelMatrix()          ;
 
-  for (CActor* pChild : pActor->GetChilds())
+  ProcessNode(pActor->GetRootNode(), model);
+}
+
+void CSceneManager::ProcessNode(TNode* pNode, const glm::mat4& parentTransform)
+{
+  const glm::mat4 globalTransform = parentTransform * pNode->m_transform;
+
+  for (auto& staticMesh : pNode->m_staticMeshes)
   {
-    EvaluateActor(pChild, model);
+    EvaluateStaticMesh(globalTransform, staticMesh);
   }
 
-  for (auto& staticMesh : pActor->GetStaticMeshes())
+  for (auto& skinnedMesh : pNode->m_skinnedMeshes)
   {
-    EvaluateStaticMesh(model, staticMesh);
+    EvaluateSkinnedMesh(globalTransform, skinnedMesh);
   }
 
-  for (auto& skinnedMesh : pActor->GetSkinnedMeshes())
+  for (auto* pChild : pNode->m_childs)
   {
-    EvaluateSkinnedMesh(model, skinnedMesh);
+    ProcessNode(pChild, globalTransform);
   }
 }
 

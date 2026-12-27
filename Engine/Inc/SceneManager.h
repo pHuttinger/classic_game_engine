@@ -28,7 +28,8 @@ public:
 private:
 
   void EvaluateCurrentScene();
-  void EvaluateActor(CActor* pActor, const glm::mat4& parentModel);
+  void EvaluateActor(CActor* pActor);
+  void ProcessNode(TNode* pNode, const glm::mat4& parentTransform);
   void EvaluateStaticMesh(const glm::mat4& model, const TStaticMeshInstance& staticMeshInstance);
   void EvaluateSkinnedMesh(const glm::mat4& model, const TSkinnedMeshInstance& skinnedMeshInstance);
 
