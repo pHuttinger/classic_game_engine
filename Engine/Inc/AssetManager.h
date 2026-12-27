@@ -41,6 +41,7 @@ public:
   TResult CreateActor(std::unique_ptr<blueprint::TActor> pBlueprint, CActor*& pActor);
   TResult BuildNodeTree(CActor& actor);
   TResult ProcessNode(blueprint::TNode& blueprintNode, CActor& actor, TNode*& pNode);
+  TResult CreateNodeMeshes(blueprint::TNode& blueprintNode, CActor& actor);
   void DestroyActor(CActor* pActor);
 
   //StaticMesh

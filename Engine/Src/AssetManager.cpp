@@ -75,7 +75,20 @@ TResult CAssetManager::ProcessNode(blueprint::TNode& blueprintNode, CActor& acto
   pNode->m_name      = blueprintNode.m_name;
   pNode->m_transform = blueprintNode.m_localTransform;
 
-  //TODO create own method for this
+  CGE_TRY(CreateNodeMeshes(blueprintNode, actor));
+  
+  for (auto& child : blueprintNode.m_childs)
+  {
+    TNode* pChildNode = nullptr;
+    CGE_TRY(ProcessNode(*child, actor, pChildNode));
+    pNode->m_childs.push_back(pChildNode);
+  }
+
+  return TResult::Okay();
+}
+
+TResult CAssetManager::CreateNodeMeshes(blueprint::TNode& blueprintNode, CActor& actor)
+{
   for (auto& mesh : blueprintNode.m_meshes)
   {
     switch (mesh->m_type)
@@ -95,13 +108,6 @@ TResult CAssetManager::ProcessNode(blueprint::TNode& blueprintNode, CActor& acto
         break;
       }
     }
-  }
-  
-  for (auto& child : blueprintNode.m_childs)
-  {
-    TNode* pChildNode = nullptr;
-    CGE_TRY(ProcessNode(*child, actor, pChildNode));
-    pNode->m_childs.push_back(pChildNode);
   }
 
   return TResult::Okay();
