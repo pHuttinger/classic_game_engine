@@ -33,11 +33,10 @@ void CAnimator::Reset()
   m_pCurrentAnimation = nullptr;
   m_time              = 0.0f;
 
-  //TODO
-  //for (auto& mesh : m_actor.GetSkinnedMeshes())
-  //{
-  //  mesh.m_pSkinnedMesh->SetDefaultPose();
-  //}
+  for (auto& mesh : m_actor.GetSkinnedMeshes())
+  {
+    mesh->SetDefaultPose();
+  }
 }
 
 void CAnimator::Play(float deltaTime)
@@ -152,11 +151,10 @@ void CAnimator::ApplyKeyframeTransforms(blueprint::TNode& node, const glm::mat4&
     bone.m_localKeyframeTransform *
     bone.m_offsetMatrix           ;
 
-  //TODO
- /* for (auto& mesh : m_actor.GetSkinnedMeshes())
+  for (auto& mesh : m_actor.GetSkinnedMeshes())
   {
-    mesh.m_pSkinnedMesh->SetBoneTransform(bone.m_boneIndex, finalTransform);
-  }*/
+    mesh->SetBoneTransform(bone.m_boneIndex, finalTransform);
+  }
 
   ApplyTransformInHierarchy(node, globalTransform);
 }

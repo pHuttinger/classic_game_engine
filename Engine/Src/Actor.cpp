@@ -88,6 +88,12 @@ TResult CActor::AttachSkinnedMeshToNode(const std::string& nodeName, CSkinnedMes
 
   m_nodeMap[nodeName].m_skinnedMeshes.push_back(skinnedMeshContext);
 
+  if (!std::any_of(m_skinnedMeshes.cbegin(), m_skinnedMeshes.cend(),
+                  [pSkinnedMesh](CSkinnedMesh* p) { return p == pSkinnedMesh; }))
+  {
+    m_skinnedMeshes.push_back(pSkinnedMesh);
+  }
+
   return TResult::Okay();
 }
 }
