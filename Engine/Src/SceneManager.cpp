@@ -42,17 +42,17 @@ void CSceneManager::SetCurrentScene(const std::string& name)
   }
 
   m_pCurrentScene = m_scenes[name].get();
-  RefreshCurrentScene();
+  RefreshScene();
 }
 
-void CSceneManager::RefreshCurrentScene()
+void CSceneManager::RefreshScene()
 {
   render::CFrameInput& frameInput = m_instance.GetRenderProxy().GetFrameInput();
   frameInput.SetPointLights(m_pCurrentScene->GetPointLights());
   frameInput.SetShadowTexelSize(m_pCurrentScene->GetSun().GetTexelSize());
 }
 
-void CSceneManager::EvaluateCurrentScene()
+void CSceneManager::EvaluateScene()
 {
   if (m_pCurrentScene == nullptr || m_pCurrentScene->GetCurrentCamera() == nullptr)
   {
@@ -69,17 +69,22 @@ void CSceneManager::EvaluateCurrentScene()
 
   for (CActor* pActor : m_pCurrentScene->GetActors())
   {
-    EvaluateActor(pActor);
+    EvaluateActor(pActor, glm::inverse(pActor->GetBlueprint().m_transform));
   }
 }
 
-void CSceneManager::EvaluateActor(CActor* pActor)
+void CSceneManager::EvaluateActor(CActor* pActor, const glm::mat4& parentTransform)
 {
-  const glm::mat4 model =
-    glm::inverse(pActor->GetBlueprint().m_transform) *
-    pActor->GetTransform().GetModelMatrix()          ;
+  const glm::mat4 model                    =
+    parentTransform                        *
+    pActor->GetTransform().GetModelMatrix();
 
   ProcessNode(pActor->GetRootNode(), model);
+
+  for (auto* pChild : pActor->GetChilds())
+  {
+    EvaluateActor(pChild, model);
+  }
 }
 
 void CSceneManager::ProcessNode(TNode* pNode, const glm::mat4& parentTransform)

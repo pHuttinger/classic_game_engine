@@ -23,12 +23,12 @@ public:
 
   TResult CreateScene(const TSceneCreateInfo& createInfo, CScene*& pScene);
   void SetCurrentScene(const std::string& name);
-  void RefreshCurrentScene();
+  void RefreshScene();
 
 private:
 
-  void EvaluateCurrentScene();
-  void EvaluateActor(CActor* pActor);
+  void EvaluateScene();
+  void EvaluateActor(CActor* pActor, const glm::mat4& parentTransform);
   void ProcessNode(TNode* pNode, const glm::mat4& parentTransform);
   void EvaluateStaticMesh(const glm::mat4& model, const TStaticMeshInstance& staticMeshInstance);
   void EvaluateSkinnedMesh(const glm::mat4& model, const TSkinnedMeshInstance& skinnedMeshInstance);

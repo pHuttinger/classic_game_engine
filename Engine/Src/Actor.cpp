@@ -30,7 +30,7 @@ TNode* CActor::CreateNode(const std::string& name)
   return pNode;
 }
 
-void CActor::AddChildNode(const std::string& parentNodeName, TNode* pNode)
+void CActor::AttachNode(const std::string& parentNodeName, TNode* pNode)
 {
   if (m_nodeMap.find(parentNodeName) == m_nodeMap.end())
   {
@@ -88,12 +88,30 @@ TResult CActor::AttachSkinnedMeshToNode(const std::string& nodeName, CSkinnedMes
 
   m_nodeMap[nodeName].m_skinnedMeshes.push_back(skinnedMeshContext);
 
-  if (!std::any_of(m_skinnedMeshes.cbegin(), m_skinnedMeshes.cend(),
-                  [pSkinnedMesh](CSkinnedMesh* p) { return p == pSkinnedMesh; }))
-  {
-    m_skinnedMeshes.push_back(pSkinnedMesh);
-  }
+  AddSkinnedMeshForAnimator(pSkinnedMesh);
 
   return TResult::Okay();
+}
+
+void CActor::AddChild(CActor* pChild)
+{
+  m_childs.push_back(pChild);
+}
+
+void CActor::AddSkinnedMeshForAnimator(CSkinnedMesh* pMesh)
+{
+  auto existsFunc = [pMesh](CSkinnedMesh* p)
+  {
+    return p == pMesh;
+  };
+
+  bool exists = std::any_of(m_skinnedMeshes.cbegin(),
+                            m_skinnedMeshes.cend(),
+                            existsFunc);
+
+  if (!exists)
+  {
+    m_skinnedMeshes.push_back(pMesh);
+  }
 }
 }

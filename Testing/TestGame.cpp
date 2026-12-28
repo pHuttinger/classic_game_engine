@@ -67,6 +67,32 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
 
   //--------------------------------------------------
 
+  if (cge::TResult result = assimp.LoadActorFromFile("models/tree/dead.glb", pActorBlueprint); result.IsError())
+  {
+    return result;
+  }
+  cge::CActor* pDeadTree1 = nullptr;
+  if (cge::TResult result = assetManager.CreateActor(std::move(pActorBlueprint), pDeadTree1); result.IsError())
+  {
+    return result;
+  }
+  pDeadTree1->GetTransform().SetPosition(glm::vec3(12.0f, 0.0f, 15.0f));
+
+  //--------------------------------------------------
+
+  if (cge::TResult result = assimp.LoadActorFromFile("models/tree/dead.glb", pActorBlueprint); result.IsError())
+  {
+    return result;
+  }
+  cge::CActor* pDeadTree2 = nullptr;
+  if (cge::TResult result = assetManager.CreateActor(std::move(pActorBlueprint), pDeadTree2); result.IsError())
+  {
+    return result;
+  }
+  pDeadTree2->GetTransform().SetPosition(glm::vec3(-6.0f, 0.0f, 20.0f));
+
+  //--------------------------------------------------
+
   if (cge::TResult result = assimp.LoadActorFromFile("models/ball/ball.glb", pActorBlueprint); result.IsError())
   {
     return result;
@@ -76,7 +102,7 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
   {
     return result;
   }
-  pBall->GetTransform().SetPosition(glm::vec3(3.0f, 0.5f, 1.0f));
+  pBall->GetTransform().SetPosition(glm::vec3(-10.0f, 3.0f, 15.0f));
 
   //--------------------------------------------------
   
@@ -121,6 +147,8 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
   pScene->AddActor(m_pMonkey);
   pScene->AddActor(m_pMonkeyMetallic);
   pScene->AddActor(pPlane);
+  pScene->AddActor(pDeadTree1);
+  pScene->AddActor(pDeadTree2);
   pScene->AddActor(pBall);
 
   //--------------------------------------------------
@@ -128,7 +156,7 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
   std::vector<TPointLight> pointLights =
   {
     {
-      .m_position  = pBall->GetTransform().GetPosition(),
+      .m_position  = glm::vec3(-10.0f, 3.0f, 15.0f),
       .m_radius    = 20.0f,
       .m_color     = glm::vec3(0.0f, 0.0f, 1.0f),
       .m_intensity = 15.0f,
@@ -144,11 +172,17 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
       .m_radius    = 10.0f,
       .m_color     = glm::vec3(1.0f, 1.0f, 1.0),
       .m_intensity = 1.0f,
+    },
+    {
+      .m_position  = glm::vec3(6.0f, 5.0f, 15.0f),
+      .m_radius    = 10.0f,
+      .m_color     = glm::vec3(1.0f, 1.0f, 1.0),
+      .m_intensity = 10.0f,
     }
   };
 
   pScene->SetPointLights(pointLights);
-  sceneManager.RefreshCurrentScene();
+  sceneManager.RefreshScene();
 
   //--------------------------------------------------
 

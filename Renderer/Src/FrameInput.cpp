@@ -4,7 +4,7 @@
 
 #include "../Inc/FrameInput.h"
 
-constexpr glm::vec4 DEFAULT_CLEAR_COLOR = glm::vec4(0.45f, 0.65f, 0.90f, 1.0f);
+constexpr glm::vec4 DEFAULT_CLEAR_COLOR = glm::vec4(0.1f, 0.125f, 0.175f, 1.0f);
 
 namespace cge::render
 {
