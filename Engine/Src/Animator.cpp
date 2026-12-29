@@ -8,6 +8,38 @@
 
 namespace cge
 {
+//----------------------------------------------------
+// Template-Function: SampleKeys
+//----------------------------------------------------
+template <typename Keys, typename T, typename Lerp>
+T SampleKeys(const Keys& keys, float time, size_t& cache, const T& fallback, Lerp lerp)
+{
+  if (keys.size() < 2)
+  {
+    return keys.empty() ? fallback : keys.front().m_value;
+  }
+
+  const size_t segments = keys.size() - 1;
+  for (size_t n = 0; n < segments; ++n)
+  {
+    const size_t i = (cache + n) % segments;
+    const auto& a = keys[i];
+    const auto& b = keys[i + 1];
+
+    if (time >= a.m_time && time <= b.m_time)
+    {
+      cache = i;
+      const float factor = static_cast<float>((time - a.m_time) / (b.m_time - a.m_time));
+      return lerp(a.m_value, b.m_value, factor);
+    }
+  }
+
+  return fallback;
+}
+
+//----------------------------------------------------
+// CAnimator
+//----------------------------------------------------
 CAnimator::CAnimator(CActor& actor)
   : m_actor(actor)
 {
@@ -68,60 +100,34 @@ void CAnimator::Play(float deltaTime)
   m_time = std::fmod(m_time, m_pCurrentAnimation->m_duration);
 }
 
-template <typename Keys, typename T, typename Lerp>
-T SampleKeys(const Keys& keys, float time, size_t& cache, const T& fallback, Lerp lerp)
-{
-  if (keys.size() < 2)
-  {
-    return keys.empty() ? fallback : keys.front().m_value;
-  }
-
-  const size_t segments = keys.size() - 1;
-  for (size_t n = 0; n < segments; ++n)
-  {
-    const size_t i = (cache + n) % segments;
-    const auto& a = keys[i];
-    const auto& b = keys[i + 1];
-
-    if (time >= a.m_time && time <= b.m_time)
-    {
-      cache = i;
-      const float factor = static_cast<float>((time - a.m_time) / (b.m_time - a.m_time));
-      return lerp(a.m_value, b.m_value, factor);
-    }
-  }
-
-  return fallback;
-}
-
 glm::vec3 CAnimator::SearchCurrentPosition(const blueprint::TChannel& channel)
 {
-  auto searchFunc = [](const glm::vec3& a, const glm::vec3& b, float f)
+  auto lerpFunc = [](const glm::vec3& a, const glm::vec3& b, float f)
   {
     return glm::mix(a, b, f);
   };
 
-  return SampleKeys(channel.m_positionKeys, m_time, m_keyframeIndexCache.m_positionIndex, glm::vec3(0.0f), searchFunc);
+  return SampleKeys(channel.m_positionKeys, m_time, m_keyframeIndexCache.m_positionIndex, glm::vec3(0.0f), lerpFunc);
 }
 
 glm::quat CAnimator::SearchCurrentRotation(const blueprint::TChannel& channel)
 {
-  auto searchFunc = [](const glm::quat& a, const glm::quat& b, float f)
+  auto lerpFunc = [](const glm::quat& a, const glm::quat& b, float f)
   {
     return glm::slerp(a, b, f);
   };
 
-  return SampleKeys(channel.m_rotationKeys, m_time, m_keyframeIndexCache.m_rotationIndex, glm::quat(1.0f, 0.0f, 0.0f, 0.0f), searchFunc);
+  return SampleKeys(channel.m_rotationKeys, m_time, m_keyframeIndexCache.m_rotationIndex, glm::quat(1.0f, 0.0f, 0.0f, 0.0f), lerpFunc);
 }
 
 glm::vec3 CAnimator::SearchCurrentScaling(const blueprint::TChannel& channel)
 {
-  auto searchFunc = [](const glm::vec3& a, const glm::vec3& b, float f)
+  auto lerpFunc = [](const glm::vec3& a, const glm::vec3& b, float f)
   {
     return glm::mix(a, b, f);
   };
 
-  return SampleKeys(channel.m_scalingKeys, m_time, m_keyframeIndexCache.m_scalingIndex, glm::vec3(1.0f), searchFunc);
+  return SampleKeys(channel.m_scalingKeys, m_time, m_keyframeIndexCache.m_scalingIndex, glm::vec3(1.0f), lerpFunc);
 }
 
 void CAnimator::ApplyKeyframeTransforms(blueprint::TNode& node, const glm::mat4& parentTransform)

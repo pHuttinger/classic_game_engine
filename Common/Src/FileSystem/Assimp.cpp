@@ -125,15 +125,11 @@ void CAssimp::ProcessNode(const aiNode* pAiNode, blueprint::TNode*& pNode, const
   const glm::mat4 localTransform = ToGlm(pAiNode->mTransformation);
   const std::string name = pAiNode->mName.C_Str();
 
-  blueprint::TNode node
-  {
-    .m_name            = name,
-    .m_parentTransform = parentTransform,
-    .m_localTransform  = localTransform,
-  };
-
-  actor.m_nodeMap[name] = node;
-  pNode = &actor.m_nodeMap[name];
+  actor.m_nodeStore.emplace_back(std::make_unique<blueprint::TNode>());
+  pNode = actor.m_nodeStore.back().get();
+  pNode->m_name            = name;
+  pNode->m_parentTransform = parentTransform;
+  pNode->m_localTransform  = localTransform;
 
   if (actor.m_boneMap.find(name) != actor.m_boneMap.end())
   {

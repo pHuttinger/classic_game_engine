@@ -56,7 +56,7 @@ void CSkinnedMesh::SetBoneTransforms(const std::vector<glm::mat4>& transforms)
 void CSkinnedMesh::SetDefaultPose()
 {
   std::vector<glm::mat4> transforms;
-  transforms.resize(m_pBlueprint->m_bones.size());
+  transforms.reserve(m_pBlueprint->m_bones.size());
 
   for (auto* pBone: m_pBlueprint->m_bones)
   {
@@ -66,7 +66,7 @@ void CSkinnedMesh::SetDefaultPose()
       pBone->m_localTransform    *
       pBone->m_offsetMatrix      ;
 
-    transforms[pBone->m_boneIndex] = defaultTransform;
+    transforms.push_back(defaultTransform);
   }
 
   SetBoneTransforms(transforms);

@@ -71,11 +71,11 @@ TResult CAssetManager::BuildNodeTree(CActor& actor)
 
 TResult CAssetManager::ProcessNode(blueprint::TNode& blueprintNode, CActor& actor, TNode*& pNode)
 {
-  pNode = actor.CreateNode(blueprintNode.m_name);
+  pNode = actor.CreateNode();
   pNode->m_name      = blueprintNode.m_name;
   pNode->m_transform = blueprintNode.m_localTransform;
 
-  CGE_TRY(CreateNodeMeshes(blueprintNode, actor));
+  CGE_TRY(CreateNodeMeshes(blueprintNode.m_meshes, pNode, actor));
   
   for (auto& child : blueprintNode.m_childs)
   {
@@ -87,9 +87,9 @@ TResult CAssetManager::ProcessNode(blueprint::TNode& blueprintNode, CActor& acto
   return TResult::Okay();
 }
 
-TResult CAssetManager::CreateNodeMeshes(blueprint::TNode& blueprintNode, CActor& actor)
+TResult CAssetManager::CreateNodeMeshes(const std::vector<blueprint::TMesh*>& meshes, TNode* pNode, CActor& actor)
 {
-  for (auto& mesh : blueprintNode.m_meshes)
+  for (auto& mesh : meshes)
   {
     switch (mesh->m_type)
     {
@@ -97,14 +97,14 @@ TResult CAssetManager::CreateNodeMeshes(blueprint::TNode& blueprintNode, CActor&
       {
         CStaticMesh* pStaticMesh = nullptr;
         CGE_TRY(CreateStaticMesh(*mesh, pStaticMesh));
-        actor.AttachStaticMeshToNode(blueprintNode.m_name, pStaticMesh);
+        actor.AttachStaticMeshToNode(pNode, pStaticMesh);
         break;
       }
       case blueprint::EMeshType::Skinned:
       {
         CSkinnedMesh* pSkinnedMesh = nullptr;
         CGE_TRY(CreateSkinnedMesh(*mesh, pSkinnedMesh));
-        actor.AttachSkinnedMeshToNode(blueprintNode.m_name, pSkinnedMesh);
+        actor.AttachSkinnedMeshToNode(pNode, pSkinnedMesh);
         break;
       }
     }

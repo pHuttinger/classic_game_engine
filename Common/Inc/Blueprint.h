@@ -147,9 +147,9 @@ struct TNode final
 };
 
 //----------------------------------------------------
-// TNodeMap
+// TNodeStore
 //----------------------------------------------------
-using TNodeMap = std::unordered_map<std::string, TNode>;
+using TNodeStore = std::vector<std::unique_ptr<TNode>>;
 
 //----------------------------------------------------
 // TActor
@@ -157,7 +157,7 @@ using TNodeMap = std::unordered_map<std::string, TNode>;
 struct TActor final
 {
   glm::mat4               m_transform = glm::mat4(1.0f);
-  TNodeMap                m_nodeMap;
+  TNodeStore              m_nodeStore;
   TNode*                  m_pRootNode = nullptr;
   TBoneMap                m_boneMap;
   std::vector<TMesh>      m_meshes;

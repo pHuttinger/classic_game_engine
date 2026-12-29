@@ -13,16 +13,13 @@ CActor::CActor(CInstance& instance)
 {
 }
 
-TNode* CActor::CreateNode(const std::string& name)
+TNode* CActor::CreateNode()
 {
-  if (m_nodeMap.find(name) == m_nodeMap.end())
-  {
-    m_nodeMap[name] = TNode();
-  }
+  m_nodeStore.emplace_back(std::make_unique<TNode>());
 
-  TNode* pNode = &m_nodeMap[name];
+  TNode* pNode = m_nodeStore.back().get();
 
-  if (m_nodeMap.size() == 1U)
+  if (m_nodeStore.size() == 1U)
   {
     m_pRootNode = pNode;
   }
@@ -30,24 +27,8 @@ TNode* CActor::CreateNode(const std::string& name)
   return pNode;
 }
 
-void CActor::AttachNode(const std::string& parentNodeName, TNode* pNode)
+TResult CActor::AttachStaticMeshToNode(TNode* pNode, CStaticMesh* pStaticMesh)
 {
-  if (m_nodeMap.find(parentNodeName) == m_nodeMap.end())
-  {
-    return;
-  }
-
-  TNode& parentNode = m_nodeMap[parentNodeName];
-  parentNode.m_childs.push_back(pNode);
-}
-
-TResult CActor::AttachStaticMeshToNode(const std::string& nodeName, CStaticMesh* pStaticMesh)
-{
-  if (m_nodeMap.find(nodeName) == m_nodeMap.end())
-  {
-    return TResult::Error("node '" + nodeName + "' not found");
-  }
-
   std::shared_ptr<render::CShaderData> pVertexShaderData;
   CGE_TRY(pStaticMesh->GetVertexShaderData(m_instance.GetRenderProxy().GetRenderer(), pVertexShaderData));
 
@@ -61,18 +42,13 @@ TResult CActor::AttachStaticMeshToNode(const std::string& nodeName, CStaticMesh*
     .m_pPixelShaderData  = pPixelShaderData,
   };
 
-  m_nodeMap[nodeName].m_staticMeshes.push_back(staticMeshContext);
+  pNode->m_staticMeshes.push_back(staticMeshContext);
 
   return TResult::Okay();
 }
 
-TResult CActor::AttachSkinnedMeshToNode(const std::string& nodeName, CSkinnedMesh* pSkinnedMesh)
+TResult CActor::AttachSkinnedMeshToNode(TNode* pNode, CSkinnedMesh* pSkinnedMesh)
 {
-  if (m_nodeMap.find(nodeName) == m_nodeMap.end())
-  {
-    return TResult::Error("node '" + nodeName + "' not found");
-  }
-
   std::shared_ptr<render::CShaderData> pVertexShaderData;
   CGE_TRY(pSkinnedMesh->GetVertexShaderData(m_instance.GetRenderProxy().GetRenderer(), pVertexShaderData));
 
@@ -86,7 +62,7 @@ TResult CActor::AttachSkinnedMeshToNode(const std::string& nodeName, CSkinnedMes
     .m_pPixelShaderData  = pPixelShaderData,
   };
 
-  m_nodeMap[nodeName].m_skinnedMeshes.push_back(skinnedMeshContext);
+  pNode->m_skinnedMeshes.push_back(skinnedMeshContext);
 
   AddSkinnedMeshForAnimator(pSkinnedMesh);
 

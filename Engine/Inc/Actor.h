@@ -58,10 +58,9 @@ public:
 
   CActor(CInstance& instance);
 
-  TNode* CreateNode(const std::string& name);
-  void AttachNode(const std::string& parentNodeName, TNode* pNode);
-  TResult AttachStaticMeshToNode(const std::string& nodeName, CStaticMesh* pStaticMesh);
-  TResult AttachSkinnedMeshToNode(const std::string& nodeName, CSkinnedMesh* pSkinnedMesh);
+  TNode* CreateNode();
+  TResult AttachStaticMeshToNode(TNode* pNode, CStaticMesh* pStaticMesh);
+  TResult AttachSkinnedMeshToNode(TNode* pNode, CSkinnedMesh* pSkinnedMesh);
   void AddChild(CActor* pChild);
 
   blueprint::TActor& GetBlueprint() { return *m_pBlueprint.get(); }
@@ -77,13 +76,13 @@ private:
 
   void AddSkinnedMeshForAnimator(CSkinnedMesh* pMesh);
 
-  CInstance&                         m_instance;
-  std::unique_ptr<blueprint::TActor> m_pBlueprint;
-  CTransform                         m_transform;
-  CAnimator                          m_animator;
-  std::vector<CSkinnedMesh*>         m_skinnedMeshes;
-  std::map<std::string, TNode>       m_nodeMap;
-  TNode*                             m_pRootNode = nullptr;
-  std::vector<CActor*>               m_childs;
+  CInstance&                          m_instance;
+  std::unique_ptr<blueprint::TActor>  m_pBlueprint;
+  CTransform                          m_transform;
+  CAnimator                           m_animator;
+  std::vector<CSkinnedMesh*>          m_skinnedMeshes;
+  std::vector<std::unique_ptr<TNode>> m_nodeStore;
+  TNode*                              m_pRootNode = nullptr;
+  std::vector<CActor*>                m_childs;
 };
 }
