@@ -143,7 +143,7 @@ struct TNode final
   glm::mat4            m_parentTransform = glm::mat4(1.0f);
   glm::mat4            m_localTransform  = glm::mat4(1.0f);
   std::vector<TNode*>  m_childs;
-  TBone*               m_pBone = nullptr;
+  TBone*               m_pBone           = nullptr;
 };
 
 //----------------------------------------------------

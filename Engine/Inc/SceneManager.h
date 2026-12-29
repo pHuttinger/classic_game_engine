@@ -15,7 +15,7 @@ using TSceneMap = std::unordered_map<std::string, std::unique_ptr<CScene>>;
 //----------------------------------------------------
 class CSceneManager final
 {
-friend class CInstance;
+  friend class CInstance;
 
 public:
 
@@ -29,7 +29,7 @@ private:
 
   void EvaluateScene();
   void EvaluateActor(CActor* pActor, const glm::mat4& parentTransform);
-  void ProcessNode(TNode* pNode, const glm::mat4& parentTransform);
+  void ProcessNode(TNode* pNode, const glm::mat4& actorModel, const glm::mat4& parentTransform);
   void EvaluateStaticMesh(const glm::mat4& model, const TStaticMeshInstance& staticMeshInstance);
   void EvaluateSkinnedMesh(const glm::mat4& model, const TSkinnedMeshInstance& skinnedMeshInstance);
 

@@ -19,6 +19,10 @@ T SampleKeys(const Keys& keys, float time, size_t& cache, const T& fallback, Ler
     return keys.empty() ? fallback : keys.front().m_value;
   }
 
+  // Ausserhalb des Key-Bereichs auf den Rand klemmen
+  if (time <= keys.front().m_time) return keys.front().m_value;
+  if (time >= keys.back().m_time)  return keys.back().m_value;
+
   const size_t segments = keys.size() - 1;
   for (size_t n = 0; n < segments; ++n)
   {
@@ -80,6 +84,8 @@ void CAnimator::Play(float deltaTime)
 
   blueprint::TActor& blueprint = m_actor.GetBlueprint();
 
+  m_locals.clear();
+
   for (auto& channel : m_pCurrentAnimation->m_channels)
   {
     CTransform transform;
@@ -87,14 +93,19 @@ void CAnimator::Play(float deltaTime)
     transform.SetRotation(SearchCurrentRotation(channel));
     transform.SetScale   (SearchCurrentScaling (channel));
 
-    if (blueprint.m_boneMap.find(channel.m_nodeName) != blueprint.m_boneMap.end())
-    {
-      blueprint::TBone& boneModel = blueprint.m_boneMap[channel.m_nodeName];
-      boneModel.m_localKeyframeTransform = transform.GetModelMatrix();
-    }
+    m_locals[channel.m_nodeName] = transform.GetModelMatrix();
   }
 
-  ApplyKeyframeTransforms(*blueprint.m_pRootNode, glm::mat4(1.0f));
+  UpdateGlobals(*blueprint.m_pRootNode, glm::mat4(1.0f));
+
+  for (auto& mesh : m_actor.GetSkinnedMeshes())
+  {
+    size_t i = 0;
+    for (auto* pBone : mesh->m_pBlueprint->m_bones)
+    {
+      mesh->SetBoneTransform(i++, m_globals.at(pBone) * pBone->m_offsetMatrix);
+    }
+  }
 
   m_time += deltaTime * m_pCurrentAnimation->m_ticksPerSecond;
   m_time = std::fmod(m_time, m_pCurrentAnimation->m_duration);
@@ -130,46 +141,21 @@ glm::vec3 CAnimator::SearchCurrentScaling(const blueprint::TChannel& channel)
   return SampleKeys(channel.m_scalingKeys, m_time, m_keyframeIndexCache.m_scalingIndex, glm::vec3(1.0f), lerpFunc);
 }
 
-void CAnimator::ApplyKeyframeTransforms(blueprint::TNode& node, const glm::mat4& parentTransform)
+void CAnimator::UpdateGlobals(const blueprint::TNode& node, const glm::mat4& parentTransform)
 {
-  if (node.m_pBone == nullptr)
-  {
-    const glm::mat4 globalTransform =
-      node.m_parentTransform        *
-      node.m_localTransform         ;
-
-    ApplyTransformInHierarchy(node, globalTransform);
-    return;
-  }
-
-  blueprint::TBone& bone = *node.m_pBone;
-
-  const glm::mat4 globalInverse =
-    glm::inverse(m_actor.GetBlueprint().m_transform);
-
+  // Ohne Channel gilt die lokale Ruhepose
+  const auto it = m_locals.find(node.m_name);
   const glm::mat4 globalTransform =
-    parentTransform               *
-    bone.m_localKeyframeTransform ;
-                                  
-  const glm::mat4 finalTransform  =
-    globalInverse                 *
-    parentTransform               *
-    bone.m_localKeyframeTransform *
-    bone.m_offsetMatrix           ;
+    parentTransform * (it != m_locals.end() ? it->second : node.m_localTransform);
 
-  for (auto& mesh : m_actor.GetSkinnedMeshes())
+  if (node.m_pBone != nullptr)
   {
-    mesh->SetBoneTransform(bone.m_boneIndex, finalTransform);
+    m_globals[node.m_pBone] = globalTransform;
   }
 
-  ApplyTransformInHierarchy(node, globalTransform);
-}
-
-void CAnimator::ApplyTransformInHierarchy(blueprint::TNode& node, const glm::mat4& transform)
-{
-  for (auto* child : node.m_childs)
+  for (const auto* pChild : node.m_childs)
   {
-    ApplyKeyframeTransforms(*child, transform);
+    UpdateGlobals(*pChild, globalTransform);
   }
 }
 }

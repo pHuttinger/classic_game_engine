@@ -18,7 +18,7 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
 
   //--------------------------------------------------
   
-  if (cge::TResult result = assimp.LoadActorFromFile("models/lumberjack/lumberjack.glb", pActorBlueprint); result.IsError())
+  if (cge::TResult result = assimp.LoadActorFromFile("models/lumberjack/spartan.glb", pActorBlueprint); result.IsError())
   {
     return result;
   }
@@ -27,6 +27,7 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
     return result;
   }
   m_pMan->GetTransform().GetScale() *= 2.0f;
+  m_pMan->GetAnimator().Set("Take 001");
 
   //--------------------------------------------------
 
@@ -191,25 +192,6 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
 
 void CTestGame::OnTick(const float deltaTime)
 {
-  if (cge::CKeyboard::IsKeyPressed('W'))
-  {
-    m_pMan->GetAnimator().Set("Walk");
-  }
-  else if (cge::CKeyboard::IsKeyReleased('W'))
-  {
-    m_pMan->GetAnimator().Reset();
-  }
-  if (!cge::CKeyboard::IsKeyDown('W'))
-  {
-    if (cge::CKeyboard::IsKeyPressed('E'))
-    {
-      m_pMan->GetAnimator().Set("Chop");
-    }
-    else if (cge::CKeyboard::IsKeyReleased('E'))
-    {
-      m_pMan->GetAnimator().Reset();
-    }
-  }
   m_pMan->GetAnimator().Play(deltaTime);
 
   //--------------------------------------------------

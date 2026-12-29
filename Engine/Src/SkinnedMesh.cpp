@@ -58,15 +58,16 @@ void CSkinnedMesh::SetDefaultPose()
   std::vector<glm::mat4> transforms;
   transforms.reserve(m_pBlueprint->m_bones.size());
 
-  for (auto* pBone: m_pBlueprint->m_bones)
+  for (size_t i = 0U; i < m_pBlueprint->m_bones.size(); i++)
   {
-    glm::mat4 defaultTransform     =
-      //TODO pBone->m_globalInverseTransform *
-      pBone->m_parentTransform   *
-      pBone->m_localTransform    *
-      pBone->m_offsetMatrix      ;
+    const blueprint::TBone* pBone = m_pBlueprint->m_bones[i];
 
-    transforms.push_back(defaultTransform);
+    const glm::mat4 transform                 =
+      pBone->m_parentTransform                *
+      pBone->m_localTransform                 *
+      m_pBlueprint->m_bones[i]->m_offsetMatrix;
+
+    transforms.push_back(transform);
   }
 
   SetBoneTransforms(transforms);
@@ -86,11 +87,11 @@ std::vector<TVertexAttribute> CSkinnedMesh::GetVertexAttributes()
 {
   return
   {
-     {EVertexAttributeUsage::Position    , EVertexAttributeFormat::Float3},
-     {EVertexAttributeUsage::Normal      , EVertexAttributeFormat::Float3},
-     {EVertexAttributeUsage::Texcoord    , EVertexAttributeFormat::Float2},
-     {EVertexAttributeUsage::BlendIndices, EVertexAttributeFormat::UInt4 },
-     {EVertexAttributeUsage::BlendWeights, EVertexAttributeFormat::Float4},
+     { EVertexAttributeUsage::Position    , EVertexAttributeFormat::Float3 },
+     { EVertexAttributeUsage::Normal      , EVertexAttributeFormat::Float3 },
+     { EVertexAttributeUsage::Texcoord    , EVertexAttributeFormat::Float2 },
+     { EVertexAttributeUsage::BlendIndices, EVertexAttributeFormat::UInt4 },
+     { EVertexAttributeUsage::BlendWeights, EVertexAttributeFormat::Float4 },
   };
 }
 
@@ -100,7 +101,7 @@ void CSkinnedMesh::UpdateVertexShaderData(render::CShaderData* pShaderData, cons
 
   TDataHandle dataHandle
   {
-    .m_size  = sizeof(TSkinnedMeshVertexShaderData),
+    .m_size = sizeof(TSkinnedMeshVertexShaderData),
     .m_pData = &m_vertexShaderData,
   };
 
@@ -111,7 +112,7 @@ void CSkinnedMesh::UpdateMaterialPixelShaderData(render::CShaderData* pShaderDat
 {
   TDataHandle dataHandle
   {
-    .m_size  = sizeof(TMaterialPixelShaderData),
+    .m_size = sizeof(TMaterialPixelShaderData),
     .m_pData = &m_materialPixelShaderData,
   };
 
@@ -127,7 +128,7 @@ void CSkinnedMesh::SetMaterial(const blueprint::TMaterial& material)
 {
   m_materialPixelShaderData.m_baseColor = material.m_baseColor;
   m_materialPixelShaderData.m_roughness = material.m_roughness;
-  m_materialPixelShaderData.m_metallic  = material.m_metallic;
-  m_materialPixelShaderData.m_emissive  = material.m_emissive;
+  m_materialPixelShaderData.m_metallic = material.m_metallic;
+  m_materialPixelShaderData.m_emissive = material.m_emissive;
 }
 }

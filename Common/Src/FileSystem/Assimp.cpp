@@ -13,7 +13,7 @@ TResult CAssimp::LoadActorFromFile(const std::filesystem::path& filename, std::u
   importer.SetPropertyInteger(AI_CONFIG_PP_LBW_MAX_WEIGHTS, 4);
 
   const aiScene* pScene = importer.ReadFile(filename.string(), GetImportFlags());
-  if (pScene == nullptr)
+  if (pScene == nullptr || pScene->mRootNode == nullptr)
   {
     return TResult::Error("assimp: scene is nullptr");
   }
@@ -22,8 +22,8 @@ TResult CAssimp::LoadActorFromFile(const std::filesystem::path& filename, std::u
 
   blueprint::TActor& actor = *pActorBlueprint;
 
-  ExtractMeshes(filename, pScene, actor);
-  ProcessNode(pScene->mRootNode, actor.m_pRootNode, ToGlm(pScene->mRootNode->mTransformation), actor);
+  CGE_TRY(ExtractMeshes(filename, pScene, actor));
+  ProcessNode(pScene->mRootNode, actor.m_pRootNode, glm::mat4(1.0f), actor);
   ExtractAnimations(pScene, actor);
 
   return TResult::Okay();
@@ -186,12 +186,9 @@ void CAssimp::ExtractBones(aiMesh* pAiMesh, blueprint::TActor& actor, blueprint:
       .m_offsetMatrix = ToGlm(pBone->mOffsetMatrix),
     };
 
-    std::string name = pBone->mName.C_Str();
-    if (actor.m_boneMap.find(name) == actor.m_boneMap.end())
-    {
-      actor.m_boneMap[name] = bone;
-      mesh.m_bones.push_back(&actor.m_boneMap[name]);
-    }
+    const auto [it, inserted] = actor.m_boneMap.try_emplace(pBone->mName.C_Str(), bone);
+
+    mesh.m_bones.push_back(&it->second);
   }
 }
 

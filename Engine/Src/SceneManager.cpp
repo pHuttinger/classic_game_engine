@@ -69,17 +69,15 @@ void CSceneManager::EvaluateScene()
 
   for (CActor* pActor : m_pCurrentScene->GetActors())
   {
-    EvaluateActor(pActor, glm::inverse(pActor->GetBlueprint().m_transform));
+    EvaluateActor(pActor, glm::mat4(1.0f));
   }
 }
 
 void CSceneManager::EvaluateActor(CActor* pActor, const glm::mat4& parentTransform)
 {
-  const glm::mat4 model                    =
-    parentTransform                        *
-    pActor->GetTransform().GetModelMatrix();
+  const glm::mat4 model = parentTransform * pActor->GetTransform().GetModelMatrix();
 
-  ProcessNode(pActor->GetRootNode(), model);
+  ProcessNode(pActor->GetRootNode(), model, model);
 
   for (auto* pChild : pActor->GetChilds())
   {
@@ -87,7 +85,7 @@ void CSceneManager::EvaluateActor(CActor* pActor, const glm::mat4& parentTransfo
   }
 }
 
-void CSceneManager::ProcessNode(TNode* pNode, const glm::mat4& parentTransform)
+void CSceneManager::ProcessNode(TNode* pNode, const glm::mat4& actorModel, const glm::mat4& parentTransform)
 {
   const glm::mat4 globalTransform = parentTransform * pNode->m_transform;
 
@@ -96,14 +94,15 @@ void CSceneManager::ProcessNode(TNode* pNode, const glm::mat4& parentTransform)
     EvaluateStaticMesh(globalTransform, staticMesh);
   }
 
+  // Die Node-Transforms stecken bereits in den Bone-Matrizen
   for (auto& skinnedMesh : pNode->m_skinnedMeshes)
   {
-    EvaluateSkinnedMesh(globalTransform, skinnedMesh);
+    EvaluateSkinnedMesh(actorModel, skinnedMesh);
   }
 
   for (auto* pChild : pNode->m_childs)
   {
-    ProcessNode(pChild, globalTransform);
+    ProcessNode(pChild, actorModel, globalTransform);
   }
 }
 

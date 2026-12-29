@@ -39,12 +39,14 @@ private:
   glm::quat SearchCurrentRotation(const blueprint::TChannel& channel);
   glm::vec3 SearchCurrentScaling(const blueprint::TChannel& channel);
 
-  void ApplyKeyframeTransforms(blueprint::TNode& node, const glm::mat4& parentTransform);
-  void ApplyTransformInHierarchy(blueprint::TNode& node, const glm::mat4& transform);
+  void UpdateGlobals(const blueprint::TNode& node, const glm::mat4& parentTransform);
 
   CActor&                m_actor;
   blueprint::TAnimation* m_pCurrentAnimation = nullptr;
   TKeyframeIndexCache    m_keyframeIndexCache;
   float                  m_time              = 0.0f;
+
+  std::unordered_map<std::string, glm::mat4>             m_locals;
+  std::unordered_map<const blueprint::TBone*, glm::mat4> m_globals;
 };
 }
