@@ -67,8 +67,14 @@ void CPipeline::BindRenderTargets(const std::vector<IRenderTarget*>& renderTarge
 
 void CPipeline::BindVertexShader(IVertexShader* vertexShader)
 {
-  if (vertexShader == nullptr || m_bindCache.m_pVertexShader == vertexShader)
+  if (m_bindCache.m_pVertexShader == vertexShader)
   {
+    return;
+  }
+
+  if (vertexShader == nullptr)
+  {
+    m_instance.GetDeviceContext()->VSSetShader(nullptr, nullptr, 0);
     return;
   }
 
@@ -80,8 +86,14 @@ void CPipeline::BindVertexShader(IVertexShader* vertexShader)
 
 void CPipeline::BindPixelShader(IPixelShader* pixelShader)
 {
-  if (pixelShader == nullptr || m_bindCache.m_pPixelShader == pixelShader)
+  if (m_bindCache.m_pPixelShader == pixelShader)
   {
+    return;
+  }
+
+  if (pixelShader == nullptr)
+  {
+    m_instance.GetDeviceContext()->PSSetShader(nullptr, nullptr, 0);
     return;
   }
 

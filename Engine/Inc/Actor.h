@@ -67,20 +67,16 @@ public:
   CTransform& GetTransform() { return m_transform; }
   CAnimator& GetAnimator() { return m_animator; }
   TNode* GetRootNode() { return m_pRootNode; }
-  std::vector<CSkinnedMesh*> GetSkinnedMeshes() { return m_skinnedMeshes; }
   std::vector<CActor*> GetChilds() { return m_childs; }
 
   void SetBlueprint(std::unique_ptr<blueprint::TActor> pBlueprint) { m_pBlueprint = std::move(pBlueprint); }
 
 private:
 
-  void AddSkinnedMeshForAnimator(CSkinnedMesh* pMesh);
-
   CInstance&                          m_instance;
   std::unique_ptr<blueprint::TActor>  m_pBlueprint;
   CTransform                          m_transform;
   CAnimator                           m_animator;
-  std::vector<CSkinnedMesh*>          m_skinnedMeshes;
   std::vector<std::unique_ptr<TNode>> m_nodeStore;
   TNode*                              m_pRootNode = nullptr;
   std::vector<CActor*>                m_childs;

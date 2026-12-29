@@ -33,7 +33,7 @@ enum class EComparison : uint32_t
 //----------------------------------------------------
 struct TSamplerCreateInfo final
 {
-  ESamplerFilter  m_filter     = ESamplerFilter::Point;
+  ESamplerFilter  m_filter     = ESamplerFilter::Anisotropic;
   EComparison     m_comparison = EComparison::Always;
 };
 

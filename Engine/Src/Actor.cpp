@@ -35,14 +35,14 @@ TResult CActor::AttachStaticMeshToNode(TNode* pNode, CStaticMesh* pStaticMesh)
   std::shared_ptr<render::CShaderData> pPixelShaderData;
   CGE_TRY(pStaticMesh->GetMaterialPixelShaderData(m_instance.GetRenderProxy().GetRenderer(), pPixelShaderData));
 
-  TStaticMeshInstance staticMeshContext
+  TStaticMeshInstance staticMeshInstance
   {
     .m_pStaticMesh       = pStaticMesh,
     .m_pVertexShaderData = pVertexShaderData,
     .m_pPixelShaderData  = pPixelShaderData,
   };
 
-  pNode->m_staticMeshes.push_back(staticMeshContext);
+  pNode->m_staticMeshes.push_back(staticMeshInstance);
 
   return TResult::Okay();
 }
@@ -55,16 +55,15 @@ TResult CActor::AttachSkinnedMeshToNode(TNode* pNode, CSkinnedMesh* pSkinnedMesh
   std::shared_ptr<render::CShaderData> pPixelShaderData;
   CGE_TRY(pSkinnedMesh->GetMaterialPixelShaderData(m_instance.GetRenderProxy().GetRenderer(), pPixelShaderData));
 
-  TSkinnedMeshInstance skinnedMeshContext
+  TSkinnedMeshInstance skinnedMeshInstance
   {
     .m_pSkinnedMesh      = pSkinnedMesh,
     .m_pVertexShaderData = pVertexShaderData,
     .m_pPixelShaderData  = pPixelShaderData,
   };
 
-  pNode->m_skinnedMeshes.push_back(skinnedMeshContext);
-
-  AddSkinnedMeshForAnimator(pSkinnedMesh);
+  pNode->m_skinnedMeshes.push_back(skinnedMeshInstance);
+  m_animator.AddMesh(pSkinnedMesh);
 
   return TResult::Okay();
 }
@@ -72,22 +71,5 @@ TResult CActor::AttachSkinnedMeshToNode(TNode* pNode, CSkinnedMesh* pSkinnedMesh
 void CActor::AddChild(CActor* pChild)
 {
   m_childs.push_back(pChild);
-}
-
-void CActor::AddSkinnedMeshForAnimator(CSkinnedMesh* pMesh)
-{
-  auto existsFunc = [pMesh](CSkinnedMesh* p)
-  {
-    return p == pMesh;
-  };
-
-  bool exists = std::any_of(m_skinnedMeshes.cbegin(),
-                            m_skinnedMeshes.cend(),
-                            existsFunc);
-
-  if (!exists)
-  {
-    m_skinnedMeshes.push_back(pMesh);
-  }
 }
 }

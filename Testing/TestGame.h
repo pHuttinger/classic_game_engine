@@ -14,6 +14,7 @@ public:
 private:
 
   cge::CInstance* m_pInstance       = nullptr;
+  cge::CActor*    m_pSpartan        = nullptr;
   cge::CActor*    m_pMonkey         = nullptr;
   cge::CActor*    m_pMonkeyMetallic = nullptr;
   cge::CActor*    m_pMan            = nullptr;

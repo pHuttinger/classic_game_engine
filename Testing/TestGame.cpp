@@ -18,7 +18,7 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
 
   //--------------------------------------------------
   
-  if (cge::TResult result = assimp.LoadActorFromFile("models/lumberjack/spartan.glb", pActorBlueprint); result.IsError())
+  if (cge::TResult result = assimp.LoadActorFromFile("models/lumberjack/cj.glb", pActorBlueprint); result.IsError())
   {
     return result;
   }
@@ -26,8 +26,21 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
   {
     return result;
   }
-  m_pMan->GetTransform().GetScale() *= 2.0f;
-  m_pMan->GetAnimator().Set("Take 001");
+  m_pMan->GetAnimator().Set("Idle");
+
+  //--------------------------------------------------
+
+  if (cge::TResult result = assimp.LoadActorFromFile("models/lumberjack/spartan.glb", pActorBlueprint); result.IsError())
+  {
+    return result;
+  }
+  if (cge::TResult result = assetManager.CreateActor(std::move(pActorBlueprint), m_pSpartan); result.IsError())
+  {
+    return result;
+  }
+  m_pSpartan->GetTransform().SetPosition(glm::vec3(4.0f, 0.0f, 3.0f));
+  m_pSpartan->GetTransform().Rotate(180.0f, glm::vec3(0.0f, 1.0f, 0.0f));
+  m_pSpartan->GetAnimator().Set("Take 001");
 
   //--------------------------------------------------
 
@@ -145,6 +158,7 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
   //--------------------------------------------------
 
   pScene->AddActor(m_pMan);
+  pScene->AddActor(m_pSpartan);
   pScene->AddActor(m_pMonkey);
   pScene->AddActor(m_pMonkeyMetallic);
   pScene->AddActor(pPlane);
@@ -192,7 +206,30 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
 
 void CTestGame::OnTick(const float deltaTime)
 {
+  if (cge::CKeyboard::IsKeyPressed('W'))
+  {
+    m_pMan->GetAnimator().Set("Walking");
+  }
+  else if (cge::CKeyboard::IsKeyReleased('W'))
+  {
+    m_pMan->GetAnimator().Set("Idle");
+  }
+  if (!cge::CKeyboard::IsKeyDown('W'))
+  {
+    if (cge::CKeyboard::IsKeyPressed('E'))
+    {
+      m_pMan->GetAnimator().Set("Boxing_1");
+    }
+    else if (cge::CKeyboard::IsKeyReleased('E'))
+    {
+      m_pMan->GetAnimator().Set("Idle");
+    }
+  }
   m_pMan->GetAnimator().Play(deltaTime);
+
+  //--------------------------------------------------
+
+  m_pSpartan->GetAnimator().Play(deltaTime);
 
   //--------------------------------------------------
 
