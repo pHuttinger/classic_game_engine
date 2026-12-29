@@ -26,11 +26,14 @@ TResult CShadowPass::Initialize()
 
 void CShadowPass::Execute(const CFrameInput& input)
 {
+  rhi::IPipeline& pipeline = m_renderer.GetBackend().GetPipeline();
+
   m_pDepthBuffer->Clear();
 
   SetViewport();
   BindDepthBuffer();
   SetVertexShaderData(input.m_shadowPassVertexShaderData);
+  pipeline.ResetPixelShader();
 
   for (const auto& drawCall : input.m_drawCalls)
   {
@@ -117,7 +120,6 @@ void CShadowPass::Draw(const TDrawCall& drawCall)
   pipeline.BindVertexBuffer    (drawCall.m_pDrawItem->GetGeometryBuffer().m_pVertexBuffer.get());
   pipeline.BindIndexBuffer     (drawCall.m_pDrawItem->GetGeometryBuffer().m_pIndexBuffer.get());
   pipeline.BindVertexShader    (drawCall.m_pDrawItem->GetSharedMeshResources().m_pShadowPassVertexShader.get());
-  pipeline.BindPixelShader     (nullptr);
   pipeline.BindRasterizerState (drawCall.m_pDrawItem->GetSharedMeshResources().m_pRasterizerState.get());
 
   pipeline.DrawIndexed(drawCall.m_pDrawItem->GetCreateInfo().m_indexCount);

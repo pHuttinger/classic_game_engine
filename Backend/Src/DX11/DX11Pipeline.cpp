@@ -72,12 +72,6 @@ void CPipeline::BindVertexShader(IVertexShader* vertexShader)
     return;
   }
 
-  if (vertexShader == nullptr)
-  {
-    m_instance.GetDeviceContext()->VSSetShader(nullptr, nullptr, 0);
-    return;
-  }
-
   CVertexShader* pVertexShader = static_cast<CVertexShader*>(vertexShader);
   m_instance.GetDeviceContext()->VSSetShader(pVertexShader->GetVertexShader(), nullptr, 0);
 
@@ -88,12 +82,6 @@ void CPipeline::BindPixelShader(IPixelShader* pixelShader)
 {
   if (m_bindCache.m_pPixelShader == pixelShader)
   {
-    return;
-  }
-
-  if (pixelShader == nullptr)
-  {
-    m_instance.GetDeviceContext()->PSSetShader(nullptr, nullptr, 0);
     return;
   }
 
@@ -247,6 +235,18 @@ void CPipeline::BindTextures(size_t startSlot, const std::vector<ITexture*> text
 
   m_bindCache.m_texturesSlot = startSlot;
   m_bindCache.m_textures = textures;
+}
+
+void CPipeline::ResetPixelShader()
+{
+  if (m_bindCache.m_pPixelShader == nullptr)
+  {
+    return;
+  }
+
+  m_instance.GetDeviceContext()->PSSetShader(nullptr, nullptr, 0);
+
+  m_bindCache.m_pPixelShader = nullptr;
 }
 
 void CPipeline::DrawIndexed(uint32_t indexCount)

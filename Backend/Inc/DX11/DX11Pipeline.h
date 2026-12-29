@@ -35,6 +35,7 @@ public:
   void UpdateBuffer(IBuffer* buffer, const TBufferUpdateInfo& updateInfo) override;
   void BindRasterizerState(IRasterizerState* rasterizerState) override;
   void BindTextures(size_t startSlot, const std::vector<ITexture*> textures) override;
+  void ResetPixelShader() override;
   void DrawIndexed(uint32_t indexCount) override;
 
 private:

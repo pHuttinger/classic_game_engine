@@ -85,6 +85,7 @@ public:
   virtual void UpdateBuffer(IBuffer* buffer, const TBufferUpdateInfo& updateInfo) = 0;
   virtual void BindRasterizerState(IRasterizerState* rasterizerState) = 0;
   virtual void BindTextures(size_t startSlot, const std::vector<ITexture*> textures) = 0;
+  virtual void ResetPixelShader() = 0;
   virtual void DrawIndexed(uint32_t indexCount) = 0;
 };
 }
