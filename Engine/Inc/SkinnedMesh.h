@@ -4,12 +4,7 @@
 
 #pragma once
 
-#include <Renderer/Inc/Renderer.h>
-#include <Common/Inc/Blueprint.h>
-#include "Camera.h"
-#include "Transform.h"
-#include "Animator.h"
-#include <Renderer/Shader/Common/SharedResources.h>
+#include "MeshBase.h"
 
 namespace cge
 {
@@ -32,7 +27,7 @@ struct TSkinnedMeshCreateInfo final
 //----------------------------------------------------
 // CSkinnedMesh
 //----------------------------------------------------
-class CSkinnedMesh
+class CSkinnedMesh : public CMeshBase
 {
 friend class CActor;
 friend class CSceneManager;
@@ -41,33 +36,24 @@ friend class CAnimator;
 
 public:
 
-  TResult Initialize(render::CRenderer& renderer, const render::TDrawItemCreateInfo& createInfo);
-  TResult SetRasterizerState(const ERasterizerState state);
-  void SetMaterial(const blueprint::TMaterial& material);
   void SetDefaultPose();
   void SetBoneTransforms(const std::vector<glm::mat4>& transforms);
 
 private:
 
   TResult GetVertexShaderData(render::CRenderer& renderer, std::shared_ptr<render::CShaderData>& pShaderData);
-  TResult GetMaterialPixelShaderData(render::CRenderer& renderer, std::shared_ptr<render::CShaderData>& pShaderData);
   void UpdateVertexShaderData(render::CShaderData* pShaderData, const glm::mat4& model);
-  void UpdateMaterialPixelShaderData(render::CShaderData* pShaderData);
   void SetBoneTransform(const size_t boneIndex, const glm::mat4& transform);
 
   static std::vector<TVertexAttribute> GetVertexAttributes();
 
-  static std::string GetGeometryPassVertexShaderName() { return SKINNED_MESH_GP_VS_NAME; };
-  static std::string GetGeometryPassPixelShaderName() { return SKINNED_MESH_GP_PS_NAME; };
-  static std::string GetShadowPassVertexShaderName() { return SKINNED_MESH_SP_VS_NAME; }
-
-  render::CDrawItem* GetDrawItem() const { return m_pDrawItem.get(); };
+  static std::string GetGeometryPassVertexShaderName() { return SKINNED_MESH_GP_VS_NAME; }
+  static std::string GetGeometryPassPixelShaderName () { return SKINNED_MESH_GP_PS_NAME; }
+  static std::string GetShadowPassVertexShaderName  () { return SKINNED_MESH_SP_VS_NAME; }
 
   void SetBlueprint(blueprint::TMesh* pBlueprint) { m_pBlueprint = pBlueprint; }
 
-  std::unique_ptr<render::CDrawItem> m_pDrawItem;
-  blueprint::TMesh*                  m_pBlueprint = nullptr;
-  TSkinnedMeshVertexShaderData       m_vertexShaderData;
-  TMaterialPixelShaderData           m_materialPixelShaderData;
+  blueprint::TMesh*            m_pBlueprint = nullptr;
+  TSkinnedMeshVertexShaderData m_vertexShaderData;
 };
 }

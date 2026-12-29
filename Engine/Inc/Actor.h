@@ -7,6 +7,7 @@
 #include "Transform.h"
 #include "StaticMesh.h"
 #include "SkinnedMesh.h"
+#include "Animator.h"
 
 namespace cge
 {
@@ -50,7 +51,7 @@ struct TNode final
 };
 
 //----------------------------------------------------
-// TStaticMeshInstance
+// CActor
 //----------------------------------------------------
 class CActor final
 {

@@ -157,6 +157,7 @@
   <ItemGroup>
     <ClInclude Include="Inc\Animator.h" />
     <ClInclude Include="Inc\Camera.h" />
+    <ClInclude Include="Inc\MeshBase.h" />
     <ClInclude Include="Inc\PresetMeshes.h" />
     <ClInclude Include="Inc\Scene.h" />
     <ClInclude Include="Inc\Actor.h" />
@@ -171,6 +172,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Src\Animator.cpp" />
+    <ClCompile Include="Src\MeshBase.cpp" />
     <ClCompile Include="Src\SkinnedMesh.cpp" />
     <ClCompile Include="Src\Camera.cpp" />
     <ClCompile Include="Src\PresetMeshes.cpp" />
