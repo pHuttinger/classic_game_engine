@@ -84,9 +84,9 @@ TResult CInstance::CreateRenderProxy(const TInstanceCreateInfo& createInfo)
 void CInstance::OnTick()
 {
   m_timer.Update();
+  m_pGame->OnTick(m_timer.GetDeltaTime());
   m_sceneManager.EvaluateScene();
   m_renderProxy.RenderFrame(m_timer.GetEngineTime());
-  m_pGame->OnTick(m_timer.GetDeltaTime());
   CKeyboard::EndFrame();
 }
 

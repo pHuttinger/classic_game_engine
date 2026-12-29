@@ -46,7 +46,7 @@ struct TSurface
 //----------------------------------------------------
 float3 ReconstructWorldPosition(float2 texcoord, float depth)
 {
-  float2 ndc = texcoord * float2(2.0f, -2.0f) + float2(-1.0f, 1.0f);
+  float2 ndc   = texcoord * float2(2.0f, -2.0f) + float2(-1.0f, 1.0f);
   float4 world = mul(float4(ndc, depth, 1.0f), data.m_invViewProj);
   return world.xyz / world.w;
 }
@@ -58,9 +58,9 @@ float3 ReconstructWorldPosition(float2 texcoord, float depth)
 //----------------------------------------------------
 float DistributionGGX(float NdotH, float roughness)
 {
-  float a = roughness * roughness;
+  float a  = roughness * roughness;
   float a2 = a * a;
-  float d = NdotH * NdotH * (a2 - 1.0f) + 1.0f;
+  float d  = NdotH * NdotH * (a2 - 1.0f) + 1.0f;
   return a2 / (PI * d * d);
 }
 
@@ -71,7 +71,7 @@ float DistributionGGX(float NdotH, float roughness)
 //----------------------------------------------------
 float GeometrySmith(float NdotV, float NdotL, float roughness)
 {
-  float k = (roughness + 1.0f) * (roughness + 1.0f) / 8.0f;
+  float k  = (roughness + 1.0f) * (roughness + 1.0f) / 8.0f;
   float gv = NdotV / (NdotV * (1.0f - k) + k);
   float gl = NdotL / (NdotL * (1.0f - k) + k);
   return gv * gl;
@@ -165,7 +165,7 @@ float SampleShadow(float3 worldPos)
 	{
 		for (int x = -1; x <= 1; ++x)
 		{
-			float2 offset = float2(x, y) * 1.0f / float2(data.m_shadowTexelSize, data.m_shadowTexelSize);
+			float2 offset = float2(x, y) * data.m_shadowTexelSize;
 			lit += textureShadow.SampleCmpLevelZero(samplerShadow, uv + offset, depth);
 		}
 	}
