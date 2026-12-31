@@ -95,9 +95,9 @@ void CGeometryPass::RegisterShaderViews()
 {
   CPassRegistration& passRegistration = m_renderer.GetRenderGraph().GetPassRegistration();
 
-  passRegistration.RegisterPass(SHADER_VIEW_DEPTH_NAME   , m_pShaderView_Depth.get());
-  passRegistration.RegisterPass(SHADER_VIEW_ALBEDO_NAME  , m_pShaderView_Albedo.get());
-  passRegistration.RegisterPass(SHADER_VIEW_NORMAL_NAME  , m_pShaderView_Normal.get());
+  passRegistration.RegisterPass(SHADER_VIEW_DEPTH_NAME   , m_pShaderView_Depth   .get());
+  passRegistration.RegisterPass(SHADER_VIEW_ALBEDO_NAME  , m_pShaderView_Albedo  .get());
+  passRegistration.RegisterPass(SHADER_VIEW_NORMAL_NAME  , m_pShaderView_Normal  .get());
   passRegistration.RegisterPass(SHADER_VIEW_MATERIAL_NAME, m_pShaderView_Material.get());
 }
 
