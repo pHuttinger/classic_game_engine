@@ -87,6 +87,9 @@
     <ClInclude Include="Shader\LightingPass\LightingPassSharedResources.h">
       <Filter>Shader\LightingPass</Filter>
     </ClInclude>
+    <ClInclude Include="Inc\FullscreenQuad.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Src\Renderer.cpp">
@@ -120,6 +123,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Src\RenderPass.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\FullscreenQuad.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

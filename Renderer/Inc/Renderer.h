@@ -6,7 +6,6 @@
 
 #include "Backend.h"
 #include "RenderGraph.h"
-#include "LightingPass.h"
 #include "ResourceManager.h"
 #include "DrawItem.h"
 #include "ShaderData.h"

@@ -18,7 +18,6 @@ public:
   CShadowPass(CRenderer& renderer);
 
   TResult Initialize();
-
   void Execute(const CFrameInput& input) override;
 
 private:
