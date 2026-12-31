@@ -11,6 +11,31 @@
 
 namespace cge::render
 {
+//----------------------------------------------------
+// TGBuffer - for private use as RenderTargets
+//----------------------------------------------------
+struct TGBuffer final
+{
+  std::unique_ptr<rhi::IDepthBuffer>  m_pDepthBuffer;
+  std::unique_ptr<rhi::IRenderTarget> m_pRenderTarget_Albedo;
+  std::unique_ptr<rhi::IRenderTarget> m_pRenderTarget_Normal;
+  std::unique_ptr<rhi::IRenderTarget> m_pRenderTarget_Material;
+};
+
+//----------------------------------------------------
+// TGBufferShare - for public use in RenderGraph
+//----------------------------------------------------
+struct TGBufferShare final
+{
+  std::unique_ptr<rhi::IShaderView> m_pShaderView_Albedo;
+  std::unique_ptr<rhi::IShaderView> m_pShaderView_Normal;
+  std::unique_ptr<rhi::IShaderView> m_pShaderView_Material;
+  std::unique_ptr<rhi::IShaderView> m_pShaderView_Depth;
+};
+
+//----------------------------------------------------
+// CGeometryPass
+//----------------------------------------------------
 class CGeometryPass final : public IRenderPass
 {
 public:
@@ -32,20 +57,9 @@ private:
   void Draw(const TDrawCall& drawCall);
   void BindShaderData(const std::vector<CShaderData*>& shaderData);
 
-  CRenderer& m_renderer;
-
-  std::unique_ptr<rhi::IDepthBuffer>  m_pDepthBuffer;
-
-  std::unique_ptr<rhi::IRenderTarget> m_pRenderTarget_Albedo;
-  std::unique_ptr<rhi::IRenderTarget> m_pRenderTarget_Normal;
-  std::unique_ptr<rhi::IRenderTarget> m_pRenderTarget_Material;
-  std::vector<rhi::IRenderTarget*>    m_renderTargets;
-  
-  std::unique_ptr<rhi::IShaderView> m_pShaderView_Albedo;
-  std::unique_ptr<rhi::IShaderView> m_pShaderView_Normal;
-  std::unique_ptr<rhi::IShaderView> m_pShaderView_Material;
-  std::unique_ptr<rhi::IShaderView> m_pShaderView_Depth;
-
+  CRenderer&                    m_renderer;
+  TGBuffer                      m_GBuffer;
+  TGBufferShare                 m_GBufferShare;
   std::unique_ptr<rhi::IBuffer> m_pVertexShaderData;
 };
 }

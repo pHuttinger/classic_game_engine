@@ -21,9 +21,9 @@ CGeometryPass::CGeometryPass(CRenderer& renderer)
 TResult CGeometryPass::Initialize()
 {
   CGE_TRY(CreateDepthBuffer());
-  CGE_TRY(CreateRenderTarget(m_pRenderTarget_Albedo, m_pShaderView_Albedo));
-  CGE_TRY(CreateRenderTarget(m_pRenderTarget_Normal, m_pShaderView_Normal));
-  CGE_TRY(CreateRenderTarget(m_pRenderTarget_Material, m_pShaderView_Material));
+  CGE_TRY(CreateRenderTarget(m_GBuffer.m_pRenderTarget_Albedo  , m_GBufferShare.m_pShaderView_Albedo));
+  CGE_TRY(CreateRenderTarget(m_GBuffer.m_pRenderTarget_Normal  , m_GBufferShare.m_pShaderView_Normal));
+  CGE_TRY(CreateRenderTarget(m_GBuffer.m_pRenderTarget_Material, m_GBufferShare.m_pShaderView_Material));
   CGE_TRY(CreateVertexShaderData());
 
   RegisterShaderViews();
@@ -36,12 +36,19 @@ void CGeometryPass::Execute(const CFrameInput& input)
   rhi::ISurface& surface   = m_renderer.GetBackend().GetSurface();
   rhi::IPipeline& pipeline = m_renderer.GetBackend().GetPipeline();
 
-  m_pDepthBuffer          ->Clear();
-  m_pRenderTarget_Albedo  ->Clear(CLEAR_COLOR_TRANSPARENT);
-  m_pRenderTarget_Normal  ->Clear(CLEAR_COLOR_TRANSPARENT);
-  m_pRenderTarget_Material->Clear(CLEAR_COLOR_TRANSPARENT);
+  m_GBuffer.m_pDepthBuffer          ->Clear();
+  m_GBuffer.m_pRenderTarget_Albedo  ->Clear(CLEAR_COLOR_TRANSPARENT);
+  m_GBuffer.m_pRenderTarget_Normal  ->Clear(CLEAR_COLOR_TRANSPARENT);
+  m_GBuffer.m_pRenderTarget_Material->Clear(CLEAR_COLOR_TRANSPARENT);
 
-  pipeline.BindRenderTargets(m_renderTargets, m_pDepthBuffer.get());
+  std::vector<rhi::IRenderTarget*> renderTargets =
+  {
+    m_GBuffer.m_pRenderTarget_Albedo  .get(),
+    m_GBuffer.m_pRenderTarget_Normal  .get(),
+    m_GBuffer.m_pRenderTarget_Material.get(),
+  };
+
+  pipeline.BindRenderTargets(renderTargets, m_GBuffer.m_pDepthBuffer.get());
   SetVertexShaderData(input.m_geometryPassVertexShaderData);
   surface.SetDefaultViewport();
 
@@ -62,7 +69,6 @@ TResult CGeometryPass::CreateRenderTarget(std::unique_ptr<rhi::IRenderTarget>& r
   };
 
   CGE_TRY(backend.GetInstance().CreateRenderTarget(createInfo, renderTarget));
-  m_renderTargets.push_back(renderTarget.get());
 
   shaderView = renderTarget->CreateShaderView();
 
@@ -79,7 +85,7 @@ TResult CGeometryPass::CreateDepthBuffer()
     .m_height = surfaceCreateInfo.m_height
   };
 
-  CGE_TRY(backend.GetInstance().CreateDepthBuffer(createInfo, m_pDepthBuffer));
+  CGE_TRY(backend.GetInstance().CreateDepthBuffer(createInfo, m_GBuffer.m_pDepthBuffer));
 
   CreateShaderViewFromDepthBuffer();
 
@@ -88,17 +94,17 @@ TResult CGeometryPass::CreateDepthBuffer()
 
 void CGeometryPass::CreateShaderViewFromDepthBuffer()
 {
-  m_pShaderView_Depth = m_pDepthBuffer->CreateShaderView();
+  m_GBufferShare.m_pShaderView_Depth = m_GBuffer.m_pDepthBuffer->CreateShaderView();
 }
 
 void CGeometryPass::RegisterShaderViews()
 {
   CPassRegistration& passRegistration = m_renderer.GetRenderGraph().GetPassRegistration();
 
-  passRegistration.RegisterPass(SHADER_VIEW_DEPTH_NAME   , m_pShaderView_Depth   .get());
-  passRegistration.RegisterPass(SHADER_VIEW_ALBEDO_NAME  , m_pShaderView_Albedo  .get());
-  passRegistration.RegisterPass(SHADER_VIEW_NORMAL_NAME  , m_pShaderView_Normal  .get());
-  passRegistration.RegisterPass(SHADER_VIEW_MATERIAL_NAME, m_pShaderView_Material.get());
+  passRegistration.RegisterPass(SHADER_VIEW_DEPTH_NAME   , m_GBufferShare.m_pShaderView_Depth   .get());
+  passRegistration.RegisterPass(SHADER_VIEW_ALBEDO_NAME  , m_GBufferShare.m_pShaderView_Albedo  .get());
+  passRegistration.RegisterPass(SHADER_VIEW_NORMAL_NAME  , m_GBufferShare.m_pShaderView_Normal  .get());
+  passRegistration.RegisterPass(SHADER_VIEW_MATERIAL_NAME, m_GBufferShare.m_pShaderView_Material.get());
 }
 
 TResult CGeometryPass::CreateVertexShaderData()
