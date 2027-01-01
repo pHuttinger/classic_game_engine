@@ -33,6 +33,22 @@ TResult CLightingPass::Initialize(const TLightingPassCreateInfo& createInfo)
 
 TResult CLightingPass::CreateRenderTarget()
 {
+  CBackend& backend = m_renderer.GetBackend();
+  CPassRegistration& passRegistration = m_renderer.GetRenderGraph().GetPassRegistration();
+
+  rhi::TSurfaceCreateInfo surfaceCreateInfo = backend.GetSurface().GetCreateInfo();
+  rhi::TRenderTargetCreateInfo createInfo
+  {
+    .m_width  = surfaceCreateInfo.m_width,
+    .m_height = surfaceCreateInfo.m_height
+  };
+
+  CGE_TRY(backend.GetInstance().CreateRenderTarget(createInfo, m_renderTarget.m_pRenderTarget));
+
+  m_renderTarget.m_pShaderView = m_renderTarget.m_pRenderTarget->CreateShaderView();
+
+  passRegistration.RegisterPass(SHADER_VIEW_LIGHTING_NAME, m_renderTarget.m_pShaderView.get());
+
   return TResult::Okay();
 }
 
@@ -45,9 +61,9 @@ void CLightingPass::Execute(const CFrameInput& input)
 
   m_fullscreenQuad.Bind();
 
-  surface.SetAsRenderTarget();
   surface.SetDefaultViewport();
 
+  pipeline.BindRenderTargets        ({ m_renderTarget.m_pRenderTarget.get() }, nullptr);
   pipeline.BindPixelShaderResources (PS_CHANNELS_SLOT, m_channels);
   pipeline.BindSamplers             (m_renderResources.m_samplers);
   pipeline.BindPixelShader          (m_renderResources.m_pPixelShader.get());

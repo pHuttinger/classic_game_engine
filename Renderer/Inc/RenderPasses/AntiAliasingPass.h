@@ -48,9 +48,7 @@ private:
   TResult InitializeShaderViews();
   TResult CreatePixelShader();
   TResult CreateSampler();
-  TResult CreatePixelShaderBuffer();
-
-  void UpdatePixelShaderData(const TAntialiasingPassPixelShaderData& data);
+  TResult CreatePixelShaderBuffer(const TAntialiasingPassPixelShaderData& data);
 
   CRenderer&                       m_renderer;
   CFullscreenQuad                  m_fullscreenQuad;

@@ -12,6 +12,9 @@
 struct TAntialiasingPassPixelShaderData FINAL
 {
   PADDING(0)
+  PADDING(1)
+  PADDING(2)
+  PADDING(3)
 };
 
 #include "../Common/EndSharedResources.h"

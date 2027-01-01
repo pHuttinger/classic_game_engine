@@ -193,7 +193,6 @@ float4 PSMain(PS_INPUT input) : SV_TARGET
   int3 pixel = int3(input.position.xy, 0);
 
   float depth = textureDepth.Load(pixel).r;
-	clip(depth < 1.0f ? 1 : -1); // Hintergrund
   
   float3 position = ReconstructWorldPosition(input.texcoord, depth);
   float3 material = textureMaterial.Load(pixel).rgb;

@@ -6,10 +6,10 @@
 
 namespace cge::render
 {
-constexpr const size_t PS_CBUFFER_SLOT = 0U;
-constexpr const size_t PS_CHANNELS_SLOT = 0U;
-constexpr const size_t PS_TEXTURE_ENVIRONMENT_SLOT = 5U;
-constexpr const char* LIGHTINGPASS_PIXEL_SHADER_NAME = "PS_AntialiasingPass";
+constexpr const size_t PS_CBUFFER_SLOT                = 0U;
+constexpr const size_t PS_CHANNELS_SLOT               = 0U;
+constexpr const size_t PS_TEXTURE_ENVIRONMENT_SLOT    = 5U;
+constexpr const char*  LIGHTINGPASS_PIXEL_SHADER_NAME = "PS_AntialiasingPass";
 
 CAntialiasingPass::CAntialiasingPass(CRenderer& renderer)
   : m_renderer(renderer)
@@ -22,7 +22,7 @@ TResult CAntialiasingPass::Initialize(const TAntialiasingPassCreateInfo& createI
   CGE_TRY(m_fullscreenQuad.Initialize())
   CGE_TRY(InitializeShaderViews());
   CGE_TRY(CreatePixelShader());
-  CGE_TRY(CreatePixelShaderBuffer());
+  CGE_TRY(CreatePixelShaderBuffer(createInfo.m_pixelShaderData));
 
   return TResult::Okay();
 }
@@ -31,8 +31,6 @@ void CAntialiasingPass::Execute(const CFrameInput& input)
 {
   rhi::ISurface& surface = m_renderer.GetBackend().GetSurface();
   rhi::IPipeline& pipeline = m_renderer.GetBackend().GetPipeline();
-
-  //UpdatePixelShaderData(input.m_lightingPassPixelShaderData);
 
   m_fullscreenQuad.Bind();
 
@@ -88,7 +86,7 @@ TResult CAntialiasingPass::CreateSampler()
   return TResult::Okay();
 }
 
-TResult CAntialiasingPass::CreatePixelShaderBuffer()
+TResult CAntialiasingPass::CreatePixelShaderBuffer(const TAntialiasingPassPixelShaderData& data)
 {
   rhi::IInstance& rhi = m_renderer.GetBackend().GetInstance();
 
@@ -97,22 +95,11 @@ TResult CAntialiasingPass::CreatePixelShaderBuffer()
     .m_usage      = rhi::EBufferUsage::Default,
     .m_bufferType = rhi::EBufferType::ConstantBuffer,
     .m_size       = sizeof(TAntialiasingPassPixelShaderData),
+    .m_pData      = (void*)&data
   };
 
   CGE_TRY(rhi.CreateBuffer(createInfo, m_renderResources.m_pPixelShaderBuffer));
 
   return TResult::Okay();
-}
-
-void CAntialiasingPass::UpdatePixelShaderData(const TAntialiasingPassPixelShaderData& data)
-{
-  rhi::IPipeline& pipeline = m_renderer.GetBackend().GetPipeline();
-
-  rhi::TBufferUpdateInfo updateInfo
-  {
-    .m_pData = (void*)&data,
-  };
-
-  pipeline.UpdateBuffer(m_renderResources.m_pPixelShaderBuffer.get(), updateInfo);
 }
 }

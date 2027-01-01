@@ -62,7 +62,14 @@ void CPipeline::BindRenderTargets(const std::vector<IRenderTarget*>& renderTarge
   {
     renderTargetViews.push_back(static_cast<CRenderTarget*>(renderTarget)->GetRenderTargetView());
   }
-  m_instance.GetDeviceContext()->OMSetRenderTargets(renderTargets.size(), renderTargetViews.data(), pDepthBuffer->GetDepthStencilView());
+
+  ID3D11DepthStencilView* pDepthStencilView = nullptr;
+  if (depthBuffer != nullptr)
+  {
+    pDepthStencilView = pDepthBuffer->GetDepthStencilView();
+  }
+
+  m_instance.GetDeviceContext()->OMSetRenderTargets(renderTargets.size(), renderTargetViews.data(), pDepthStencilView);
 }
 
 void CPipeline::BindVertexShader(IVertexShader* vertexShader)

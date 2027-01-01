@@ -6,6 +6,7 @@
 
 #include "../Backend.h"
 #include "../FrameInput.h"
+#include "../../Shader/AntialiasingPass/AntialiasingPassSharedResources.h"
 
 namespace cge::render
 {
@@ -41,6 +42,7 @@ struct TLightingPassCreateInfo final
 //----------------------------------------------------
 struct TAntialiasingPassCreateInfo final
 {
+  TAntialiasingPassPixelShaderData m_pixelShaderData{};
 };
 
 //----------------------------------------------------

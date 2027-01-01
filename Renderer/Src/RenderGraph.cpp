@@ -20,7 +20,7 @@ TResult CRenderGraph::Initialize(const TRenderGraphCreateInfo& createInfo)
   CGE_TRY(CreateGeometryPass());
   CGE_TRY(CreateShadowPass());
   CGE_TRY(CreateLightingPass(createInfo.m_lightingPassCreateInfo));
-  //CGE_TRY(CreateAntialiasingPass(createInfo.m_antialiasingPassCreateInfo));
+  CGE_TRY(CreateAntialiasingPass(createInfo.m_antialiasingPassCreateInfo));
 
   return TResult::Okay();
 }

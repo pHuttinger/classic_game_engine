@@ -61,6 +61,7 @@ void CGeometryPass::Execute(const CFrameInput& input)
 TResult CGeometryPass::CreateRenderTarget(std::unique_ptr<rhi::IRenderTarget>& renderTarget, std::unique_ptr<rhi::IShaderView>& shaderView)
 {
   CBackend& backend = m_renderer.GetBackend();
+
   rhi::TSurfaceCreateInfo surfaceCreateInfo = backend.GetSurface().GetCreateInfo();
   rhi::TRenderTargetCreateInfo createInfo
   {
