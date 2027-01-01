@@ -4,8 +4,8 @@
 
 #pragma once
 
-#include "Backend.h"
-#include "FrameInput.h"
+#include "../Backend.h"
+#include "../FrameInput.h"
 
 namespace cge::render
 {

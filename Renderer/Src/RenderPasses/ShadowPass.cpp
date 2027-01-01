@@ -2,8 +2,8 @@
 // Copyright (C) P.Huttinger 2026 - CGE game engine //
 //////////////////////////////////////////////////////
 
-#include "../Inc/ShadowPass.h"
-#include "../Shader/Common/SharedResources.h"
+#include "../../Inc/RenderPasses/ShadowPass.h"
+#include "../../Shader/Common/SharedResources.h"
 
 namespace cge::render
 {

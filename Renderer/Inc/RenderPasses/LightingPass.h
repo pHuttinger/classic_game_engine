@@ -5,8 +5,8 @@
 #pragma once
 
 #include "RenderPass.h"
-#include "FullscreenQuad.h"
-#include "../Shader/LightingPass/LightingPassSharedResources.h"
+#include "../FullscreenQuad.h"
+#include "../../Shader/LightingPass/LightingPassSharedResources.h"
 
 namespace cge::render
 {

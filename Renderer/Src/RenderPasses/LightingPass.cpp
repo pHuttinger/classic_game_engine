@@ -2,7 +2,7 @@
 // Copyright (C) P.Huttinger 2026 - CGE game engine //
 //////////////////////////////////////////////////////
 
-#include "../Inc/LightingPass.h"
+#include "../../Inc/RenderPasses/LightingPass.h"
 
 namespace cge::render
 {

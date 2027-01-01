@@ -2,8 +2,8 @@
 // Copyright (C) P.Huttinger 2026 - CGE game engine //
 //////////////////////////////////////////////////////
 
-#include "../Inc/GeometryPass.h"
-#include "../Shader/Common/SharedResources.h"
+#include "../../Inc/RenderPasses/GeometryPass.h"
+#include "../../Shader/Common/SharedResources.h"
 
 namespace cge::render
 {

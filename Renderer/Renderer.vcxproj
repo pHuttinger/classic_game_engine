@@ -155,36 +155,38 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Inc\RenderPasses\AntiAliasingPass.h" />
     <ClInclude Include="Inc\FullscreenQuad.h" />
-    <ClInclude Include="Inc\GeometryPass.h" />
+    <ClInclude Include="Inc\RenderPasses\GeometryPass.h" />
     <ClInclude Include="Inc\Backend.h" />
     <ClInclude Include="Inc\Renderer.h" />
-    <ClInclude Include="Inc\RenderPass.h" />
+    <ClInclude Include="Inc\RenderPasses\RenderPass.h" />
     <ClInclude Include="Inc\FrameInput.h" />
     <ClInclude Include="Inc\RenderGraph.h" />
-    <ClInclude Include="Inc\LightingPass.h" />
+    <ClInclude Include="Inc\RenderPasses\LightingPass.h" />
     <ClInclude Include="Inc\DrawItem.h" />
     <ClInclude Include="Inc\ResourceManager.h" />
     <ClInclude Include="Inc\ShaderData.h" />
-    <ClInclude Include="Inc\ShadowPass.h" />
+    <ClInclude Include="Inc\RenderPasses\ShadowPass.h" />
     <ClInclude Include="Shader\Common\BeginSharedResources.h" />
     <ClInclude Include="Shader\Common\SharedResources.h" />
     <ClInclude Include="Shader\Common\EndSharedResources.h" />
     <ClInclude Include="Shader\LightingPass\LightingPassSharedResources.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Src\RenderPasses\AntiAliasingPass.cpp" />
     <ClCompile Include="Src\FullscreenQuad.cpp" />
-    <ClCompile Include="Src\RenderPass.cpp" />
+    <ClCompile Include="Src\RenderPasses\RenderPass.cpp" />
     <ClCompile Include="Src\ShaderData.cpp" />
     <ClCompile Include="Src\ResourceManager.cpp" />
-    <ClCompile Include="Src\LightingPass.cpp" />
-    <ClCompile Include="Src\GeometryPass.cpp" />
+    <ClCompile Include="Src\RenderPasses\LightingPass.cpp" />
+    <ClCompile Include="Src\RenderPasses\GeometryPass.cpp" />
     <ClCompile Include="Src\Backend.cpp" />
     <ClCompile Include="Src\FrameInput.cpp" />
     <ClCompile Include="Src\RenderGraph.cpp" />
     <ClCompile Include="Src\Renderer.cpp" />
     <ClCompile Include="Src\DrawItem.cpp" />
-    <ClCompile Include="Src\ShadowPass.cpp" />
+    <ClCompile Include="Src\RenderPasses\ShadowPass.cpp" />
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="Shader\Common\FullscreenQuad.hlsl">

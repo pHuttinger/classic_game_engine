@@ -45,7 +45,7 @@
     <ClInclude Include="Inc\Renderer.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Inc\RenderPass.h">
+    <ClInclude Include="Inc\RenderPasses\RenderPass.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Inc\RenderGraph.h">
@@ -57,10 +57,10 @@
     <ClInclude Include="Inc\Backend.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Inc\GeometryPass.h">
+    <ClInclude Include="Inc\RenderPasses\GeometryPass.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Inc\LightingPass.h">
+    <ClInclude Include="Inc\RenderPasses\LightingPass.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Inc\DrawItem.h">
@@ -81,13 +81,16 @@
     <ClInclude Include="Shader\Common\SharedResources.h">
       <Filter>Shader\Common</Filter>
     </ClInclude>
-    <ClInclude Include="Inc\ShadowPass.h">
+    <ClInclude Include="Inc\RenderPasses\ShadowPass.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Shader\LightingPass\LightingPassSharedResources.h">
       <Filter>Shader\LightingPass</Filter>
     </ClInclude>
     <ClInclude Include="Inc\FullscreenQuad.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Inc\RenderPasses\AntiAliasingPass.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
@@ -104,10 +107,10 @@
     <ClCompile Include="Src\Backend.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Src\GeometryPass.cpp">
+    <ClCompile Include="Src\RenderPasses\GeometryPass.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Src\LightingPass.cpp">
+    <ClCompile Include="Src\RenderPasses\LightingPass.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Src\DrawItem.cpp">
@@ -119,13 +122,16 @@
     <ClCompile Include="Src\ShaderData.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Src\ShadowPass.cpp">
+    <ClCompile Include="Src\RenderPasses\ShadowPass.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Src\RenderPass.cpp">
+    <ClCompile Include="Src\RenderPasses\RenderPass.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Src\FullscreenQuad.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\RenderPasses\AntiAliasingPass.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

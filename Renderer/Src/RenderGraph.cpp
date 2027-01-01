@@ -3,9 +3,9 @@
 //////////////////////////////////////////////////////
 
 #include "../Inc/RenderGraph.h"
-#include "../Inc/GeometryPass.h"
-#include "../Inc/ShadowPass.h"
-#include "../Inc/LightingPass.h"
+#include "../Inc/RenderPasses/GeometryPass.h"
+#include "../Inc/RenderPasses/ShadowPass.h"
+#include "../Inc/RenderPasses/LightingPass.h"
 
 namespace cge::render
 {

@@ -5,7 +5,7 @@
 #pragma once
 
 #include "Backend.h"
-#include "RenderPass.h"
+#include "../Inc/RenderPasses/RenderPass.h"
 
 namespace cge::render
 {
