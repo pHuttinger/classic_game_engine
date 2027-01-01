@@ -15,6 +15,7 @@ TResult CScene::Create(const TSceneCreateInfo& createInfo)
 
   m_pCamera = createInfo.m_pCamera;
   m_pSun    = std::make_unique<CSun>(createInfo.m_sunCreateInfo);
+
   return TResult::Okay();
 }
 

@@ -22,7 +22,7 @@ TResult CLightingPass::Initialize(const TLightingPassCreateInfo& createInfo)
   CGE_TRY(m_fullscreenQuad.Initialize())
   CGE_TRY(InitializeShaderViews());
   CGE_TRY(CreateSamplerEnvironment());
-  CGE_TRY(CreateSamplerShadowPass());
+  CGE_TRY(CreateSamplerShadow());
   CGE_TRY(CreatePixelShader());
   CGE_TRY(CreatePixelShaderBuffer());
   CGE_TRY(CreateTextureEnvironment(createInfo));
@@ -104,7 +104,7 @@ TResult CLightingPass::CreateSamplerEnvironment()
   return TResult::Okay();
 }
 
-TResult CLightingPass::CreateSamplerShadowPass()
+TResult CLightingPass::CreateSamplerShadow()
 {
   rhi::IInstance& rhi = m_renderer.GetBackend().GetInstance();
 
@@ -114,8 +114,8 @@ TResult CLightingPass::CreateSamplerShadowPass()
     .m_comparison = rhi::EComparison::LessEqual,
   };
 
-  CGE_TRY(rhi.CreateSampler(createInfo, m_renderResources.m_pSamplerShadowPass));
-  m_renderResources.m_samplers.push_back(m_renderResources.m_pSamplerShadowPass.get());
+  CGE_TRY(rhi.CreateSampler(createInfo, m_renderResources.m_pSamplerShadow));
+  m_renderResources.m_samplers.push_back(m_renderResources.m_pSamplerShadow.get());
 
   return TResult::Okay();
 }

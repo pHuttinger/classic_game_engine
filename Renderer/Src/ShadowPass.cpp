@@ -13,7 +13,6 @@ constexpr size_t ITEM_VS_BUFFER_START_SLOT  = 1U;
 CShadowPass::CShadowPass(CRenderer& renderer)
   : m_renderer(renderer)
 {
-  m_viewSize = m_renderer.GetBackend().GetSurface().GetCreateInfo().m_height / 2;
 }
 
 TResult CShadowPass::Initialize()
@@ -46,8 +45,8 @@ TResult CShadowPass::CreateDepthBuffer()
   CBackend& backend = m_renderer.GetBackend();
   rhi::TDepthBufferCreateInfo createInfo
   {
-    .m_width  = m_viewSize,
-    .m_height = m_viewSize,
+    .m_width  = SHADOW_MAP_SIZE,
+    .m_height = SHADOW_MAP_SIZE,
   };
 
   CGE_TRY(backend.GetInstance().CreateDepthBuffer(createInfo, m_pDepthBuffer));
@@ -92,7 +91,7 @@ void CShadowPass::SetViewport()
   rhi::IPipeline& pipeline = m_renderer.GetBackend().GetPipeline();
   rhi::TViewport viewport
   {
-    .m_size = glm::vec2(m_viewSize),
+    .m_size = glm::vec2(SHADOW_MAP_SIZE),
   };
   pipeline.SetViewport(viewport);
 }

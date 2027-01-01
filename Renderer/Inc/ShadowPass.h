@@ -31,10 +31,9 @@ private:
   void Draw(const TDrawCall& drawCall);
   void BindShaderData(const std::vector<CShaderData*>& shaderData);
 
-  CRenderer&                                     m_renderer;
-  std::unique_ptr<rhi::IDepthBuffer>             m_pDepthBuffer;
-  std::unique_ptr<rhi::IBuffer>                  m_pVertexShaderData;
-  std::unique_ptr<rhi::IShaderView>              m_pShaderView;
-  uint16_t                                       m_viewSize = 540U;
+  CRenderer&                          m_renderer;
+  std::unique_ptr<rhi::IDepthBuffer>  m_pDepthBuffer;
+  std::unique_ptr<rhi::IBuffer>       m_pVertexShaderData;
+  std::unique_ptr<rhi::IShaderView>   m_pShaderView;
 };
 }

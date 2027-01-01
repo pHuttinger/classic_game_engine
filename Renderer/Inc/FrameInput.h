@@ -42,6 +42,11 @@ public:
   void SetInvertedViewProjection(const glm::mat4& invViewProjection);
   void SetPointLights(const std::vector<TPointLight>& lights);
   void SetShadowTexelSize(const float texelSize);
+  void SetFogDensity(const float fogDensity);
+  void SetSkyColor(const glm::vec3& skyColor);
+  void SetFogColor(const glm::vec3& fogColor);
+  void SetAmbientLightIntensity(const float ambientLightIntensity);
+  void SetSunIntensity(const float sunIntensity);
 
 private:
 

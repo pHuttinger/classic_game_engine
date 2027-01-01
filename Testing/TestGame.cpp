@@ -64,7 +64,7 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
   {
     return result;
   }
-  m_pMonkeyMetallic->GetTransform().SetPosition(glm::vec3(-3.5f, 4.0f, 4.0f));
+  m_pMonkeyMetallic->GetTransform().SetPosition(glm::vec3(-3.5f, 2.0f, 4.0f));
 
   //--------------------------------------------------
 
@@ -94,7 +94,7 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
 
   //--------------------------------------------------
 
-  if (cge::TResult result = assimp.LoadActorFromFile("models/tree/dead.glb", pActorBlueprint); result.IsError())
+  if (cge::TResult result = assimp.LoadActorFromFile("models/fantasy_buildings/Archery_FirstAge_Level1.gltf", pActorBlueprint); result.IsError())
   {
     return result;
   }
@@ -103,7 +103,9 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
   {
     return result;
   }
-  pDeadTree2->GetTransform().SetPosition(glm::vec3(-6.0f, 0.0f, 20.0f));
+  pDeadTree2->GetTransform().SetPosition(glm::vec3(-5.0f, 0.0f, 10.0f));
+  pDeadTree2->GetTransform().GetScale() *= 7.0f;
+  pDeadTree2->GetTransform().Rotate(120, glm::vec3(0.0f, 1.0f, 0.0f));
 
   //--------------------------------------------------
 
@@ -131,11 +133,10 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
 
   //--------------------------------------------------
 
-  cge::TCameraCreateInfo sunCreateInfo
+  cge::TSunCreateInfo sunCreateInfo
   {
-    .m_viewportSize = glm::vec2(instance.GetViewportSize().x / 2),
-    .m_position     = glm::vec3(0.0f, 40.0f, 40.0f),
-    .m_rotation     = glm::rotate(glm::quat(1.0f, 0.0f, 0.0f, 0.0f), glm::radians(-50.0f), glm::vec3(1.0f, 0.0f, 0.0f)),
+    .m_position = glm::vec3(0.0f, 40.0f, 40.0f),
+    .m_rotation = glm::rotate(glm::quat(1.0f, 0.0f, 0.0f, 0.0f), glm::radians(-50.0f), glm::vec3(1.0f, 0.0f, 0.0f)),
   };
 
   sunCreateInfo.m_rotation = glm::rotate(sunCreateInfo.m_rotation, glm::radians(180.0f), glm::vec3(0.0f, 1.0f, 0.0f));
@@ -170,30 +171,30 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
 
   std::vector<TPointLight> pointLights =
   {
-    {
-      .m_position  = glm::vec3(-10.0f, 3.0f, 15.0f),
-      .m_radius    = 20.0f,
-      .m_color     = glm::vec3(0.0f, 0.0f, 1.0f),
-      .m_intensity = 15.0f,
-    },
-    {
-      .m_position  = m_pMonkey->GetTransform().GetPosition(),
-      .m_radius    = 20.0f,
-      .m_color     = glm::vec3(1.0f, 0.0f, 0.0f),
-      .m_intensity = 15.0f,
-    },
-    {
-      .m_position  = glm::vec3(0.0f, 3.0f, -3.0f),
-      .m_radius    = 10.0f,
-      .m_color     = glm::vec3(1.0f, 1.0f, 1.0),
-      .m_intensity = 1.0f,
-    },
-    {
-      .m_position  = glm::vec3(6.0f, 5.0f, 15.0f),
-      .m_radius    = 10.0f,
-      .m_color     = glm::vec3(1.0f, 1.0f, 1.0),
-      .m_intensity = 10.0f,
-    }
+    //{
+    //  .m_position  = glm::vec3(-10.0f, 3.0f, 15.0f),
+    //  .m_radius    = 20.0f,
+    //  .m_color     = glm::vec3(0.0f, 0.0f, 1.0f),
+    //  .m_intensity = 15.0f,
+    //},
+    //{
+    //  .m_position  = m_pMonkey->GetTransform().GetPosition(),
+    //  .m_radius    = 20.0f,
+    //  .m_color     = glm::vec3(1.0f, 0.0f, 0.0f),
+    //  .m_intensity = 15.0f,
+    //},
+    //{
+    //  .m_position  = glm::vec3(0.0f, 3.0f, -3.0f),
+    //  .m_radius    = 10.0f,
+    //  .m_color     = glm::vec3(1.0f, 1.0f, 1.0),
+    //  .m_intensity = 1.0f,
+    //},
+    //{
+    //  .m_position  = glm::vec3(6.0f, 5.0f, 15.0f),
+    //  .m_radius    = 10.0f,
+    //  .m_color     = glm::vec3(1.0f, 1.0f, 1.0),
+    //  .m_intensity = 10.0f,
+    //}
   };
 
   pScene->SetPointLights(pointLights);

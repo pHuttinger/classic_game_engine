@@ -17,7 +17,7 @@ struct TLightingPassRenderResources final
 {
   std::unique_ptr<rhi::IPixelShader>  m_pPixelShader;
   std::unique_ptr<rhi::ISampler>      m_pSamplerEnvironment;
-  std::unique_ptr<rhi::ISampler>      m_pSamplerShadowPass;
+  std::unique_ptr<rhi::ISampler>      m_pSamplerShadow;
   std::unique_ptr<rhi::IBuffer>       m_pPixelShaderBuffer;
   std::unique_ptr<rhi::ITexture>      m_pTextureEnvironment;
 
@@ -50,7 +50,7 @@ private:
   TResult InitializeShaderViews();
   TResult CreatePixelShader();
   TResult CreateSamplerEnvironment();
-  TResult CreateSamplerShadowPass();
+  TResult CreateSamplerShadow();
   TResult CreatePixelShaderBuffer();
   TResult CreateTextureEnvironment(const TLightingPassCreateInfo& createInfo);
 

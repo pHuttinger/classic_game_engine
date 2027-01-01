@@ -4,7 +4,7 @@
 
 #include "../Inc/FrameInput.h"
 
-constexpr glm::vec4 DEFAULT_CLEAR_COLOR = glm::vec4(0.1f, 0.125f, 0.175f, 1.0f);
+constexpr glm::vec4 DEFAULT_CLEAR_COLOR = glm::vec4(0.0f);
 
 namespace cge::render
 {
@@ -56,5 +56,30 @@ void CFrameInput::SetPointLights(const std::vector<TPointLight>& lights)
 void CFrameInput::SetShadowTexelSize(const float texelSize)
 {
   m_lightingPassPixelShaderData.m_shadowTexelSize = texelSize;
+}
+
+void CFrameInput::SetFogDensity(const float fogDensity)
+{
+  m_lightingPassPixelShaderData.m_fogDensity = fogDensity;
+}
+
+void CFrameInput::SetSkyColor(const glm::vec3& skyColor)
+{
+  m_clearColor = glm::vec4(skyColor, 1.0f);
+}
+
+void CFrameInput::SetFogColor(const glm::vec3& fogColor)
+{
+  m_lightingPassPixelShaderData.m_fogColor = fogColor;
+}
+
+void CFrameInput::SetAmbientLightIntensity(const float ambientLightIntensity)
+{
+  m_lightingPassPixelShaderData.m_ambient = ambientLightIntensity;
+}
+
+void CFrameInput::SetSunIntensity(const float sunIntensity)
+{
+  m_lightingPassPixelShaderData.m_lightIntensity = sunIntensity;
 }
 }

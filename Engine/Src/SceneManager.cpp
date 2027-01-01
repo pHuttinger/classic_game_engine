@@ -42,14 +42,21 @@ void CSceneManager::SetCurrentScene(const std::string& name)
   }
 
   m_pCurrentScene = m_scenes[name].get();
+
   RefreshScene();
 }
 
 void CSceneManager::RefreshScene()
 {
   render::CFrameInput& frameInput = m_instance.GetRenderProxy().GetFrameInput();
-  frameInput.SetPointLights(m_pCurrentScene->GetPointLights());
-  frameInput.SetShadowTexelSize(m_pCurrentScene->GetSun().GetTexelSize());
+
+  frameInput.SetPointLights          (m_pCurrentScene->GetPointLights());
+  frameInput.SetShadowTexelSize      (m_pCurrentScene->GetSun().GetTexelSize());
+  frameInput.SetFogDensity           (m_pCurrentScene->GetProperties().m_fogDensity);
+  frameInput.SetSkyColor             (m_pCurrentScene->GetProperties().m_skyColor);
+  frameInput.SetFogColor             (m_pCurrentScene->GetProperties().m_fogColor);
+  frameInput.SetAmbientLightIntensity(m_pCurrentScene->GetProperties().m_ambientLightIntensity);
+  frameInput.SetSunIntensity         (m_pCurrentScene->GetSun().GetIntensity());
 }
 
 void CSceneManager::EvaluateScene()
