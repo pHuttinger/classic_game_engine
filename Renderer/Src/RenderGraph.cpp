@@ -6,6 +6,7 @@
 #include "../Inc/RenderPasses/GeometryPass.h"
 #include "../Inc/RenderPasses/ShadowPass.h"
 #include "../Inc/RenderPasses/LightingPass.h"
+#include "../Inc/RenderPasses/AntialiasingPass.h"
 
 namespace cge::render
 {
@@ -19,6 +20,7 @@ TResult CRenderGraph::Initialize(const TRenderGraphCreateInfo& createInfo)
   CGE_TRY(CreateGeometryPass());
   CGE_TRY(CreateShadowPass());
   CGE_TRY(CreateLightingPass(createInfo.m_lightingPassCreateInfo));
+  //CGE_TRY(CreateAntialiasingPass(createInfo.m_antialiasingPassCreateInfo));
 
   return TResult::Okay();
 }
@@ -50,6 +52,14 @@ TResult CRenderGraph::CreateShadowPass()
 TResult CRenderGraph::CreateLightingPass(const TLightingPassCreateInfo& createInfo)
 {
   auto pPass = std::make_unique<CLightingPass>(m_renderer);
+  CGE_TRY(pPass->Initialize(createInfo));
+  m_renderPasses.push_back(std::move(pPass));
+  return TResult::Okay();
+}
+
+TResult CRenderGraph::CreateAntialiasingPass(const TAntialiasingPassCreateInfo& createInfo)
+{
+  auto pPass = std::make_unique<CAntialiasingPass>(m_renderer);
   CGE_TRY(pPass->Initialize(createInfo));
   m_renderPasses.push_back(std::move(pPass));
   return TResult::Okay();

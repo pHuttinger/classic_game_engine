@@ -155,7 +155,7 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Inc\RenderPasses\AntiAliasingPass.h" />
+    <ClInclude Include="Inc\RenderPasses\AntialiasingPass.h" />
     <ClInclude Include="Inc\FullscreenQuad.h" />
     <ClInclude Include="Inc\RenderPasses\GeometryPass.h" />
     <ClInclude Include="Inc\Backend.h" />
@@ -168,13 +168,14 @@
     <ClInclude Include="Inc\ResourceManager.h" />
     <ClInclude Include="Inc\ShaderData.h" />
     <ClInclude Include="Inc\RenderPasses\ShadowPass.h" />
+    <ClInclude Include="Shader\AntialiasingPass\AntialiasingPassSharedResources.h" />
     <ClInclude Include="Shader\Common\BeginSharedResources.h" />
     <ClInclude Include="Shader\Common\SharedResources.h" />
     <ClInclude Include="Shader\Common\EndSharedResources.h" />
     <ClInclude Include="Shader\LightingPass\LightingPassSharedResources.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Src\RenderPasses\AntiAliasingPass.cpp" />
+    <ClCompile Include="Src\RenderPasses\AntialiasingPass.cpp" />
     <ClCompile Include="Src\FullscreenQuad.cpp" />
     <ClCompile Include="Src\RenderPasses\RenderPass.cpp" />
     <ClCompile Include="Src\ShaderData.cpp" />
@@ -189,6 +190,20 @@
     <ClCompile Include="Src\RenderPasses\ShadowPass.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <FxCompile Include="Shader\AntialiasingPass\PS_AntialiasingPass.hlsl">
+      <EntryPointName Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">PSMain</EntryPointName>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Pixel</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">5.0</ShaderModel>
+      <EntryPointName Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">PSMain</EntryPointName>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Pixel</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">5.0</ShaderModel>
+      <EntryPointName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">PSMain</EntryPointName>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">5.0</ShaderModel>
+      <EntryPointName Condition="'$(Configuration)|$(Platform)'=='Release|x64'">PSMain</EntryPointName>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
+      <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|x64'">5.0</ShaderModel>
+    </FxCompile>
     <FxCompile Include="Shader\Common\FullscreenQuad.hlsl">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>

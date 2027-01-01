@@ -37,10 +37,10 @@ void CLightingPass::Execute(const CFrameInput& input)
 
   UpdatePixelShaderData(input.m_lightingPassPixelShaderData);
 
+  m_fullscreenQuad.Bind();
+
   surface.SetAsRenderTarget();
   surface.SetDefaultViewport();
-
-  m_fullscreenQuad.Bind();
 
   pipeline.BindPixelShaderResources (PS_CHANNELS_SLOT, m_shaderViews);
   pipeline.BindSamplers             (m_renderResources.m_samplers);
@@ -91,14 +91,14 @@ TResult CLightingPass::CreatePixelShader()
 
 TResult CLightingPass::CreateSamplerEnvironment()
 {
-  rhi::IInstance& rhi = m_renderer.GetBackend().GetInstance();
+  CResourceManager& resourceManager = m_renderer.GetResourceManager();
 
   rhi::TSamplerCreateInfo createInfo
   {
     .m_filter = rhi::ESamplerFilter::Anisotropic
   };
 
-  CGE_TRY(rhi.CreateSampler(createInfo, m_renderResources.m_pSamplerEnvironment));
+  CGE_TRY(resourceManager.GetSampler(createInfo, m_renderResources.m_pSamplerEnvironment));
   m_renderResources.m_samplers.push_back(m_renderResources.m_pSamplerEnvironment.get());
 
   return TResult::Okay();

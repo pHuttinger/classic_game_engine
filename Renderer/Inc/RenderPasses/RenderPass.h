@@ -14,6 +14,7 @@ constexpr const char* SHADER_VIEW_NORMAL_NAME   = "normal";
 constexpr const char* SHADER_VIEW_MATERIAL_NAME = "material";
 constexpr const char* SHADER_VIEW_DEPTH_NAME    = "depth";
 constexpr const char* SHADER_VIEW_SHADOW_NAME   = "shadow";
+constexpr const char* SHADER_VIEW_LIGHTING_NAME = "lighting";
 
 //----------------------------------------------------
 // IRenderPass
@@ -33,6 +34,13 @@ public:
 struct TLightingPassCreateInfo final
 {
   std::filesystem::path m_environmentMapFilename;
+};
+
+//----------------------------------------------------
+// TAntialiasingPassCreateInfo
+//----------------------------------------------------
+struct TAntialiasingPassCreateInfo final
+{
 };
 
 //----------------------------------------------------

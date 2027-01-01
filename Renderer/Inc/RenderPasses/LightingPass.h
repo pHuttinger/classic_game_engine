@@ -16,7 +16,7 @@ namespace cge::render
 struct TLightingPassRenderResources final
 {
   std::unique_ptr<rhi::IPixelShader>  m_pPixelShader;
-  std::unique_ptr<rhi::ISampler>      m_pSamplerEnvironment;
+  std::shared_ptr<rhi::ISampler>      m_pSamplerEnvironment;
   std::unique_ptr<rhi::ISampler>      m_pSamplerShadow;
   std::unique_ptr<rhi::IBuffer>       m_pPixelShaderBuffer;
   std::unique_ptr<rhi::ITexture>      m_pTextureEnvironment;

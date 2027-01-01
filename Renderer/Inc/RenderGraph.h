@@ -16,7 +16,8 @@ class CRenderer;
 //----------------------------------------------------
 struct TRenderGraphCreateInfo final
 {
-  TLightingPassCreateInfo m_lightingPassCreateInfo;
+  TLightingPassCreateInfo     m_lightingPassCreateInfo;
+  TAntialiasingPassCreateInfo m_antialiasingPassCreateInfo;
 };
 
 //----------------------------------------------------
@@ -38,6 +39,7 @@ private:
   TResult CreateGeometryPass();
   TResult CreateShadowPass();
   TResult CreateLightingPass(const TLightingPassCreateInfo& createInfo);
+  TResult CreateAntialiasingPass(const TAntialiasingPassCreateInfo& createInfo);
 
   CRenderer& m_renderer;
   std::vector<std::unique_ptr<IRenderPass>> m_renderPasses;
