@@ -25,12 +25,12 @@ struct TLightingPassRenderResources final
 };
 
 //----------------------------------------------------
-// TLightingPassInput
+// TLightingPassRenderTarget
 //----------------------------------------------------
-struct TLightingPassInput final
+struct TLightingPassRenderTarget final
 {
-  std::vector<rhi::IShaderView*> m_channels;
-  TLightingPassPixelShaderData*  m_pPixelShaderData = nullptr;
+  std::unique_ptr<rhi::IRenderTarget> m_pRenderTarget;
+  std::unique_ptr<rhi::IShaderView>   m_pShaderView;
 };
 
 //----------------------------------------------------
@@ -47,7 +47,8 @@ public:
 
 private:
 
-  TResult InitializeShaderViews();
+  TResult CreateRenderTarget();
+  TResult InitializeChannels();
   TResult CreatePixelShader();
   TResult CreateSamplerEnvironment();
   TResult CreateSamplerShadow();
@@ -58,7 +59,8 @@ private:
 
   CRenderer&                     m_renderer;
   CFullscreenQuad                m_fullscreenQuad;
+  TLightingPassRenderTarget      m_renderTarget;
   TLightingPassRenderResources   m_renderResources;
-  std::vector<rhi::IShaderView*> m_shaderViews;
+  std::vector<rhi::IShaderView*> m_channels;
 };
 }

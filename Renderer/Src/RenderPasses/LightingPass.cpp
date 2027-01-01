@@ -20,13 +20,19 @@ CLightingPass::CLightingPass(CRenderer& renderer)
 TResult CLightingPass::Initialize(const TLightingPassCreateInfo& createInfo)
 {
   CGE_TRY(m_fullscreenQuad.Initialize())
-  CGE_TRY(InitializeShaderViews());
+  CGE_TRY(CreateRenderTarget());
+  CGE_TRY(InitializeChannels());
   CGE_TRY(CreateSamplerEnvironment());
   CGE_TRY(CreateSamplerShadow());
   CGE_TRY(CreatePixelShader());
   CGE_TRY(CreatePixelShaderBuffer());
   CGE_TRY(CreateTextureEnvironment(createInfo));
 
+  return TResult::Okay();
+}
+
+TResult CLightingPass::CreateRenderTarget()
+{
   return TResult::Okay();
 }
 
@@ -42,7 +48,7 @@ void CLightingPass::Execute(const CFrameInput& input)
   surface.SetAsRenderTarget();
   surface.SetDefaultViewport();
 
-  pipeline.BindPixelShaderResources (PS_CHANNELS_SLOT, m_shaderViews);
+  pipeline.BindPixelShaderResources (PS_CHANNELS_SLOT, m_channels);
   pipeline.BindSamplers             (m_renderResources.m_samplers);
   pipeline.BindPixelShader          (m_renderResources.m_pPixelShader.get());
   pipeline.BindPixelShaderResources (PS_CBUFFER_SLOT, m_renderResources.m_pPixelShaderBuffer.get());
@@ -51,26 +57,26 @@ void CLightingPass::Execute(const CFrameInput& input)
   m_fullscreenQuad.Draw();
 }
 
-TResult CLightingPass::InitializeShaderViews()
+TResult CLightingPass::InitializeChannels()
 {
   CPassRegistration& passRegistration = m_renderer.GetRenderGraph().GetPassRegistration();
 
   rhi::IShaderView* pShaderView = nullptr;
 
   CGE_TRY(passRegistration.GetShaderView(SHADER_VIEW_DEPTH_NAME, pShaderView));
-  m_shaderViews.push_back(pShaderView);
+  m_channels.push_back(pShaderView);
 
   CGE_TRY(passRegistration.GetShaderView(SHADER_VIEW_ALBEDO_NAME, pShaderView));
-  m_shaderViews.push_back(pShaderView);
+  m_channels.push_back(pShaderView);
 
   CGE_TRY(passRegistration.GetShaderView(SHADER_VIEW_NORMAL_NAME, pShaderView));
-  m_shaderViews.push_back(pShaderView);
+  m_channels.push_back(pShaderView);
 
   CGE_TRY(passRegistration.GetShaderView(SHADER_VIEW_MATERIAL_NAME, pShaderView));
-  m_shaderViews.push_back(pShaderView);
+  m_channels.push_back(pShaderView);
 
   CGE_TRY(passRegistration.GetShaderView(SHADER_VIEW_SHADOW_NAME, pShaderView));
-  m_shaderViews.push_back(pShaderView);
+  m_channels.push_back(pShaderView);
 
   return TResult::Okay();
 }
