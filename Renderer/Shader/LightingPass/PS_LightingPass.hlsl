@@ -2,9 +2,21 @@
 // Copyright (C) P.Huttinger 2026 - CGE game engine //
 //////////////////////////////////////////////////////
 
-#include "LightingPass.hlsl"
+#include "../Common/FullscreenQuad.hlsl"
+#include "LightingPassSharedResources.h"
 #include "../Common/GeometryPass.hlsl"
 
+//----------------------------------------------------
+// ConstantBuffer
+//----------------------------------------------------
+cbuffer PS_CBUFFER
+{
+	TLightingPassPixelShaderData data;
+};
+
+//----------------------------------------------------
+// Samplers
+//----------------------------------------------------
 SamplerState           samplerEnvironment : register(s0);
 SamplerComparisonState samplerShadow      : register(s1);
 

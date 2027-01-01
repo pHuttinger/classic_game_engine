@@ -118,7 +118,7 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
   {
     return result;
   }
-  pBall->GetTransform().SetPosition(glm::vec3(-10.0f, 3.0f, 15.0f));
+  pBall->GetTransform().SetPosition(glm::vec3(-10.0f, 4.0f, 15.0f));
 
   //--------------------------------------------------
   
@@ -171,30 +171,30 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
 
   std::vector<TPointLight> pointLights =
   {
-    //{
-    //  .m_position  = glm::vec3(-10.0f, 3.0f, 15.0f),
-    //  .m_radius    = 20.0f,
-    //  .m_color     = glm::vec3(0.0f, 0.0f, 1.0f),
-    //  .m_intensity = 15.0f,
-    //},
-    //{
-    //  .m_position  = m_pMonkey->GetTransform().GetPosition(),
-    //  .m_radius    = 20.0f,
-    //  .m_color     = glm::vec3(1.0f, 0.0f, 0.0f),
-    //  .m_intensity = 15.0f,
-    //},
-    //{
-    //  .m_position  = glm::vec3(0.0f, 3.0f, -3.0f),
-    //  .m_radius    = 10.0f,
-    //  .m_color     = glm::vec3(1.0f, 1.0f, 1.0),
-    //  .m_intensity = 1.0f,
-    //},
-    //{
-    //  .m_position  = glm::vec3(6.0f, 5.0f, 15.0f),
-    //  .m_radius    = 10.0f,
-    //  .m_color     = glm::vec3(1.0f, 1.0f, 1.0),
-    //  .m_intensity = 10.0f,
-    //}
+    {
+      .m_position  = pBall->GetTransform().GetPosition(),
+      .m_radius    = 20.0f,
+      .m_color     = glm::vec3(0.0f, 0.0f, 1.0f),
+      .m_intensity = 5.0f,
+    },
+    {
+      .m_position  = m_pMonkey->GetTransform().GetPosition(),
+      .m_radius    = 20.0f,
+      .m_color     = glm::vec3(1.0f, 0.0f, 0.0f),
+      .m_intensity = 5.0f,
+    },
+    {
+      .m_position  = glm::vec3(0.0f, 3.0f, -3.0f),
+      .m_radius    = 10.0f,
+      .m_color     = glm::vec3(1.0f, 1.0f, 1.0),
+      .m_intensity = 1.0f,
+    },
+    {
+      .m_position  = glm::vec3(6.0f, 5.0f, 15.0f),
+      .m_radius    = 10.0f,
+      .m_color     = glm::vec3(1.0f, 1.0f, 1.0),
+      .m_intensity = 5.0f,
+    }
   };
 
   pScene->SetPointLights(pointLights);

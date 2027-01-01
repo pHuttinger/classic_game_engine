@@ -8,7 +8,7 @@
 namespace cge::render
 {
 constexpr const size_t PLANE_INDEX_COUNT           = 6U;
-constexpr const char*  COMPOSER_VERTEX_SHADER_NAME = "VS_LightingPass";// TODO "VS_FullscreenQuad";
+constexpr const char*  COMPOSER_VERTEX_SHADER_NAME = "VS_FullscreenQuad";
 
 CFullscreenQuad::CFullscreenQuad(CRenderer& renderer)
   : m_renderer(renderer)

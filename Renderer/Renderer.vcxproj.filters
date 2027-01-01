@@ -157,14 +157,17 @@
     <FxCompile Include="Shader\StaticMesh\ShadowPass\SP_VS_StaticMesh.hlsl">
       <Filter>Shader\StaticMesh\ShadowPass</Filter>
     </FxCompile>
-    <FxCompile Include="Shader\LightingPass\LightingPass.hlsl">
-      <Filter>Shader\LightingPass</Filter>
-    </FxCompile>
     <FxCompile Include="Shader\LightingPass\PS_LightingPass.hlsl">
       <Filter>Shader\LightingPass</Filter>
     </FxCompile>
-    <FxCompile Include="Shader\LightingPass\VS_LightingPass.hlsl">
-      <Filter>Shader\LightingPass</Filter>
+    <FxCompile Include="Shader\Common\PS_FXAA.hlsl">
+      <Filter>Shader\Common</Filter>
+    </FxCompile>
+    <FxCompile Include="Shader\Common\VS_FullscreenQuad.hlsl">
+      <Filter>Shader\Common</Filter>
+    </FxCompile>
+    <FxCompile Include="Shader\Common\FullscreenQuad.hlsl">
+      <Filter>Shader\Common</Filter>
     </FxCompile>
   </ItemGroup>
 </Project>
