@@ -105,6 +105,9 @@
     <ClInclude Include="Inc\RenderPasses\ShadowPass.h">
       <Filter>RenderPasses</Filter>
     </ClInclude>
+    <ClInclude Include="Fxaa3_11.h">
+      <Filter>Shader\AntialiasingPass</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Src\Renderer.cpp">
@@ -177,9 +180,6 @@
     </FxCompile>
     <FxCompile Include="Shader\LightingPass\PS_LightingPass.hlsl">
       <Filter>Shader\LightingPass</Filter>
-    </FxCompile>
-    <FxCompile Include="Shader\Common\PS_FXAA.hlsl">
-      <Filter>Shader\Common</Filter>
     </FxCompile>
     <FxCompile Include="Shader\Common\VS_FullscreenQuad.hlsl">
       <Filter>Shader\Common</Filter>
