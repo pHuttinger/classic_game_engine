@@ -51,6 +51,12 @@ glm::vec2 CInstance::GetViewportSize() const
   };
 }
 
+glm::vec2 CInstance::GetInverseViewportSize() const
+{
+  const auto viewportSize = GetViewportSize();
+  return glm::vec2(1.0f / viewportSize.x, 1.0f / viewportSize.y);
+}
+
 TResult CInstance::CreateRenderProxy(const TInstanceCreateInfo& createInfo)
 {
   const TWindowData& windowData = m_window.GetWindowData();
@@ -70,10 +76,21 @@ TResult CInstance::CreateRenderProxy(const TInstanceCreateInfo& createInfo)
     .m_environmentMapFilename = createInfo.m_environmentMapFilename
   };
 
+  render::TAntialiasingPassCreateInfo antialiasingPassCreateInfo
+  {
+    .m_inverseScreenSize = GetInverseViewportSize(),
+  };
+
+  render::TRenderGraphCreateInfo renderGraphCreateInfo
+  {
+    .m_lightingPassCreateInfo     = lightingPassCreateInfo,
+    .m_antialiasingPassCreateInfo = antialiasingPassCreateInfo,
+  };
+
   render::TRendererCreateInfo rendererCreateInfo
   {
     .m_backendCreateInfo      = backendCreateInfo,
-    .m_lightingPassCreateInfo = lightingPassCreateInfo,
+    .m_renderGraphCreateInfo  = renderGraphCreateInfo,
   };
 
   CGE_TRY(m_renderProxy.Initialize(rendererCreateInfo));
@@ -103,8 +120,8 @@ TResult CInstance::CreateInfoFromIniFile(const std::filesystem::path& filename, 
   constexpr const char* ENGINE_BACKEND_KEY    = "backend";
   constexpr const char* ENGINE_BACKEND_OPENGL = "OpenGL";
 
-  constexpr const char* GAME_SECTION = "GAME";
-  constexpr const char* GAME_ENV_MAP_KEY = "environmentMap";
+  constexpr const char* GAME_SECTION          = "GAME";
+  constexpr const char* GAME_ENV_MAP_KEY      = "environmentMap";
 
   cge::filesystem::CIniFile iniFile;
   CGE_TRY(iniFile.Read(filename));

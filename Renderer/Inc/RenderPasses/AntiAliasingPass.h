@@ -23,15 +23,6 @@ struct TAntialiasingPassRenderResources final
 };
 
 //----------------------------------------------------
-// TAntialiasingPassInput
-//----------------------------------------------------
-struct TAntialiasingPassInput final
-{
-  std::vector<rhi::IShaderView*>    m_channels;
-  TAntialiasingPassPixelShaderData* m_pPixelShaderData = nullptr;
-};
-
-//----------------------------------------------------
 // CAntialiasingPass
 //----------------------------------------------------
 class CAntialiasingPass final : public IRenderPass
@@ -48,7 +39,7 @@ private:
   TResult InitializeShaderViews();
   TResult CreatePixelShader();
   TResult CreateSampler();
-  TResult CreatePixelShaderBuffer(const TAntialiasingPassPixelShaderData& data);
+  TResult CreatePixelShaderBuffer(const TAntialiasingPassCreateInfo& createInfo);
 
   CRenderer&                       m_renderer;
   CFullscreenQuad                  m_fullscreenQuad;

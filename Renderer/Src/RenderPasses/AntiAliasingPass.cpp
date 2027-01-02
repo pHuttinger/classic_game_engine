@@ -22,7 +22,7 @@ TResult CAntialiasingPass::Initialize(const TAntialiasingPassCreateInfo& createI
   CGE_TRY(m_fullscreenQuad.Initialize())
   CGE_TRY(InitializeShaderViews());
   CGE_TRY(CreatePixelShader());
-  CGE_TRY(CreatePixelShaderBuffer(createInfo.m_pixelShaderData));
+  CGE_TRY(CreatePixelShaderBuffer(createInfo));
 
   return TResult::Okay();
 }
@@ -86,11 +86,16 @@ TResult CAntialiasingPass::CreateSampler()
   return TResult::Okay();
 }
 
-TResult CAntialiasingPass::CreatePixelShaderBuffer(const TAntialiasingPassPixelShaderData& data)
+TResult CAntialiasingPass::CreatePixelShaderBuffer(const TAntialiasingPassCreateInfo& createInfo)
 {
   rhi::IInstance& rhi = m_renderer.GetBackend().GetInstance();
 
-  rhi::TBufferCreateInfo createInfo
+  TAntialiasingPassPixelShaderData data
+  {
+    .m_inverseScreenSize = createInfo.m_inverseScreenSize,
+  };
+
+  rhi::TBufferCreateInfo bufferCreateInfo
   {
     .m_usage      = rhi::EBufferUsage::Default,
     .m_bufferType = rhi::EBufferType::ConstantBuffer,
@@ -98,7 +103,7 @@ TResult CAntialiasingPass::CreatePixelShaderBuffer(const TAntialiasingPassPixelS
     .m_pData      = (void*)&data
   };
 
-  CGE_TRY(rhi.CreateBuffer(createInfo, m_renderResources.m_pPixelShaderBuffer));
+  CGE_TRY(rhi.CreateBuffer(bufferCreateInfo, m_renderResources.m_pPixelShaderBuffer));
 
   return TResult::Okay();
 }

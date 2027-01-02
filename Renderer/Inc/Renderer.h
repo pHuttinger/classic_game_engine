@@ -17,8 +17,8 @@ namespace cge::render
 //----------------------------------------------------
 struct TRendererCreateInfo final
 {
-  rhi::TCreateInfo        m_backendCreateInfo;
-  TLightingPassCreateInfo m_lightingPassCreateInfo;
+  rhi::TCreateInfo       m_backendCreateInfo;
+  TRenderGraphCreateInfo m_renderGraphCreateInfo;
 };
 
 //----------------------------------------------------
@@ -39,8 +39,6 @@ public:
   CRenderGraph&     GetRenderGraph()     { return m_renderGraph;     }
 
 private:
-
-  TResult InitializeRenderGraph(const TRendererCreateInfo& createInfo);
 
   CBackend         m_backend;
   CRenderGraph     m_renderGraph;

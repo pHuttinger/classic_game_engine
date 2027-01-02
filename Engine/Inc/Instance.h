@@ -71,6 +71,7 @@ public:
   TResult Create(TInstanceCreateInfo& createInfo);
   void Run();
   glm::vec2 GetViewportSize() const;
+  glm::vec2 GetInverseViewportSize() const;
 
   CSceneManager& GetSceneManager() { return m_sceneManager; }
   CAssetManager& GetAssetManager() { return m_assetManager; }

@@ -155,7 +155,12 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Fxaa3_11.h" />
+    <ClInclude Include="Shader\AntialiasingPass\Fxaa3_11.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </ClInclude>
     <ClInclude Include="Inc\RenderPasses\AntialiasingPass.h" />
     <ClInclude Include="Inc\FullscreenQuad.h" />
     <ClInclude Include="Inc\RenderPasses\GeometryPass.h" />

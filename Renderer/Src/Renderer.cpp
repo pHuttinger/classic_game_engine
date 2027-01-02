@@ -18,20 +18,10 @@ TResult CRenderer::Initialize(const TRendererCreateInfo& createInfo)
   CGE_TRY(m_backend.Initialize(createInfo.m_backendCreateInfo));
   CGE_MILESTONE("backend created...");
 
-  CGE_TRY(InitializeRenderGraph(createInfo));
+  CGE_TRY(m_renderGraph.Initialize(createInfo.m_renderGraphCreateInfo));
   CGE_MILESTONE("renderGraph created...");
 
   return TResult::Okay();
-}
-
-TResult CRenderer::InitializeRenderGraph(const TRendererCreateInfo& createInfo)
-{
-  TRenderGraphCreateInfo renderGraphCreateInfo
-  {
-    .m_lightingPassCreateInfo = createInfo.m_lightingPassCreateInfo,
-  };
-  
-  return m_renderGraph.Initialize(renderGraphCreateInfo);
 }
 
 void CRenderer::RenderFrame(const CFrameInput& input)

@@ -105,7 +105,7 @@
     <ClInclude Include="Inc\RenderPasses\ShadowPass.h">
       <Filter>RenderPasses</Filter>
     </ClInclude>
-    <ClInclude Include="Fxaa3_11.h">
+    <ClInclude Include="Shader\AntialiasingPass\Fxaa3_11.h">
       <Filter>Shader\AntialiasingPass</Filter>
     </ClInclude>
   </ItemGroup>

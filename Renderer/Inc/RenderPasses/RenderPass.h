@@ -42,7 +42,7 @@ struct TLightingPassCreateInfo final
 //----------------------------------------------------
 struct TAntialiasingPassCreateInfo final
 {
-  TAntialiasingPassPixelShaderData m_pixelShaderData{};
+  glm::vec2 m_inverseScreenSize = glm::vec2(0.0f);
 };
 
 //----------------------------------------------------
