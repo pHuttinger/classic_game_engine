@@ -190,5 +190,11 @@
     <FxCompile Include="Shader\AntialiasingPass\PS_AntialiasingPass.hlsl">
       <Filter>Shader\AntialiasingPass</Filter>
     </FxCompile>
+    <FxCompile Include="Shader\SkinnedMesh\ShadowPass\SP_PS_SkinnedMesh.hlsl">
+      <Filter>Shader\SkinnedMesh\ShadowPass</Filter>
+    </FxCompile>
+    <FxCompile Include="Shader\StaticMesh\ShadowPass\SP_PS_StaticMesh.hlsl">
+      <Filter>Shader\StaticMesh\ShadowPass</Filter>
+    </FxCompile>
   </ItemGroup>
 </Project>

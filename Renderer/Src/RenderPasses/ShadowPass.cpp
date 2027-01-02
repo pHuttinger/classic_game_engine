@@ -7,8 +7,10 @@
 
 namespace cge::render
 {
-constexpr size_t FRAME_VS_BUFFER_START_SLOT = 0U;
-constexpr size_t ITEM_VS_BUFFER_START_SLOT  = 1U;
+constexpr size_t      FRAME_VS_BUFFER_START_SLOT   = 0U;
+constexpr size_t      ITEM_VS_BUFFER_START_SLOT    = 1U;
+constexpr size_t      MESH_TEXTURES_SLOT           = 0U;
+constexpr const char* SHADOWPASS_PIXEL_SHADER_NAME = "PS_ShadowPass";
 
 CShadowPass::CShadowPass(CRenderer& renderer)
   : m_renderer(renderer)
@@ -32,7 +34,6 @@ void CShadowPass::Execute(const CFrameInput& input)
   SetViewport();
   BindDepthBuffer();
   SetVertexShaderData(input.m_shadowPassVertexShaderData);
-  pipeline.ResetPixelShader();
 
   for (const auto& drawCall : input.m_drawCalls)
   {
@@ -57,7 +58,7 @@ TResult CShadowPass::CreateDepthBuffer()
 }
 
 void CShadowPass::CreateShaderViewFromDepthBuffer()
-{
+  {
   m_pShaderView = m_pDepthBuffer->CreateShaderView();
 
   CPassRegistration& passRegistration = m_renderer.GetRenderGraph().GetPassRegistration();
@@ -119,7 +120,10 @@ void CShadowPass::Draw(const TDrawCall& drawCall)
   pipeline.BindVertexBuffer    (drawCall.m_pDrawItem->GetGeometryBuffer     ().m_pVertexBuffer          .get());
   pipeline.BindIndexBuffer     (drawCall.m_pDrawItem->GetGeometryBuffer     ().m_pIndexBuffer           .get());
   pipeline.BindVertexShader    (drawCall.m_pDrawItem->GetSharedMeshResources().m_pShadowPassVertexShader.get());
+  pipeline.BindPixelShader     (drawCall.m_pDrawItem->GetSharedMeshResources().m_pShadowPassPixelShader .get());
   pipeline.BindRasterizerState (drawCall.m_pDrawItem->GetSharedMeshResources().m_pRasterizerState       .get());
+  pipeline.BindSampler         (drawCall.m_pDrawItem->GetSharedMeshResources().m_pSampler               .get());
+  pipeline.BindTextures        (MESH_TEXTURES_SLOT, drawCall.m_pDrawItem->GetTextures());
 
   pipeline.DrawIndexed(drawCall.m_pDrawItem->GetCreateInfo().m_indexCount);
 }

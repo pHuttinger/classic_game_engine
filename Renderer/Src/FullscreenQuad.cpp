@@ -37,7 +37,7 @@ void CFullscreenQuad::Bind()
   pipeline.BindRasterizerState (m_renderResources.m_pRasterizerState .get());
 }
 
-void CFullscreenQuad::Draw()
+void CFullscreenQuad::Present()
 {
   rhi::IPipeline& pipeline = m_renderer.GetBackend().GetPipeline();
 

@@ -11,6 +11,7 @@ namespace cge
 constexpr const char* SKINNED_MESH_GP_VS_NAME = "GP_VS_SkinnedMesh";
 constexpr const char* SKINNED_MESH_GP_PS_NAME = "GP_PS_SkinnedMesh";
 constexpr const char* SKINNED_MESH_SP_VS_NAME = "SP_VS_SkinnedMesh";
+constexpr const char* SKINNED_MESH_SP_PS_NAME = "SP_PS_SkinnedMesh";
 
 //----------------------------------------------------
 // TSkinnedMeshCreateInfo
@@ -50,7 +51,7 @@ private:
   static std::string GetGeometryPassVertexShaderName() { return SKINNED_MESH_GP_VS_NAME; }
   static std::string GetGeometryPassPixelShaderName () { return SKINNED_MESH_GP_PS_NAME; }
   static std::string GetShadowPassVertexShaderName  () { return SKINNED_MESH_SP_VS_NAME; }
-
+  static std::string GetShadowPassPixelShaderName   () { return SKINNED_MESH_SP_PS_NAME; }
   void SetBlueprint(blueprint::TMesh* pBlueprint) { m_pBlueprint = pBlueprint; }
 
   blueprint::TMesh*            m_pBlueprint = nullptr;

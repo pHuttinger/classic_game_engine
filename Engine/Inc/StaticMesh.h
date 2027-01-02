@@ -11,6 +11,7 @@ namespace cge
 constexpr const char* STATIC_MESH_GP_VS_NAME = "GP_VS_StaticMesh";
 constexpr const char* STATIC_MESH_GP_PS_NAME = "GP_PS_StaticMesh";
 constexpr const char* STATIC_MESH_SP_VS_NAME = "SP_VS_StaticMesh";
+constexpr const char* STATIC_MESH_SP_PS_NAME = "SP_PS_StaticMesh";
 
 //----------------------------------------------------
 // TStaticMeshCreateInfo
@@ -42,5 +43,6 @@ private:
   static std::string GetGeometryPassVertexShaderName() { return STATIC_MESH_GP_VS_NAME; }
   static std::string GetGeometryPassPixelShaderName () { return STATIC_MESH_GP_PS_NAME; }
   static std::string GetShadowPassVertexShaderName  () { return STATIC_MESH_SP_VS_NAME; }
+  static std::string GetShadowPassPixelShaderName   () { return STATIC_MESH_SP_PS_NAME; }
 };
 }

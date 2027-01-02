@@ -81,7 +81,7 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
 
   //--------------------------------------------------
 
-  if (cge::TResult result = assimp.LoadActorFromFile("models/tree/dead.glb", pActorBlueprint); result.IsError())
+  if (cge::TResult result = assimp.LoadActorFromFile("models/tree/fantasy_tree.glb", pActorBlueprint); result.IsError())
   {
     return result;
   }
@@ -91,6 +91,7 @@ cge::TResult CTestGame::OnCreate(cge::CInstance& instance)
     return result;
   }
   pDeadTree1->GetTransform().SetPosition(glm::vec3(12.0f, 0.0f, 15.0f));
+  pDeadTree1->GetTransform().GetScale() *= 0.33f;
 
   //--------------------------------------------------
 

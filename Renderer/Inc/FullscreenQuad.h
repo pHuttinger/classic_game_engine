@@ -40,7 +40,7 @@ public:
 
   TResult Initialize();
   void Bind();
-  void Draw();
+  void Present();
 
 private:
 

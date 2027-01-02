@@ -6,10 +6,9 @@
 
 namespace cge::render
 {
-constexpr const size_t PS_CBUFFER_SLOT                = 0U;
-constexpr const size_t PS_CHANNELS_SLOT               = 0U;
-constexpr const size_t PS_TEXTURE_ENVIRONMENT_SLOT    = 5U;
-constexpr const char*  LIGHTINGPASS_PIXEL_SHADER_NAME = "PS_AntialiasingPass";
+constexpr const size_t PS_CBUFFER_SLOT                    = 0U;
+constexpr const size_t PS_CHANNELS_SLOT                   = 0U;
+constexpr const char*  ANTIALIASINGPASS_PIXEL_SHADER_NAME = "PS_AntialiasingPass";
 
 CAntialiasingPass::CAntialiasingPass(CRenderer& renderer)
   : m_renderer(renderer)
@@ -29,7 +28,7 @@ TResult CAntialiasingPass::Initialize(const TAntialiasingPassCreateInfo& createI
 
 void CAntialiasingPass::Execute(const CFrameInput& input)
 {
-  rhi::ISurface& surface = m_renderer.GetBackend().GetSurface();
+  rhi::ISurface& surface   = m_renderer.GetBackend().GetSurface();
   rhi::IPipeline& pipeline = m_renderer.GetBackend().GetPipeline();
 
   m_fullscreenQuad.Bind();
@@ -42,7 +41,7 @@ void CAntialiasingPass::Execute(const CFrameInput& input)
   pipeline.BindPixelShader         (m_renderResources.m_pPixelShader.get());
   pipeline.BindPixelShaderResources(PS_CBUFFER_SLOT, m_renderResources.m_pPixelShaderBuffer.get());
 
-  m_fullscreenQuad.Draw();
+  m_fullscreenQuad.Present();
 }
 
 TResult CAntialiasingPass::InitializeShaderViews()
@@ -63,7 +62,7 @@ TResult CAntialiasingPass::CreatePixelShader()
 
   rhi::TPixelShaderCreateInfo createInfo
   {
-    .m_shaderName = LIGHTINGPASS_PIXEL_SHADER_NAME
+    .m_shaderName = ANTIALIASINGPASS_PIXEL_SHADER_NAME,
   };
 
   CGE_TRY(rhi.CreatePixelShader(createInfo, m_renderResources.m_pPixelShader));

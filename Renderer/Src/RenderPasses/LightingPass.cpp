@@ -54,7 +54,7 @@ TResult CLightingPass::CreateRenderTarget()
 
 void CLightingPass::Execute(const CFrameInput& input)
 {
-  rhi::ISurface& surface = m_renderer.GetBackend().GetSurface();
+  rhi::ISurface& surface   = m_renderer.GetBackend().GetSurface();
   rhi::IPipeline& pipeline = m_renderer.GetBackend().GetPipeline();
 
   UpdatePixelShaderData(input.m_lightingPassPixelShaderData);
@@ -70,7 +70,7 @@ void CLightingPass::Execute(const CFrameInput& input)
   pipeline.BindPixelShaderResources (PS_CBUFFER_SLOT, m_renderResources.m_pPixelShaderBuffer.get());
   pipeline.BindTextures             (PS_TEXTURE_ENVIRONMENT_SLOT, { m_renderResources.m_pTextureEnvironment.get() });
 
-  m_fullscreenQuad.Draw();
+  m_fullscreenQuad.Present();
 }
 
 TResult CLightingPass::InitializeChannels()
